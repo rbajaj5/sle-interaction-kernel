@@ -11,9 +11,15 @@ $$
 
 Set $G(0)=1$ and $G(1)=0$ by continuity. The three kernel inequalities start from that published formula. The inequalities are deductions for this kernel, with no claim of priority.
 
-## Does the decay change at κ = 6?
+## Two-point passage near κ = 6
 
-The [Malliavin and Itô draft](martingales/) studies the covariance of the passage signs at $i$ and $iR$ on one trace. The [critical proof](martingales/KAPPA6.md) proposes a logarithmic correction at $\kappa=6$, with a separate estimate for the remainder. The [paper](martingales/Passage-Martingales.pdf) covers $0<\kappa<8$. These claims are under review. See the [audit prompt](martingales/README.md#independent-audit-prompt) and [optional checks](martingales/README.md#reproduce).
+The [standalone paper](martingales/Passage-Crossover.pdf) studies the two passage signs at $i$ and $iR$ for one chordal trace. Write $C_\kappa(R)=\mathbb E[X_iX_{iR}]$ and $K_\kappa=2\sqrt{\kappa}/\int_{\mathbb R}(1+v^2)^{-4/\kappa}\,dv$. The draft gives an explicit critical bound and a uniform estimate through six. For every $R>1$ it claims
+
+$$
+\left|R C_6(R)-\frac{K_6^2}{3}\log R\right|\le 3 .
+$$
+
+The crossover occurs on a scale of $1/\log R$ in $\kappa$. See the [LaTeX source](martingales/Passage-Crossover.tex), [symbolic checks](martingales/check_crossover.py) and [independent audit prompt](martingales/README.md#independent-audit-prompt). The [earlier argument](martingales/KAPPA6.md) uses a change of measure. The [companion paper](martingales/Passage-Martingales.pdf) also studies Gaussian probes and finite-dimensional measurements. These drafts are open for review.
 
 ## Three results
 
