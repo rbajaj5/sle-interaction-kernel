@@ -1,0 +1,326 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage[letterpaper,margin=.95in,top=.97in,bottom=.98in,headheight=23pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage{courier}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172C42}
+\definecolor{teal}{HTML}{056761}
+\definecolor{mist}{HTML}{EDF6F4}
+\definecolor{slate}{HTML}{4F667A}
+\definecolor{rulec}{HTML}{A8C6C6}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Differentiating the two-point passage covariance at kappa = 6}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}RANDOM CURVES\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{slate}Perturbing the diffusivity}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}AI-assisted research draft for review\qquad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\quad / \quad\pageref{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .55pt\hfill}\vskip4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{\pdfbookmark[1]{#1}{page\thepage}{\fontsize{20}{23}\selectfont\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+\newcommand{\Et}{\mathbb E^\dagger}\newcommand{\Pt}{\mathbb P^\dagger}
+\newcommand{\Es}{\mathbb E_*}\newcommand{\Ps}{\mathbb P_*}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\one}{\mathbf 1}
+\newcommand{\HH}{\mathbb H}\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\src}{\href{https://github.com/rbajaj5/sle-interaction-kernel/blob/819d2ae1100362a3eb54056f2dc971d3f473e59d/martingales/Passage-Constant.tex}{[P]}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Cref}{\href{https://github.com/rbajaj5/sle-interaction-kernel/blob/734f0e7efa9a7908425dd6c7e9bcbe131a177525/martingales/Passage-Crossover.tex}{[C]}}
+\newcommand{\ang}{\operatorname{sech}}
+\newcommand{\kap}{\kappa}
+\linespread{1.04}
+\raggedbottom
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+
+\head{Result}{Differentiating two-point passage\\at $\kappa=6$}
+For a single chordal $\mathrm{SLE}_\kappa$ from zero to infinity in $\HH$, let $G_\kappa(u,v)$ be the covariance of the right-passage signs $X_u,X_v\in\{-1,1\}$. Reflection gives $C_\kappa(R)=G_\kappa(i,iR)=\E_\kappa X_i X_{iR}$. Put
+\[
+ L=\log R,\qquad I_p=\mathrm B(1/2,p-1/2),\qquad
+ K_\kappa=2\sqrt\kappa/I_{4/\kappa},\qquad K=K_6 .
+\]
+\boxit{\textbf{Theorem for independent review.} For each $R>1$ the derivative at six exists. As $R\to\infty$,
+\[
+ \left.\partial_\kappa C_\kappa(R)\right|_6
+ =\frac{K^2}{18}\frac{L^2}{R}+O\!\left(\frac{L}{R}\right),
+ \qquad \frac{K^2}{18}=\frac{4}{3 I_{2/3}^2}=0.02511690551019\ldots .\tag{1}
+\]
+Uniformly for $|\eta|L\le B$ with fixed $B$, as $R\to\infty$,
+\[
+ R(C_{6+\eta}(R)-C_6(R))
+ =\eta\,\frac{K^2}{18}L^2+O_B\big(|\eta|L+\eta^2L^3\big).\tag{2}
+\]
+For indicators the coefficient is one quarter as large. All logarithms are natural.}
+\sub{Two different limits}
+The crossover estimate \Cref, Theorem 2, reads
+\[
+ RC_\kappa(R)=K_\kappa^2\frac{\exp(2\eta L/\kappa)-1}{\eta}
+                  +O\big(\exp(2\eta L/\kappa)\big),\qquad \eta=\kappa-6 .
+\]
+Its explicit term predicts (1), since $(e^{z/3}-1)/z=1/3+z/18+O(z^2)$ for $z=\eta L$. The bounded error in the critical window could still oscillate very rapidly in $\kappa$. For example $\sin(\eta L^3)$ fits the window bound. Differentiating that bound would be invalid.
+
+We instead differentiate the potential for the sign bracket. The change in the integrand contributes $5K^2/81$ and the change in the generator contributes $-K^2/162$. Both are needed. Equation (2) identifies the linear term when $\eta L\to0$. For nonzero fixed $z$ use the full crossover function.
+\sub{Dependencies}
+The argument uses the one-point passage formula, a uniform local subelliptic estimate and the clock calculations below. It is independent of the proposed constant and the next correction in the critical papers. Page 10 gives separate finite-parameter checks based on \Cref.
+\newpage
+\head{Clock and potential}{1.\quad The killed two-point potential}
+Work near six, say $5.9\le\kappa\le6.1$. Use the centered Loewner equation
+$dZ=2\,dt/Z+\sqrt\kappa\,dB$ with a common Brownian motion. Write $U,V$ for the sites from distinct $u,v\in\HH$ and stop the pair at the first death. Define
+\[
+ h_\kappa=8/\kappa-1,\quad j(z)=\Im z/|z|,\quad J_\kappa=j^{h_\kappa},
+ \quad J=J_6,\qquad
+ Q_\kappa(u,v)=K_\kappa^2\frac{J_\kappa(u)J_\kappa(v)}{|u||v|}.
+\]
+Write $\D=\partial_{\Re u}+\partial_{\Re v}$ and $\mathcal V$ for the vector field with complex velocities $(2/u,2/v)$. With $\LL_\kappa=\mathcal V+(\kappa/2)\D^2$ and $\UU_\kappa f=\E_\kappa\int_0^{\rm death}f(U_t,V_t)\dd t$, the sign martingale gives
+\[
+ G_\kappa=\UU_\kappa Q_\kappa,\qquad 0\le G_\kappa(u,v)\le2\min(J_\kappa(u),J_\kappa(v)).\tag{3}
+\]
+Indeed Schramm's formula gives sign mean $1-2I_{4/\kappa}^{-1}\int_{-\infty}^{\Re z/\Im z}(1+r^2)^{-4/\kappa}\dd r$. Its noise coefficient is $-K_\kappa J_\kappa(z)/|z|$. Freeze at death, use isometry, then bound the absolute deviation of either sign from its mean as in \Cref, Section 2.
+\sub{One clock for both sites}
+Set $m=\min(|U|,|V|)$ and use $dn=(|U|^{-2}+|V|^{-2})dt$. In a single site's clock $ds=dt/|Z|^2$, put $\theta=\operatorname{arsinh}(\Re Z/\Im Z)$. Then
+\[
+ d\theta=\sqrt\kappa\,d\beta+(4-\kappa/2)\tanh\theta\,ds,\qquad
+ |Z|=\Im Z_0\,e^{-2s}\cosh\theta,\qquad j=\sech\theta .
+\]
+Thus $n$ ranges to infinity. At finite $n$ both heights stay positive, the coordinates cannot explode (the time-changed coefficients grow at most linearly), and the difference solves a linear ODE with bounded relative drift in this clock. Coupling in $n$ gives continuity in starts and $\kappa$ on finite intervals by localization and local Lipschitz dependence.
+\sub{Uniform decay}
+For $0<a<h_\kappa$ the relative single-clock drift of $j^a$ is
+\[
+ -\tfrac\kappa2 a\big(\sech^2\theta+(h_\kappa-a)\tanh^2\theta\big).
+\]
+At $a=h_\kappa$ this still gives a nonpositive drift. Put $M=\min(j(U),j(V))$. With $a=1/10$, for some uniform $c>0$,
+\[
+ \E_\kappa M_n^a\le 2e^{-cn},\qquad
+ \E_\kappa M_n^{h_\kappa}\le M_0^{h_\kappa}.\tag{4}
+\]
+Indeed one clock has run at least $n/2$. Sum the two bounds from the positive supermartingales $e^{2cs}j^a$ in their respective clocks, viewed in $n$ time. For the second inequality use either site's supermartingale. Consequently continuous sources with $m^2|f|\lesssim M^a$ have bounded continuous potentials, with exponentially small tails, also for jointly continuous parameter families.
+\newpage
+\head{Uniform spatial estimates}{2.\quad A uniform chart for the generator}
+The sites can approach the real axis, one another, or very different scales. We need a bound for the second derivative under a common real translation with a constant independent of all three degeneracies.
+\sub{Interpolation at four reciprocal points}
+Normalize by $m=\min(|u|,|v|)$, so $z_1=u/m,z_2=v/m$ have moduli at least one. At real $c=(c_0,\ldots,c_3)$ set
+\[
+ P_c(t)=\sum_{j=0}^3 c_jt^j,\quad
+ \Phi(c)=m\big(z_1+P_c(1/z_1),z_2+P_c(1/z_2)\big).
+\]
+Evaluation at the four distinct nodes $1/z_1,1/\bar z_1,1/z_2,1/\bar z_2$ is invertible by the Vandermonde formula. On a fixed small ball about zero, each modulus and height is comparable to its initial value. All derivatives of the ratio of a height to its initial value are uniformly bounded. This follows from $|\Im(z^{-j})|\le j\Im z$ for $|z|\ge1$. Thus $j(\Phi_i(c))/j(\Phi_i(0))$ and its reciprocal have uniform smooth bounds. The sites remain distinct since $|1/z_1-1/z_2|\le |z_1-z_2|$.
+
+In this chart $m\D=\partial_{c_0}$ and $m^2\LL_6=3\partial_{c_0}^2+Y$. The four coefficients of $Y$ are the coefficients of the cubic interpolating
+\[
+ t\longmapsto 2t/(1+tP_c(t))
+\]
+at those nodes. They extend smoothly to colliding and zero nodes. Indeed if $\Pi$ is the monic node polynomial, integrate on $|\zeta|=2$ the product of the displayed function at $\zeta$ and
+$\big(\Pi(\zeta)-\Pi(t)\big)/((\zeta-t)\Pi(\zeta))$ against $d\zeta/(2\pi i)$. Cauchy's formula proves interpolation and gives uniform bounds of every order in $c$. The coefficients are real by conjugation.
+\sub{Uniform weak H\"ormander condition}
+At $c=0$, the fields $\partial_{c_0},Y,[\partial_{c_0},Y],[\partial_{c_0},[\partial_{c_0},Y]]$ correspond to the polynomials $1,2t,-2t^2,4t^3$. Their determinant is $-16$. On a smaller fixed ball they span uniformly over the compact closure of node configurations. By [H] and [U, Theorem B.1], for each fixed $k$ there exist $N,C_k$ independent of the pair such that, if $\LL_6 f=g$ distributionally with smooth $g$,
+\[
+ \|f\circ\Phi\|_{C^k(B_{\rm in})}\le C_k
+ \left(\|f\circ\Phi\|_{L^\infty(B_{\rm out})}
+ +\|m^2g\circ\Phi\|_{C^N(B_{\rm out})}\right).\tag{5}
+\]
+Here $m$ is fixed at the chart center. First use hypoellipticity for smoothness. Extend the fields with a cutoff outside the ball, iterate the uniform positive Sobolev gain of [U] with nested cutoffs from $L^2$ to order $>k+2$, then use Sobolev embedding in dimension four. The same argument works on any nested smaller balls. No bound on the inverse Vandermonde matrix enters.
+\newpage
+\head{Differentiation}{3.\quad Differentiating without a path derivative}
+For a smooth source as on page 2, $f=\UU_6 g$ satisfies $\LL_6 f=-g$ distributionally off the diagonal. Here are details to justify applying (5). On a neighborhood of a compact test support, the Markov identity at time $t$ stopped on exit holds by absolute integrability. Extend the drift smoothly with bounded derivatives and retain the constant noise. Extend $f,g$ boundedly outside the neighborhood. The exit probability is $O(e^{-c/t})$ uniformly on the support by the Brownian maximum bound. Consequently $P_t f-f=-tg+o(t)$ there for the extended semigroup.
+
+For a smooth compactly supported test $\phi$, $P_t^*\phi=\phi+t\LL_6^*\phi+o(t)$ in $L^1$. Indeed the inverse additive-noise flow has, in law, drift $-\mathcal V$ and reversed Brownian increments, by solving backward from time $t$. Its Jacobian is $\exp(-\int_0^t\operatorname{div}\mathcal V\,ds)$ along that path. Change variables and apply It\^o to the weighted test function. The weighted semigroup is strongly continuous on compactly supported smooth tests in $L^1$ by bounded drift, bounded Jacobian and Gaussian tails. Testing the preceding identity proves the equation.
+\sub{A global bound}
+Apply (5) to $G=G_6$. By (3) it is bounded in the chart by $C M_0^{1/3}$. Every fixed chart derivative of $m^2Q_6$ has this same bound by the height and modulus comparisons. In particular
+\[
+ m^2|\D^2 G|\lesssim M_0^{1/3}.\tag{6}
+\]
+The derivative bounds below always refer to these common translations. No full spatial derivative estimate in the original coordinates is asserted.
+\sub{Generator difference identity}
+Apply It\^o to $G$ under $\kappa=6+\eta$ up to combined clock $n$, localized on compact sets. The drift is $-Q_6+\eta\D^2G/2$. Remove the localization using boundedness and (6). The expected terminal value tends to zero by (3)--(4). Hence exactly
+\[
+ G_{6+\eta}-G=\UU_{6+\eta}\left[Q_{6+\eta}-Q_6+\tfrac{\eta}{2}\D^2G\right].
+\]
+The divided source times $m^2$ is bounded by $CM^{1/10}$, since factors $|\log j|$ are absorbed by smaller powers of $j$. Page 2 permits passage to the limit, proving
+\[
+ \dot G=\left.\partial_\kappa G_\kappa\right|_6
+ =\UU_6 S,\qquad S=\dot Q+\tfrac12\D^2G,\qquad
+ \frac{\dot Q}{Q_6}=\left.\partial_\kappa\log K_\kappa^2\right|_6
+ -\frac29(\log j(u)+\log j(v)).\tag{7}
+\]
+This proves differentiability for all distinct interior starts. It uses neither a derivative of the passage sign on individual paths nor an interchange of a derivative with the crossover remainder.
+\newpage
+\head{Tail and matching bounds}{4.\quad Controlling the remaining response}
+Write $b_0=\log(e/M_0)$. At six the absolute potential obeys
+\[
+ \UU_6 |S|\lesssim M_0^{1/3} b_0.\tag{8}
+\]
+For (6) integrate the minimum of the two estimates in (4), switching at $n=C b_0$ with $C$ large. For $\dot Q$, after that time use exponential decay. Before it, on $M\ge M_0^4/e^4$, the logarithms cost $O(b_0)$ and $\UU_6 Q_6=G\le2M_0^{1/3}$. On the remaining set $m^2|\dot Q|\lesssim M^{1/6}\lesssim M_0^{2/3}$. This proves (8). In particular it is bounded by $C J(u)(1+\log(1/j(u)))$ by the increasing envelope $t^{1/3}(3+\log(1/t))$.
+\sub{Critical tilt}
+Let $\rho=|u|$, $Y=\Im v$, $\rho<Y/4$. In the inner clock use $H_s=|U|$, $T_s=\tanh\theta_s$, $P_s=H_sJ(U)$, and the finite-time density $P_s/P_0$. It\^o gives relative noise $(2\sqrt6/3)T_s$ and zero drift. Under this tilt,
+\[
+ d\theta=\sqrt6\,d\beta^*+5T\,ds,\quad
+ d\log H=(3-2\sech^2\theta)ds+\sqrt6 T\,d\beta^* .
+\]
+Stop at $\tau=\inf\{s:H_s=Y\}$. Set $A_s=\int_0^s H_r\dd r$ and $l=\log(Y/\rho)$. We have
+\[
+ \Es\tau=l/3+O(1),\quad \Es\tau^p\lesssim_p(1+l)^p\ (p\ge1),
+ \quad \Es\int_0^\tau H_s^p\dd s\le Y^p/p\ (p>0).\tag{9}
+\]
+The drift of $\log H$ is at least one, so $\Ps(\tau>s)\le e^{-s/48}$ for $s\ge2l$ by the exponential martingale inequality. Also $\Es\sech^{2/3}\theta_s=e^{-2s}\sech^{2/3}\theta_0$ by its generator. Stop the logarithm to get the mean, and use the drift of $H^p$ for the last bound. Conditioning on the remaining integral yields $\Es A_\tau^2\le2Y^2$. Further,
+\[
+ \Es\int_0^\tau A_s\dd s\le
+ \Es\int_0^\tau H_s\log(Y/H_s)\dd s\le4Y/e,
+\]
+using the remaining clock bound and $\sqrt r\log(1/r)\le2/e$.
+\sub{Physical cutoff}
+Also stop at an independent uniform time on $[0,Y^2/8]$. The outer height stays above $Y/\sqrt2$. The remaining potential for $Q_6$ costs $O(P_0/Y)$, and for $|S|$ it costs
+\[
+ O\!\left((P_0/Y)(1+l+\log(1/j(u)))\right).\tag{10}
+\]
+Indeed (3), (8) bound the tails by $C J(U)$ times one or $1+\log(1/j(U))\le1+\log(1/j(u))+l+2s$. Changing density at a level hit gives $P_0/Y$. Averaging a cutoff hit gives $(8P_0/Y^2)\Es\int_0^\tau H_s\dd s$ with the same optional factor inside. Use (9) and Cauchy--Schwarz for $\tau A_\tau$. A missed level ending at inner death has no tail. At a finite hit restrict first to $\tau\le n$, then increase $n$.
+\newpage
+\head{Separated sites}{5.\quad A spatial expansion with derivatives}
+Let $b(v)=J(v)/|v|$, $P(u)=|u|J(u)$ and retain the previous notation. We first prove, uniformly in the two angles,
+\[
+ G(u,v)=\frac{K^2}{3}P(u)b(v)\log(Y/\rho)+O(P(u)/Y).\tag{11}
+\]
+Write $t_s=\int_0^s H_r^2\dd r$ and $\omega_s=(1-8t_s/Y^2)_+$. Before the earlier stop the bracket has expectation $K^2P(u)\Es\int_0^\tau\omega_s b(V_s)\dd s$ with a zero integrand past the cutoff range. Here and below $V_s$ is in inner clock time. The integrated replacement error is bounded using
+\[
+ Y|\omega_s b(V_s)-b(v)|\lesssim e_s,\qquad
+ e_s=\frac{t_s}{Y^2}+\frac{\rho+H_s+2A_s}{Y},\qquad
+ \Es\int_0^\tau e_s\,ds=O(1).\tag{12}
+\]
+Indeed $|\nabla b|\lesssim Y^{-2}$ on the surviving height strip, the outer Loewner map moves by at most $2\sqrt2 t_s/Y$, and the driver has modulus at most $\rho+H_s+2A_s$ by the inner equation. Past the cutoff the first summand suffices. Integrate using $t_s\le YA_s$, (9) and $(\rho/Y)l\le1/e$. Equation (11) follows from (9)--(10).
+\sub{Removing the logarithmic leading term}
+For $\rho<Y/8$, use the chart on page 3 with $m=\rho$. In that chart subtract $(K^2/3)l P b$ with $l$ \emph{frozen at the center}. By (11) the residual is $O(P(u)/Y)$ on the whole small ball, as the moving logarithm changes by $O(1)$. Crucially $\LL_6 P=0$, so
+\[
+ \LL_6(Pb)=P\LL_6 b+6(\D P)(\D b).
+\]
+After multiplication by $\rho^2$, every fixed chart derivative of the right side is $O((P(u)/Y)(\rho/Y))$. This uses homogeneity, $|\partial^k_{\Re u}P|\lesssim P\rho^{-k}$, and the outer height lower bound. The same chart bounds follow by differentiating the smooth normalized factors on page 3. Since $l\rho/Y$ is bounded, (5) applied to the residual bounds its chart derivatives by $O(P(u)/Y)$. With $T=\Re u/\rho$ we obtain
+\[
+ \frac{\rho^2}{P(u)}\D^2G(u,v)=
+ \frac{K^2}{3} b(v)\log(Y/\rho)
+ \left(-\frac29+\frac89(1-T^2)\right)+O(1/Y).\tag{13}
+\]
+Indeed $P=(\Im u)^{1/3}\rho^{2/3}$ and $\rho^2 P_{xx}/P=2/3-8T^2/9$. Terms in which a derivative hits $b$ cost $O(1/Y)$ after normalization. In particular (13) comes from a spatial estimate on the residual, without differentiating a pointwise big-O assertion.
+\newpage
+\head{Coefficient}{6.\quad The two contributions}
+Start at $i,iR$, take $Y=R$, and use the two stops of page 5. Write $X_s=\log H_s$ and $d_s=1-T_s^2$. Then $-2s\le X_s\le L$ before $\tau$. We record
+\[
+ \Es\int_0^\tau (1+L+s)e_s\,ds=O(1+L).\tag{14}
+\]
+For the $sH_s$ term use $\Es[\tau A_\tau]$. For the $s A_s$ term exchange integrals and condition at $r$. With $l_r=\log(R/H_r)$, the remaining time has mean $\le l_r$ and second moment $O((1+l_r)^2)$ by (9). Thus the cost before dividing by $R$ is at most
+\[
+ C\Es\int_0^\tau H_r\{r l_r+(1+l_r)^2\}\dd r\lesssim R(1+L).
+\]
+Use $H_r(1+l_r)^2\lesssim\sqrt{R H_r}$ and $\Es(\int_0^\tau \sqrt{H_r}\dd r)^2\lesssim R$ by conditioning as for $A_\tau$. The other terms follow from $t_s\le RA_s$ and (9).
+\sub{Clock integrals}
+Since $\Es d_s\le e^{-2s}$, It\^o for $X_s^2$ and $sX_s$ gives
+\[
+ \Es\int_0^\tau X_s\dd s=\frac{L^2}6+O(L),\qquad
+ \Es\int_0^\tau s\dd s=\frac{L^2}{18}+O(L),\qquad
+ \Es\int_0^\tau(L-X_s)\dd s=\frac{L^2}6+O(L).\tag{15}
+\]
+In detail, the drifts are $6X_s-4X_sd_s+6T_s^2$ and $X_s+3s-2sd_s$, and the terminal expectations are $L^2$ and $L\Es\tau$. The stopped noises are square integrable by (9) and $|X_s|\le 2s+L$.
+\sub{Differentiate the source and the generator}
+By (7), $\log j(U_s)=-2s-X_s$. The function $R b(V_s)|\log j(V_s)|$ is bounded before the cutoff since $j^{1/3}|\log j|$ is bounded. Replacing $R\omega_s b(V_s)$ by one via (12), (14), and using (10) for the tail yields
+\[
+ R\UU_6\dot Q(i,iR)
+ =K^2\Es\int_0^\tau(\tfrac49s+\tfrac29 X_s)\dd s+O(L)
+ =\tfrac5{81}K^2L^2+O(L).
+\]
+In (13) replace the outer log-height by $L$ at bounded cost per unit clock. Where $H_s\ge\Im V_s/8$, (6) gives $H_s^2|\D^2G|/P_s\lesssim1/R$ and $L-X_s$ is bounded, so the extension of the formula has the same error. The $d_s$ contribution costs $O(L)$ by its exponential mean. Therefore
+\[
+ \tfrac R2\UU_6\D^2G(i,iR)
+ =-\tfrac{K^2}{27}\Es\int_0^\tau(L-X_s)\dd s+O(L)
+ =-\tfrac{K^2}{162}L^2+O(L).
+\]
+Here $dt=H_s^2ds$ and changing law divides by $P_s$ since $P_0=1$. Adding proves (1).
+\newpage
+\head{Finite perturbations}{7.\quad A uniform finite perturbation}
+We prove (2) separately. Put $F=\dot G$. For $m=\min(|u|,|v|)$ we have
+\[
+ m^2|\D^2F|\lesssim M_0^{1/3}\log(e/M_0).
+ \tag{16}
+\]
+Indeed $\LL_6 F=-S$ by page 4. Apply (5) using (8) and all fixed chart derivatives of $m^2 S$ from (5)--(7) on nested balls. The term $m^2\dot Q$ has the stated bound because $t^{1/3}\log(e/t)$ for $t\le M_0$ is $O(M_0^{1/3}\log(e/M_0))$, and the other site's logarithm is absorbed by its own power.
+
+For $\rho<Y/16$, $l=\log(Y/\rho)$, the stronger bound is
+\[
+ |F|+\rho^2|\D^2F|\lesssim
+ \frac{P(u)}{Y}\big(1+l+\log(1/j(u))\big)^2.\tag{17}
+\]
+To see this, integrate $|S|$ as on pages 5--7. Before cutoff the normalized source $H_s^2 |S|/P_s$ is bounded by $C(1+l+\log(1/j(u))+s)/Y$ by (7), (13), using (6) for radii comparable to $Y$ and $-\log j(U_s)=2s+\log(H_s/\rho)-\log j(u)$. Use (9)--(10). This proves the value bound, also on a small chart. For the derivative use (5) again. The chart derivatives of $\rho^2 S$ obey the same bound by the all-orders residual estimate on page 6 and the explicit formula for $\dot Q$.
+\sub{A second generator difference}
+By (16), (8) and (4) the same stopped It\^o argument gives
+\[
+ G_\kappa-G-\eta F
+ =\UU_\kappa[Q_\kappa-Q_6-\eta\dot Q+\tfrac12\eta^2\D^2 F].\tag{18}
+\]
+For the first three source terms combined, after division by $\eta^2$ use Taylor's formula. The resulting source times $m^2$ is $O(M^{1/10})$. At $i,iR$ discard $n>N=C L$ at cost $O(R^{-3})$ in the potential by (4), choosing $C$ large. For $n\le N$, $M< R^{-40}$ costs $O(LR^{-4})$. Else both angle logarithms are $O(L)$ and the intermediate powers in Taylor's formula are comparable to the powers at $\kappa$ since $|\eta|L\le B$. The cost is $\lesssim_B L^2 G_\kappa(i,iR)=O_B(L^3/R)$ by \Cref, Theorem 2.
+\sub{The remaining source}
+The analogous truncation is valid for (16), since $M^{1/3}\log(e/M)\lesssim M^{1/10}$. On $n\le N$ and $M\ge R^{-40}$, (16) costs at most $C_B L J_\kappa(U)$ per unit $n$. We use this bound after a stop, and (17) before it, as detailed on the next page.
+\newpage
+\head{Completing the perturbation}{8.\quad Finishing the uniform estimate}
+Work at $i,iR$ for sufficiently large $R$. Stop at the first of $H=R/64$ and the independent uniform physical cutoff on $[0,R^2/8]$, or at inner death if earlier. For $n\le N$ we have $s\le N$. Under $\kappa$ use the density
+\[
+ e^{-\eta s}H_s J_\kappa(U_s)
+\]
+at finite inner times. This is a mean-one martingale by \Cref, (3) at power one, with bounded relative volatility $\sqrt\kappa(1-h_\kappa)\tanh\theta$. The tilted angular drift is $(3\kappa/2-4)\tanh\theta$. Hence the drift of $\log H$ is
+\[
+ -2+\tfrac{\kappa}{2}\sech^2\theta+(3\kappa/2-4)\tanh^2\theta\ge c>0.
+\]
+Up to the level time $\tau_0$ the tilted mean of $\int_0^{\tau_0}H_sds$ is $O(R)$ by the drift of $H$. All density changes below involve $s\le N$, so $e^{\eta s}\le e^{CB}$.
+\sub{Before and after the stop}
+Until the stop the outer height is at least $R/\sqrt2$. On $n\le N$ we have $\log(1/j(U_s))=2s+\log H_s=O(L)$ and $\log(\Im V_s/H_s)=O(L)$, because $H_s\ge e^{-2s}$. Thus (17) gives
+\[
+ H_s^2|\D^2F|\lesssim_B (L^2/R) H_s J_\kappa(U_s).
+\]
+Changing law and integrating for at most $N$ units of inner clock costs $O_B(L^3/R)$.
+
+On a stop by combined time $N$, the expected stopped $J_\kappa(U)$ with the hit indicator is $O_B(1/R)$. For a level hit the density leaves $e^{\eta s}64/R$. Averaging a cutoff hit leaves at most $8e^{CB}/R^2$ times the tilted mean integral of $H$ above. There is no contribution from inner death. By the supermartingale property of $J_\kappa(U)$ in combined time, the post-stop cost from page 8 is $O_B(LN/R)$, including the factor $L$ there. This proves (2) by (18).
+\sub{What is and is not inferred}
+The argument establishes a linear response, with a uniform quadratic error bound. It gives no coefficient for the $L/R$ term in the derivative. Formally differentiating only the explicit term of \Cref\ at that order omits the derivative of its remainder. The derivation also does not differentiate the proposed critical $R^{-2}$ correction. The uniform chart, the terminal bounds and the replacement in (13) are the main points for independent review.
+
+For the geometric background to \textit{Passage-Rate}, Section 3, see \href{https://www.math.ucla.edu/~mbonk/complana.pdf\#page=108}{M. Bonk, \emph{Complex Analysis}, UCLA, \S13, (44) and Theorem 13.5}. The identity $\Im U\,\Im V/|U-V|^2=[4\sinh^2(d_{\HH}(U,V)/2)]^{-1}$ holds for all $\kappa$. The parameter estimates above use the generator.
+\newpage
+\head{Numerical checks and sources}{9.\quad Two-sided checks from stopped powers}
+Here is a separate way to test the coefficient using finite nonzero perturbations. Set $\eta_\pm=\pm L^{-3/2}$ and $D_L=R(C_{6+\eta_+}-C_{6+\eta_-})/(2\sqrt L)$. Then $D_L\to K^2/18$ by \Cref\ alone. The calculation below bounds the signs' actual secant using that paper's inequalities, independently of the spatial regularity argument. The heights are intentionally very large. They are represented through $L$.
+\sub{Explicit error bounds}
+For either parameter put $a=2\eta/\kappa$, $\delta=1-a$, $h=h_\kappa$, $Z=e^{aL}$, $F_*=1+|a|/\delta$. For $b\in\{2,1+h,2+h\}$ set
+\[
+ D_b=\tfrac{\kappa}2 b(b-\delta),\quad E_b=\tfrac{\kappa}2(b-h)-2b,\qquad
+ U_b=\frac{F_*+|D_b-E_b|/(2b)}{D_b}.
+\]
+By \Cref, (5)--(6) at level $R$, $F_\delta\le F_*$ and $A_b\le U_b R^{b-\delta}$ since $B_b\le1/(2b)$ and $b>\delta$. The cutoff and loss estimates (8), (11) of \Cref\ yield
+\[
+ \begin{split}
+ -K_\kappa^2 Z\,\left[U_2+\frac{2U_{1+h}+6U_{2+h}}{2h}\right]
+ &\le RC_\kappa-K_\kappa^2(Z-1)/\eta\\
+ &\le Z\left[2F_*+8U_2+\frac{2K_\kappa^2}{\kappa\delta}\right].
+ \end{split}
+\]
+Subtract the two intervals in opposite endpoint order and divide by $2\sqrt L$. The width is $O(L^{-1/2})$. These bounds cannot justify taking $\eta\to0$ at fixed $R$.
+\sub{Numerical ranges for $D_L$}
+\[
+ \renewcommand{\arraystretch}{1.24}\begin{array}{ccrr}
+ L & |\eta| & \text{Lower} & \text{Upper}\\ \hline
+ 10^4 &10^{-6}&-0.014371361488&0.064651613842\\
+ 10^6 &10^{-9}&0.021166011457&0.029068263924\\
+ 10^8 &10^{-12}&0.024721795230&0.025512020434\\
+ 10^{12}&10^{-18}&0.025112954383&0.025120856637\\
+ 10^{16}&10^{-24}&0.025116865998&0.025116945022
+ \end{array}
+\]
+These are numerical evaluations of analytic inequalities, rounded outwards. They concern finite secants. Equation (1) concerns the derivative.
+\sub{References and checks}
+{\small \Cref\ \emph{Two-point passage covariance for chordal SLE near $\kappa=6$}, Sections 2--5. O. Schramm, \href{https://arxiv.org/pdf/math/0107096}{\emph{A percolation formula}}, Theorem 2 and Lemma 3.
+
+[H] L. H\"ormander, \href{https://doi.org/10.1007/BF02392081}{\emph{Hypoelliptic second order differential equations}}, Acta Math. 119 (1967), Theorem 1.1. [U] Y. Colin de Verdi\`ere, L. Hillairet and E. Tr\'elat, \href{https://doi.org/10.5802/ahl.93}{\emph{Small-time asymptotics of hypoelliptic heat kernels near the diagonal, nilpotentization and related results}}, Ann. H. Lebesgue 4 (2021), Appendix B.1.1, Theorem B.1, p. 953.
+
+Run \texttt{python3 check\_response.py} in \texttt{martingales/}. SymPy checks algebra and mpmath evaluates the bounds. The calculations do not verify the stochastic or PDE arguments.}
+\label{last}
+\end{document}

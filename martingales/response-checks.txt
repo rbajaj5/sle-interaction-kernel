@@ -1,0 +1,21 @@
+chart determinant residual = 0
+horizontal Hessian residual = 0
+angle power derivative residual = 0
+tilted drift residual = 0
+angular eigenfunction residual = 0
+source contribution residual = 0
+generator contribution residual = 0
+total coefficient / K^2 residual = 0
+crossover comparison residual = 0
+level exponent residual = 0
+level exponent residual = 0
+level exponent residual = 0
+Sign coefficient [0.025116905510190029380071158631168488558625251012676952192970693357, 0.025116905510190029380071158631168488558625251012676952192970758991]
+Indicator coefficient [0.0062792263775475073450177896577921221396563127531692380482426733394, 0.0062792263775475073450177896577921221396563127531692380482426897477]
+log R     |k-6|     lower           upper
+1e4      1e-6      -0.014371361488  0.064651613842
+1e6      1e-9       0.021166011457  0.029068263924
+1e8      1e-12      0.024721795230  0.025512020434
+1e12     1e-18      0.025112954383  0.025120856637
+1e16     1e-24      0.025116865998  0.025116945022
+Finite secant checks passed. The analytic proof is separate.

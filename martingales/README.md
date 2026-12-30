@@ -1,15 +1,38 @@
 # Passage covariance for one chordal SLE trace
 
+## Perturbing κ around six
+
+[Passage-Response.pdf](Passage-Response.pdf) · [LaTeX](Passage-Response.tex) · [verifier](check_response.py) · [output](response-checks.txt)
+
+For two passage signs on the same trace the new note derives
+
+$$
+\left.\partial_\kappa C_\kappa(R)\right|_{\kappa=6}
+=\frac{4}{3I_{2/3}^2}\frac{(\log R)^2}{R}
++O\left(\frac{\log R}{R}\right).
+$$
+
+The coefficient is **0.02511690551019…** for signs, one quarter of that for indicators. Equation (2) controls finite perturbations. The proof uses a common-translation derivative in a chart built from four reciprocal points. It avoids differentiating the bounded crossover remainder. The previous critical constant and its proposed correction are independent of this calculation.
+
+### Independent audit
+
+1. Reconstruct the cubic interpolation chart in Section 2. Check its uniform weak Hörmander condition as the reciprocal points coalesce or tend to zero. Check the hypotheses of [Theorem B.1](https://doi.org/10.5802/ahl.93).
+2. Check the killed potential equation, combined clock, and terminal terms in (4)–(8). Verify that (13) controls the spatial derivative of the separated expansion.
+3. Recompute both contributions on page 7 including the generator term. Look for losses of a logarithm in (14)–(18). Check the finite-parameter bounds on page 10 separately.
+4. Run `python3 check_response.py` here. The secant bounds use the earlier stopped-power inequalities. They check a different limit from the fixed-height derivative. The analytic proof awaits independent review.
+
+[Bonk, Complex Analysis, §13](https://www.math.ucla.edu/~mbonk/complana.pdf#page=108) is cited for the hyperbolic-distance interpretation in Section 3 of the critical rate note. Schwarz–Pick applies to the inverse transition.
+
 ## A quantitative refinement for review
 
 [Passage-Rate.pdf](Passage-Rate.pdf) · [LaTeX](Passage-Rate.tex) · [checks](check_rate.py) · [output](rate-checks.txt)
 
 The note proposes the following refinement of [the centered limit](https://github.com/rbajaj5/sle-interaction-kernel/commit/819d2ae1100362a3eb54056f2dc971d3f473e59d) for signs on a single trace.
 
-$
+$$
 R C_6(R)-\frac{K^2}{3}\log R-\frac{8+12\log 3}{I^2}
 =\frac{8}{27\sqrt{3}\,\pi R}+O\!\left(R^{-14/13}(\log R)^{37/13}\right).
-$
+$$
 
 The normalized Section 9 remainder starts with $-4Ix/27$. In matching, its contribution cancels the leading horizontal shift of the reflected outer point. The predicted coefficient of $1/R$ comes from the signed driver mean.
 

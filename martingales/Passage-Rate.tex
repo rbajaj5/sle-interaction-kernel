@@ -144,6 +144,7 @@ We will need the coefficient hidden inside that $O(1/R)$ and bounds for the vert
 \sub{Conventions for the stochastic estimates}
 We use the strong Markov property on joint survival. All clocks stop at their own lifetimes. Density changes use deterministic finite clock times and Tonelli for positive integrals. At a hitting time first restrict to a hit by clock time $n$, evaluate with the density at $n$, then increase $n$. This avoids assigning a density at infinity.
 \newpage
+\begingroup\setlength{\parskip}{3pt}
 \head{A covariance bound}{3.\quad A symmetric covariance bound}
 Let $W=-\sqrt6 B$ for standard Brownian motion $B$, $Z_t(z)=g_t(z)-W_t$ and $\dot g_t=2/Z_t$. Schramm's passage formula gives $p(z)=I^{-1}\int_{\Re z/\Im z}^\infty(1+t^2)^{-2/3}\dd t$ for right passage. By It\^o, $2p(Z_t(z))-1$ has differential $-a_z(t)\dd B_t$, with
 \[
@@ -176,6 +177,10 @@ Assume by symmetry $n=|V|/|U|\ge1$. For $n\le C_0/\Delta$ use $q_0^2\le4n$ and t
  |U|^2\mathcal LP/P=-2/3-b\cos(2\varphi)+3b^2\cos^2\varphi+O(1/n).
 \]
 The principal part is $-\Delta+(3b^2-2b)\cos^2\varphi\le-\Delta$. Take $C_0$ large. Also $|U|^2 a_z a_w/P=O(n^{b-2/3})=O(1)$. Stop at return to $C_0/\Delta$ or death. The negative drift of $C\Delta^{-1}P$ pays for the bracket to that time and its terminal value dominates $G$ on return. Localization and Fatou give (5), with zero remaining covariance at a death.
+
+
+{\small \textbf{Hyperbolic interpretation.} We have $\Lambda=[4\sinh^2(d_{\HH}(U,V)/2)]^{-1}$ by the disk formula in \href{https://www.math.ucla.edu/~mbonk/complana.pdf\#page=108}{M. Bonk, \emph{Complex Analysis}}, UCLA, \S13, (44), transferred to $\HH$. Schwarz--Pick (Theorem 13.5) applied to the inverse Loewner transition makes the forward distance nondecreasing for every continuous real driver.}
+\par\endgroup
 \newpage
 \head{The stopped weight}{4.\quad A stopped weight for distortion}
 Fix $w\in\HH$, $x>0$ and $d\le\min(x,|x-w|)/100$. Put $r=d/x$, $Y=\Im w$. Use the real coordinate $X=g_t(x)-W_t$ in the clock $ds=dt/X^2$ before its first zero. In this clock
