@@ -1,6 +1,62 @@
 # Passage covariance for one chordal SLE trace
 
-**Research drafts for independent review.** Start with [Two-point passage covariance for chordal SLE near κ = 6](Passage-Crossover.pdf) ([LaTeX](Passage-Crossover.tex), [verifier](check_crossover.py)). The six-page paper derives both estimates below from stopped powers under the original probability law. The proof includes the normalization and the three fixed-parameter regimes.
+## The critical constant
+
+[The constant term in two-point passage for chordal SLE₆](Passage-Constant.pdf) · [LaTeX](Passage-Constant.tex) · [verifier](check_constant.py) · [sample output](constant-checks.txt)
+
+The ten-page draft proposes the second-order asymptotic
+
+$$
+C_6(R)=\frac{K_6^2}{3R}\left(\log R+1+\frac32\log 3\right)+o(R^{-1}).
+$$
+
+This addresses the critical limit left open in the crossover paper. The limit of the centered **sign** covariance after scaling is $0.3990451024824348876\ldots$. Divide by four for indicators. The convergence rate of the centered expression and the supercritical prefactor remain open here.
+
+| Part of the proof | Main question |
+| --- | --- |
+| [Sections 2–4](Passage-Constant.pdf#page=2) | What do the stopped powers contribute at radius $\varepsilon R$, and what survives the random cutoff? |
+| [Sections 5–6](Passage-Constant.pdf#page=5) | Can the outer lifetime coincide with the boundary hit? Does the rare-sign conditioning converge locally uniformly? |
+| [Sections 7–8](Passage-Constant.pdf#page=7) | Does the integral have zero generator, remain bounded at all singularities, and match the terminal values? |
+| [Sections 9–10](Passage-Constant.pdf#page=9) | Do both finite parts combine with the stated normalization and the right order of limits? |
+
+## Constant term audit prompt
+
+```text
+Independently referee martingales/Passage-Constant.tex at the supplied
+commit. Try to disprove the claimed centered limit (8+12 log 3)/I^2
+for two right-passage signs on a single chordal SLE6 trace.
+
+Reconstruct the stopped power, the tilted occupation B and the
+intermediate-radius split (1)–(7). Check every use of conditioning,
+optional stopping, Tonelli and dominated convergence. Track the
+uniformity of all errors in R and epsilon.
+
+Prioritize Lemmas 1–3. In the killed boundary diffusion (8), can
+the outer point be swallowed at precisely the boundary hit? Audit
+the conditional-probability argument in (9). Derive the rare-event
+density and the factor 12/I in (10). Verify convergence for varying
+outer points and justify removal of the auxiliary stopping time.
+
+Derive (11) independently. Check (12) by direct differentiation.
+Check the three real intervals, the endpoint fluxes, boundedness
+at infinity and the terminal values on both swallowing events.
+Do not extend a theorem restricted to kappa <= 4 by assumption.
+
+Recompute the expansion (13)–(14), the gradient estimate and
+the cancellation of log epsilon and pi sqrt(3). Try to find
+an illicit exchange of the R and epsilon limits. Run
+python3 martingales/check_constant.py and reproduce the algebra
+independently. Distinguish numerical evidence from proof.
+
+Give separate verdicts on existence, exact value, normalization
+and prior literature. Identify the first unsupported inference
+by section and equation. Give a rigorous repair or counterexample
+if possible. Disclose any inaccessible files.
+```
+
+## The crossover estimate
+
+See [Two-point passage covariance for chordal SLE near κ = 6](Passage-Crossover.pdf) ([LaTeX](Passage-Crossover.tex), [verifier](check_crossover.py)). The six-page paper derives both estimates below from stopped powers under the original probability law. The proof includes the normalization and the three fixed-parameter regimes.
 
 - Theorem 1 gives $\left|R C_6(R)-(K_6^2/3)\log R\right|\le 3$ for every $R>1$.
 - Theorem 2 gives the following estimate uniformly for $\kappa$ in each compact $D\subset(4,8)$ and $R>1$, where $a=2(\kappa-6)/\kappa$.
@@ -78,12 +134,14 @@ python3 -m pip install -r martingales/requirements.txt
 sh martingales/test.sh
 ```
 
+[check_constant.py](check_constant.py) checks the boundary generator and its flux, the integral transformation, two quadratures of the outer observable and the inner and outer constants. Run it with `python3 martingales/check_constant.py` from the repository root. [constant-checks.txt](constant-checks.txt) records a 55-digit mpmath run. The printed zeros are symbolic residuals. Integral values are numerical approximations.
+
 [check_crossover.py](check_crossover.py) verifies algebra in sections 3–6 and the rational inequalities for the bound of 3. [check_critical.py](check_critical.py) checks the earlier tilted argument. [check_passage.py](check_passage.py) checks symbolic identities, the known $8/3$ formula, and numerical matrix blocks. Its [expected output](checks.txt) is unchanged. Its $n=33$ regression tests $\lfloor 2^{3n/4}\rfloor$ when $n$ is not divisible by four. These programs do not prove optional stopping, convergence or the SLE estimates. The repository’s Lean files concern separate finite identities.
 
 To rebuild the PDFs, run the following inside `martingales/` with a full TeX Live installation.
 
 ```sh
-for paper in Passage-Crossover Passage-Martingales
+for paper in Passage-Constant Passage-Crossover Passage-Martingales
 do
     pdflatex -halt-on-error "$paper.tex"
     pdflatex -halt-on-error "$paper.tex"

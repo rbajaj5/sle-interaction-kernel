@@ -1,0 +1,366 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,amsmath,amssymb,mathpazo}
+\usepackage[scaled=0.89]{helvet}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=0.96in,bottom=0.97in,headheight=22pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{xcolor,microtype,fancyhdr}
+\definecolor{ink}{HTML}{182B3E}
+\definecolor{sea}{HTML}{07695F}
+\definecolor{side}{HTML}{506777}
+\definecolor{pale}{HTML}{EDF6F4}
+\definecolor{rulec}{HTML}{A6C9C5}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={The constant term in two-point passage for chordal SLE(6)},pdfsubject={Boundary conditioning and stopped powers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}RANDOM CURVES\enspace / \enspace CHORDAL SLE}
+\fancyhead[R]{\sffamily\footnotesize\color{side}The critical constant}
+\fancyfoot[L]{\sffamily\footnotesize\color{side}AI-assisted research draft for review\enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{sea}\thepage\enspace / \enspace \pageref{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.5pt\hfill}\vskip4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.02}
+\newcommand{\heading}[1]{{\fontsize{21}{24}\selectfont\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\kap}{\kappa}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pstar}{\mathbb P_*}
+\newcommand{\Es}{\mathbb E_*}
+\newcommand{\EQ}{\mathbb E_{\mathbb Q}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\pdfbookmark[1]{1. The constant term}{main}
+\heading{The constant term in two-point passage\\for chordal $\mathrm{SLE}_6$}
+\lead{Abstract.} Two passage signs on the same chordal $\mathrm{SLE}_6$ trace have covariance of order $(\log R)/R$ at heights $1$ and $R$. We compute the finite part after subtracting the logarithm. The argument matches a stopped occupation integral to a boundary limit obtained by conditioning on a rare passage sign. A real integral solves the boundary problem. Two digamma contributions cancel in the final expression.
+
+\sect{1. Result and normalization}
+Run chordal $\mathrm{SLE}_6$ in $\HH$ from zero to infinity. Following Schramm's winding convention [1], set $X_z=1$ for right passage at $z$, and $-1$ otherwise. Define
+\[
+ I=\int_\RR(1+v^2)^{-2/3}\dd v
+ =\frac{\sqrt\pi\,\Gamma(1/6)}{\Gamma(2/3)},\qquad K=2\sqrt6/I,\qquad
+ C_6(R)=\E[X_iX_{iR}].
+\]
+Both signs have mean zero by reflection. All logarithms are natural.
+
+\panel{\lead{Theorem.} As $R\to\infty$,
+\[
+ C_6(R)=\frac{K^2}{3R}\left(\log R+1+\frac32\log3\right)+o(R^{-1}).
+\]
+In particular,
+\[
+ \lim_{R\to\infty}\left(RC_6(R)-\frac{K^2}{3}\log R\right)
+ =\frac{8+12\log3}{I^2}=0.3990451024824349\ldots .
+\]
+For passage indicators taking values zero and one, divide the covariance by four.}
+
+\sect{Where the constant comes from}
+Stop the inner Loewner coordinate at radius $L=\varepsilon R$ with $\varepsilon$ small and fixed. Before the stop, the finite correction comes from the time spent by an angular diffusion near the origin. At the stop, the rescaled point is nearly on the real axis. Although the remaining sign variance is small, its contribution to $RC_6$ persists. We identify it using a separately normalized boundary observable.
+
+Sections 2--4 handle the inner clock and the error of matching the two scales. Sections 5--8 establish the boundary limit and identify its integral. Sections 9--10 evaluate the remaining finite part. The limits are taken first in $R$ and then in $\varepsilon$. No rate for the final little-oh term is claimed.
+
+This is a research draft for independent scrutiny. The stochastic proof is given here in full. The companion symbolic checks address algebra and numerical evaluation.
+\newpage
+\pdfbookmark[1]{2. Passage and stopped powers}{powers}
+\heading{2. Passage and stopped powers}
+Take $W_t=-\sqrt6 B_t$ for standard Brownian motion $B$ and $Z_t(z)=g_t(z)-W_t$, $\dot g_t=2/Z_t$. For $z=x+iy$ define
+\[
+ p(z)=I^{-1}\int_{x/y}^\infty(1+v^2)^{-2/3}\dd v,\qquad
+ m(z)=2p(z)-1,\quad J(z)=(y/|z|)^{1/3}.
+\]
+The sign convention agrees with [1, Theorem 2 and Lemma 3]. Before swallowing, $m_t(z)=m(Z_t(z))$ has differential $-a_z(t)\dd B_t$ where $a_z(t)=K J(Z_t(z))/|Z_t(z)|$. Indeed the ratio of real part to height has drift $4v/|Z|^2$ and noise $\sqrt6/y$ in current coordinates. Freeze $m_t$ at the resolved sign and put $a_z=0$ thereafter. Write $p_t=(1+m_t)/2$.
+
+\sect{Clock and terminal values}
+Use $\dd s=\dd t/|Z|^2$ at the inner point $z$, with inverse $t_s$. Set $U=\asinh v$, $H=|Z_{t_s}|$ and $J_s=J(Z_{t_s})$. It\^o gives
+\[
+ \dd U_s=\sqrt6\dd\beta_s+\tanh U_s\dd s,\quad H_s=y e^{-2s}\cosh U_s,\quad
+ J_s=\sech^{1/3} U_s,\quad \dd t_s=H_s^2\dd s.
+\]
+A finite total clock would keep height positive at a finite lifetime or force $\log|Z|$ to converge at infinite lifetime, since its drift variation and bracket are $O(s)$. Both are impossible. In fact $H_s\le |z|\exp(-s+\sqrt6|\beta_s|)$ by the bounded angular drift. Thus $t_\infty<\infty$ and $H_s\to0$ almost surely. The bounded martingale has expected bracket at most one by localization. Since its bracket is $K^2\int J_s^2\dd s$, an interior limit is impossible. The endpoint is the sign by [1]. This also proves the conditional expectation identification.
+
+For $G(z,w)=\cov(X_z,X_w)$, isometry with a common driver gives $G=\E\int a_z a_w\dd t$. At a bounded stop the expected tail is the expected conditional covariance, equal on joint survival to $G$ of the centered points by the Markov property and zero otherwise. Moreover
+\[
+ 0\le G(z,w)\le \E|X_z-m(z)|=1-m(z)^2\le2J(z). \tag{1}
+\]
+Indeed the smaller side probability is $I^{-1}\int_{|U|}^\infty\cosh^{-1/3}u\dd u\le J(z)/2$ by the addition formula.
+
+\sect{The critical power}
+Write $\rho=|z|$. The stopped-power family $P_b=H^bJ_s$ has relative drift $3b(b-1)+3(b-1/3)(1-b)\sech^2 U$. In particular
+\[
+ M_s=\frac{H_sJ_s}{\rho J(z)},\qquad
+ \frac{\dd M_s}{M_s}=\frac{2\sqrt6}{3}\tanh U_s\dd\beta_s .
+\]
+Bounded relative volatility gives a probability density at each finite horizon. Use the corresponding canonical tilted diffusion, with law $\Pstar$ and drift $5\tanh U$. We use no density at infinite time.
+\newpage
+\pdfbookmark[1]{3. The inner constant}{occupation}
+\heading{3. The inner constant}
+For $L>\rho$ let $\tau=\inf\{s:H_s=L\}$. A miss has $t_\tau=t_\infty$. In an integral against $M_s\dd s$ use the density at deterministic times and Tonelli. At $\tau$ restrict to $\{\tau\le n\}$, use conditional expectation of $M_n$, then increase $n$. This gives, for nonnegative stopped data $F$,
+\[
+ \E[M_\tau F\,\ind_{\tau<\infty}]=\Es[F\,\ind_{\tau<\infty}].
+\]
+The original driver up to $t_s$ is determined by the clock path, since
+$W_{t_s}=\Re z+2\int_0^s H_u\tanh U_u\dd u-H_s\tanh U_s$.
+
+\sect{Occupation estimates}
+Under $\Pstar$,
+\[
+ \dd\log H=(3-2\sech^2 U)\dd s+\sqrt6\tanh U\dd\beta^* .
+\]
+The drift is at least one. Stop at $\tau\wedge n$ to obtain $\Es\tau\le\log(L/\rho)$ and $\Es\int_0^\tau H^b\dd s\le L^b/b$ for $b>0$ by the drift of $H^b$. The stopped noise in $\log H$ is bounded in $L^2$ since its expected bracket is at most $6\Es\tau$. Thus
+\[
+ 3\Es\tau=\log(L/\rho)+2\Es\int_0^\tau\sech^2 U_s\dd s . \tag{2}
+\]
+Equivalently (2) follows from It\^o applied to $P_1\log H$. On $u<\tau$, the conditional expected remaining time is at most $\log(L/H_u)$, and the conditional expected remaining integral of $H$ is at most $L$. For $A_s=\int_0^s H_u\dd u$, Tonelli therefore gives
+\[
+ \Es A_\tau^2\le 2L^2,\quad \Es t_\tau\le L^2/2,\quad
+ \Es\int_0^\tau A_s\dd s\le\Es\int_0^\tau H_u\log(L/H_u)\dd u\le4L/e . \tag{3}
+\]
+The last step uses $\sqrt r\log(1/r)\le2/e$ for $0<r\le1$.
+
+\sect{Evaluation for $z=i$}
+Put $T=\tanh U$. Its tilted generator is $(1-T^2)[3(1-T^2)\partial_T^2-T\partial_T]$. The even solution of $3(1-t^2)f''-tf'=-1$, $f(\pm1)=0$, has
+\[
+ f'(t)=-\frac{t}{6}\int_0^1(1-v)^{-1/2}(1-vt^2)^{-2/3}\dd v .
+\]
+Indeed the integrating factor gives $f'(t)=-(1-t^2)^{-1/6}\int_0^t(1-u^2)^{-5/6}\dd u/3$. The displayed integral follows by $u=t\sqrt{(1-v)/(1-vt^2)}$. The derivative is integrable at the endpoints. Under the tilt $|T_s|\to1$ since $\log H$ has drift at least one and bounded bracket rate. It\^o with localization and bounded convergence, then integration first in $t$, yield
+\[
+ B:=\Es\int_0^\infty\sech^2 U_s\dd s=f(0)
+ =\frac14\int_0^1\frac{r^{-1/2}-r^{-1/6}}{1-r}\dd r
+ =\frac{\psi(5/6)-\psi(1/2)}4, \tag{4}
+\]
+where $\psi$ denotes the digamma function.
+\newpage
+\pdfbookmark[1]{4. Matching at an intermediate radius}{matching}
+\heading{4. Matching at an intermediate radius}
+We first record an estimate used again in the boundary argument. Let $Y=\Im w>\rho=|z|$. Stop at the earlier of $t_\tau$ with $L=Y$ and an independent uniform time on $[0,Y^2/8]$, conditioning on the latter when using the Markov property. Before the cutoff $a_w\le\sqrt2 K/Y$ because the squared outer height decreases at rate at most four. Since $a_z\dd t=K\rho J(z) M_s\dd s$, the early covariance is bounded by $\sqrt2 K^2\rho J(z)\Es\tau/Y$. By (1) the tail on a level hit costs at most $2\rho J(z)/Y$, and the uniform cutoff costs at most $16\rho J(z)\Es\int_0^\tau H\dd s/Y^2$ by averaging $\dd t=H^2\dd s$. Thus
+\[
+ G(z,w)/J(z)\le C\frac{\rho}{Y}\big(1+\log(Y/\rho)\big). \tag{5}
+\]
+
+\sect{Splitting the two-point observable}
+Now $z=i$, $w=iR$, $0<\varepsilon<1/4$, $L=\varepsilon R>1$. Use $V$ uniform on $[0,R^2/8]$ and $S=V\wedge t_\tau$. In (3) the bounds apply with this $L$. Put $\omega_s=(1-8t_s/R^2)_+$ and $D_s=Ra_{iR}(t_s)/K$. The scaled early covariance is $K^2\Es\int_0^\tau\omega_sD_s\dd s$. We claim
+\[
+ \Es\int_0^\tau |1-\omega_sD_s|\dd s=O(\varepsilon).
+\]
+Indeed for $t_s<R^2/8$ write $\xi+i\eta=Z_{t_s}(iR)/R$. Then $\eta\ge1/\sqrt2$, $D_s=\eta^{-1}(1+(\xi/\eta)^2)^{-2/3}$ and $|g_t(iR)-iR|\le2\sqrt2\,t/R$. Thus $|1-\omega_sD_s|\le C(t_s/R^2+(H_s+2A_s)/R)$ using the driver formula and $1-(1+x^2)^{-2/3}\le|x|$. The estimate also holds past the time cutoff. Use $t_s\le LA_s$ and (3).
+
+The scaled tail when $V$ comes first is at most $16L/R$ as in (5). When the level comes first, use the density at $\tau$ and scale the centered sites by $1/R$. Write $z'=Z_{t_\tau}(i)/R$, $w'=Z_{t_\tau}(iR)/R$ on this event. The Markov property and (1) give
+\[
+ RC_6(R)=K^2\Es\tau+
+ \frac1{\varepsilon}\Es\left[\ind_{\{t_\tau<V\}}\frac{G(z',w')}{J(z')}\right]
+ +O(\varepsilon). \tag{6}
+\]
+No contribution survives killing. By (3), $\Pstar(t_\tau\ge V)=O(\varepsilon^2)$. On $t_\tau<V$,
+$|w'-i|\le C t_\tau/R^2+(L+2A_\tau)/R$. Hence
+\[
+ \Es[\ind_{\{t_\tau<V\}}|w'-i|^2]=O(\varepsilon^2). \tag{7}
+\]
+Here $t_\tau\le LA_\tau$ suffices. The variable $V$ is independent under both laws. These estimates are uniform in $R$ and $\varepsilon$ subject to $1<L=\varepsilon R$.
+\newpage
+\pdfbookmark[1]{5. Boundary conditioning and distinct lifetimes}{boundary}
+\heading{5. The boundary diffusion}
+Fix $x>0$ on the real line and $w\in\HH$. The law $\Q_x$ used below differs from the clock tilt $\Pstar$. In physical time take a Brownian motion $\widehat B$ and run
+\[
+ X_t=x+\sqrt6\,\widehat B_t,\qquad
+ W_t=x-X_t+2\int_0^t\frac{\dd u}{X_u},\qquad Z_t=g_t(w)-W_t
+ \tag{8}
+\]
+until $T_0=\inf\{t:X_t=0\}$. Here $X_t$ denotes a real coordinate, distinct from the signs $X_z$ indexed by spatial points. Before either lifetime,
+$\dd Z=(2/Z-2/X)\dd t+\sqrt6\dd\widehat B$. Up to bounded times with $X\ge d>0$, this driving law is absolutely continuous relative to ordinary $\mathrm{SLE}_6$ by bounded-drift Girsanov. Thus an earlier swallowing of $w$ has the usual limiting sign. In the clock $\dd s=\dd t/X^2$, $X=x\exp(\sqrt6\,\beta_s-3s)$. Hence $s\to\infty$ at $T_0$ and the driver extends continuously there since $\int X_s\dd s<\infty$.
+
+\sect{Lemma 1. The outer point is not killed simultaneously}
+Almost surely $w$ is either swallowed before $T_0$ or has positive height at $T_0$.
+
+\lead{Proof.} In the $X$ clock put $r=Z/X$ and $q=|r-1|$. Since $\partial_t\log|Z-X|=-2\Re(1/(XZ))$,
+\[
+ \dd\log q=(3-2\Re(1/r))\dd s-\sqrt6\dd\beta_s,\qquad
+ \dd\log\Im Z=-2|r|^{-2}\dd s . \tag{9}
+\]
+We give a uniform positive probability of avoiding simultaneous killing from every state.
+
+\lead{Small $|r|$.} Scale to $X_0=1$. Under ordinary SLE the lifetime of $r$ is at most $|r|^2\int_0^\infty\exp(-2s+2\sqrt6|\beta_s|)\dd s$ by section 2. The integral is finite almost surely. Choose $M$ with probability at least $0.9$ of integral at most $M$. Choose $\eta>0$ small so the ordinary real coordinate from one stays above $1/2$ up to $M\eta^2$ with probability at least $0.9$, by continuity. For $|r|\le\eta$ the intersection forces earlier swallowing. The law change stopped at $1/2$ or $M\eta^2$ has a uniformly bounded inverse second moment under $\Q_1$ by bounded drift. Cauchy--Schwarz transfers a uniform positive probability of this event.
+
+\lead{Large $q$.} When $q\ge1$, $\Re(1/r)\le1/2$. From $q\ge2$, a Brownian motion with drift two started at $\log2$ and volatility $\sqrt6$ has positive probability to stay positive forever. On this event either swallowing is earlier or $q$ grows at least exponentially eventually by (9). Then $\int |r|^{-2}\dd s$ is finite and height stays positive.
+
+\lead{Remaining states.} For $q\le1/4$ the drift of $\log q$ is at least $1/3$, so this range is exited almost surely unless swallowing intervenes. From $1/4\le q\le2$, $|r|\ge\eta$, the drift stays above $3-2/\eta$ until $q=2$ or $|r|\le\eta$. A sufficiently large Brownian increment in one unit of clock time therefore forces an exit or earlier death with uniformly positive probability. By scaling, all these bounds apply after any restart, so the strong Markov property combines them. At every integer clock time the conditional probability of simultaneous killing is at most $1-c$ for some $c>0$. Martingale convergence to its indicator excludes that event. \done
+\newpage
+\pdfbookmark[1]{6. The boundary limit of the covariance}{conditioning}
+\heading{6. The boundary limit of the covariance}
+Under (8), define $p_{T_0}(w)$ as $p(Z_{T_0})$ on survival and as the frozen right-passage indicator on earlier death. Lemma 1 makes this exhaustive. Write $b(x,w)=\mathbb E_{\Q_x}p_{T_0}(w)$.
+
+\panel{\lead{Lemma 2.} For fixed $x>0$, locally uniformly in $w\in\HH$ as $z\to x$ through $\HH$,
+\[
+ \frac{G(z,w)}{J(z)}\longrightarrow
+ \frac{12}{I}\big[b(x,w)-p(w)\big]. \tag{10}
+\]}
+
+\lead{Proof.} Under ordinary SLE condition on right passage at $z$ and call this law $\mathbb P_z^+$. Then $G(z,w)=4p(z)(\mathbb E_z^+\ind_{\{X_w=1\}}-p(w))$ and $p(z)/J(z)\to3/I$ by the tail of the defining integral.
+
+Let $\theta$ be the earlier of a fixed time $N$ and the first hit of $d\in(0,x)$ by $X_t=g_t(x)-W_t$. At this common path stopping time the density of $\mathbb P_z^+$ relative to ordinary SLE is $p(Z_\theta(z))/p(z)$. On all stopped paths, the Loewner equation and Gronwall give
+\[
+ \sup_{t\le\theta}|Z_t(z)-X_t|\le |z-x|\exp(4N/d^2)
+\]
+if the right side is below $d/2$. Since
+$\Im Z_\theta(z)/\Im z=\exp(-2\int_0^\theta |Z_t(z)|^{-2}\dd t)$, the stopped densities converge uniformly to
+\[
+ \left(\frac{x}{X_\theta}\right)^{1/3}
+ \exp\left(-\frac23\int_0^\theta X_t^{-2}\dd t\right).
+\]
+Under ordinary SLE $\dd X=2\dd t/X+\sqrt6\dd B$. The displayed density has stochastic logarithm $-\int_0^\theta 2\dd B/(\sqrt6 X)$, exactly the bounded Girsanov change to (8). This proves total variation convergence on the stopped filtration.
+
+\sect{Removing the stop}
+Consider $z_n\to x$, $w_n\to w\in\HH$. At fixed $N,d$ the trace almost surely misses $w$ under ordinary SLE by [2, Theorem 2.4], hence also under $\Q_x$ up to $\theta$. If $w$ has been swallowed by $\theta$, a neighborhood is in the same filled component, so $w_n$ is eventually swallowed with the same winding sign. Otherwise the map is continuous near $w$ with positive height. Thus $p_\theta(w_n)\to p_\theta(w)$ almost surely. Total variation convergence now identifies the stopped average.
+
+On joint survival put $u_n=Z_\theta(z_n)$ and $v_n=Z_\theta(w_n)$. By the Markov property the extra probability over $p_\theta(w_n)$ equals $G(u_n,v_n)/(4p(u_n))$. It vanishes on earlier outer death and is bounded by one. For fixed $N,d$, $p(u_n)/J(u_n)\to3/I$ uniformly. On $X_\theta=d$ and limiting outer height $\ge h_0>2d$, (5) bounds the limsup of the error by $C(d/h_0)(1+\log(h_0/d))$.
+
+Use the stopped density convergence to take this limsup under $\Q_x$. Then let $N\uparrow\infty$, $d\downarrow0$ with $h_0$ fixed. The time cap becomes negligible and $p_\theta(w)\to p_{T_0}(w)$. By Lemma 1, paths with earlier death eventually have no error. All others have positive terminal height, so the exceptional probability vanishes as $h_0\downarrow0$. This proves convergence along every such sequence. The limit is continuous in $w$ by the same argument (or section 8), giving local uniformity. \done
+\newpage
+\pdfbookmark[1]{7. A real integral for the boundary problem}{integral}
+\heading{7. A real integral for the boundary problem}
+Use $\alpha=2/3$ and $q(w,v)=(\Im w)^{1/3}|w-v|^{-4/3}$ so that $\int_\RR q(w,v)\dd v=I$ and $\int_{-\infty}^0 q(w,v)\dd v=Ip(w)$. Put $c(v)=2$ for $v<0$, $c(v)=-1$ for $v>0$.
+
+\panel{\lead{Lemma 3.} For $x>0$ and $w\in\HH$, the boundary probability of section 6 equals
+\[
+ b(x,w)=\frac13+\frac1{3I}\left|\frac w{w-x}\right|^\alpha
+ \int_\RR c(v)\left|1-\frac{x}{v}\right|^\alpha q(w,v)\dd v . \tag{11}
+\]}
+
+\lead{Proof.} Let $\zeta=x/(x-w)\in\HH$. Change variables $u=x/(x-v)$ in the proposed integral. Put $d(u)=2$ for $0<u<1$ and $-1$ otherwise, and write
+\[
+ k(u)=|u(u-1)|^{-\alpha},\quad
+ P(\zeta,u)=(\Im\zeta)^{1/3}|\zeta(\zeta-1)|^\alpha k(u)|u-\zeta|^{-2\alpha}.
+\]
+The candidate is $b_0(\zeta)=1/3+(3I)^{-1}\int_\RR d(u)P(\zeta,u)\dd u$. In particular $v<0$ maps onto $(0,1)$. Cubing the positive factors verifies the Jacobian.
+
+\sect{The generator identity}
+Under (8) the process $\zeta=X/(X-Z)$ in the $X$ clock satisfies
+\[
+ \dd\zeta=\sqrt6\,\zeta\dd\beta+\frac{2\zeta^2}{\zeta-1}\dd s.
+\]
+Indeed $X-Z$ has relative drift $-2/(XZ)$ in physical time and zero noise. Write $z=\zeta$, $\bar z$ for its conjugate and use Wirtinger derivatives. The generator is
+\[
+ \mathcal L=3(z^2\partial_{zz}+2z\bar z\partial_{z\bar z}+\bar z^2\partial_{\bar z\bar z})
+ +\frac{2z^2}{z-1}\partial_z+\frac{2\bar z^2}{\bar z-1}\partial_{\bar z}.
+\]
+The key cancellation is
+\[
+ \mathcal LP=\partial_u(AP),\quad
+ A=-2u(u-1)\left(\frac{z}{(z-1)(u-z)}
+ +\frac{\bar z}{(\bar z-1)(u-\bar z)}\right). \tag{12}
+\]
+For direct verification insert $3P_z/P=1/z+1/(z-1)+1/(z-\bar z)+2/(u-z)$ and its conjugate, with $P_u/P=-\alpha(1/u+1/(u-1)+1/(u-z)+1/(u-\bar z))$. After division by $P$, (12) is a rational identity.
+
+On compact subsets of $\HH$ the first two derivatives in $z,\bar z$ are dominated by an integrable multiple of $k(u)(1+|u|)^{-2\alpha}$. The flux $AP$ tends to zero like $O(|u-j|^{1/3})$ at $j=0,1$ and is $O(|u|^{-5/3})$ at infinity. Integration on each of the three intervals gives $\mathcal L b_0=0$.
+\newpage
+\pdfbookmark[1]{8. Boundedness and terminal data}{limits}
+\heading{8. Boundedness and terminal data}
+The local martingale in section 7 must be bounded near the two singular endpoints and at infinity. Write $y=\Im\zeta$ and use the normalized kernel
+$Q_y(u)=y^{1/3}|u-\zeta|^{-4/3}$, of total mass $I$.
+
+\sect{The endpoints}
+Let $r=|\zeta-j|<1/4$ for $j=0$ or $1$. On $|u-j|<r/2$ the integral of $P$ is
+\[
+ O\left(y^{1/3} r^{2/3}r^{-4/3}\int_0^{r/2} t^{-2/3}\dd t\right)
+ =O((y/r)^{1/3}).
+\]
+For $r/2\le|u-j|\le1/2$ we have $P\le C Q_y$. Outside that range and away from $j$, the other endpoint singularity is integrable and the tail decays as $|u|^{-8/3}$. This proves boundedness near $j$. Away from both endpoints in a bounded region, split off small fixed neighborhoods of them and use the mass of $Q_y$ elsewhere.
+
+If $y/r\to0$ as $r\to0$, take $0<\lambda<1/4$. On $|u-\Re\zeta|\le\lambda r$ the weight $P/Q_y$ is $1+O(\lambda+y/r)$ and $d$ is constant for small $y/r$. Outside this interval the $Q_y$ mass is $O((y/(\lambda r))^{1/3})$, and the singular part of $P$ was bounded above. Letting $\lambda\downarrow0$ after the limit shows that $b_0$ approaches one on the $(0,1)$ side and zero on the other side.
+
+\sect{Infinity}
+Each of the intervals separated by zero and one has $k$-mass $\mathrm B(1/3,1/3)$, by the substitutions $u\mapsto1/u$ and reflection. Thus $\int d(u)k(u)\dd u=0$. For $r=|\zeta|>4$, subtract $r^{-4/3}$ from $|u-\zeta|^{-4/3}$ under the integral. On $|u|\le r/2$ the difference is bounded by $C|u|r^{-7/3}$. Since $\int_{|u|\le r/2}|u|k(u)\dd u=O(r^{2/3})$, this part is bounded after multiplication by $O(y^{1/3}r^{4/3})$. On $|u|>r/2$ the subtracted part is bounded by $Cy^{1/3}r^{-1/3}$ after multiplication. The original part is bounded by $C\int Q_y$ since $k=O(r^{-4/3})$ there. This proves the global bound.
+
+\sect{Identification}
+On earlier swallowing of $w$, $Z\to0$ and $\arg Z\to0$ or $\pi$ by local absolute continuity and section 2. Thus $\zeta\to1$ with $y/|\zeta-1|\to0$. A negative real approach of $Z$ puts $\Re\zeta$ on the interval side, yielding right passage. On survival, $X\to0$ and $Z$ tends to an interior point by Lemma 1. The right side of (11) tends to $p(Z_{T_0})$ by dominated convergence, using $C(1+|v|^{-\alpha})(1+|v|)^{-4/3}$ locally uniformly for interior $Z$. Thus the bounded local martingale has terminal value $p_{T_0}(w)$. Localization and bounded convergence prove Lemma 3. \done
+\newpage
+\pdfbookmark[1]{9. Expansion at the boundary}{expansion}
+\heading{9. Expansion at the boundary}
+Write $F(x,w)=b(x,w)-p(w)$. On $|w-i|\le1/2$ the kernel $q$ and its first spatial derivatives are bounded by $C(1+|v|)^{-4/3}$. The prefactor $|w/(w-x)|^\alpha$ is $1+O(x)$ with gradient $O(x)$. For $|v|>2x$ the difference $\big||1-x/v|^\alpha-1\big|$ is at most $Cx/|v|$, and inside $2x$ its integral is $O(x)$. Therefore
+\[
+ |F(x,w)|+|\nabla_w F(x,w)|\le C x(1+\log(1/x)),\quad 0<x<1/4. \tag{13}
+\]
+At $w=i$ the prefactor is $1+O(x^2)$. Split (11) into the two half-lines and substitute $|v|=xt$. This gives
+\[
+ \frac{3I}{x}F(x,i)=
+ \int_0^\infty f(t)(1+x^2t^2)^{-\alpha}\dd t+O(x),\qquad
+ f(t)=2(1+1/t)^\alpha-|1-1/t|^\alpha-1 .
+\]
+Here $f(t)=2/t+O(t^{-2})$ at infinity and $f(t)=O(t^{-2/3})$ at zero. Subtract $2\ind_{\{t>1\}}/t$ and apply dominated convergence to the integrable difference.
+
+\sect{Two finite parts}
+Set
+\[
+ c_\pm=\lim_{T\to\infty}
+ \left\{\int_0^T\big(|1\pm1/t|^\alpha-1\big)\dd t\mp\alpha\log T\right\}.
+\]
+The integral of the difference above is $2c_+-c_-$. Integration by parts gives
+\[
+ \begin{aligned}
+ c_+&=\alpha[1+\psi(1)-\psi(1-\alpha)],\\
+ c_-&=\alpha[-1+\pi\csc(\pi\alpha)-\psi(1)+\psi(\alpha)] .
+ \end{aligned}
+\]
+Indeed, for the plus sign the derivative term is $\alpha\int_0^{T/(T+1)}u^{-\alpha}\dd u/(1-u)$ by $u=t/(1+t)$. For the minus sign the integral on $(0,1)$ is $\mathrm B(1-\alpha,1+\alpha)-1$. On $(1,T)$ the boundary terms tend to $1-\alpha$ and the derivative term is $-\alpha\int_0^{1-1/T}u^{\alpha-1}\dd u/(1-u)$. Use $\int_0^1(u^{r-1}-1)\dd u/(1-u)=\psi(1)-\psi(r)$.
+
+Finally, substituting $u=(1+x^2t^2)^{-1}$ in the subtracted tail gives
+\[
+ 2\int_1^\infty\frac{\dd t}{t(1+x^2t^2)^\alpha}
+ =2\log(1/x)+\psi(1)-\psi(\alpha)+o(1).
+\]
+The reflection and multiplication formulas [3] give $2c_+-c_-=2+3\log3-\pi/\sqrt3$ and $\psi(1)-\psi(2/3)=\tfrac32\log3-\pi/(2\sqrt3)$. Thus
+\[
+ \frac{3I}{x}F(x,i)=2\log(1/x)+D+o(1),\qquad
+ D=2+\frac92\log3-\frac{\pi\sqrt3}{2}. \tag{14}
+\]
+\newpage
+\pdfbookmark[1]{10. The centered limit}{conclusion}
+\heading{10. The centered limit}
+Return to (6) with $\varepsilon$ fixed. On a level hit we have $|z'|=\varepsilon$ and $0<\Im z'\le1/R$. If $\Re z'<0$, reflect both sites by $v\mapsto-\bar v$. This preserves covariance, $J$ and the distance from $w'$ to $i$. Thus in the reflected coordinates $z'\to\varepsilon$ uniformly as $R\to\infty$.
+
+Call the event $t_\tau<V$, $|w'-i|\le1/2$ good. Under $\Pstar$ its complement has probability $O(\varepsilon^2)$ by (7) and the cutoff bound. By (1), dropping bad hits from the second term in (6) costs $O(\varepsilon)$. On good hits Lemma 2 gives
+\[
+ \frac{G(z',w')}{J(z')}=\frac{12}I F(\varepsilon,w')+o_\varepsilon(1),
+\]
+where $o_\varepsilon(1)$ tends to zero as $R\to\infty$ at fixed $\varepsilon$. This step needs no limiting distribution of $w'$. By (7), Cauchy--Schwarz and (13), replacing $w'$ by $i$ after division by $\varepsilon$ costs $O(\varepsilon(1+\log(1/\varepsilon)))$ in expectation. Restoring the missing mass costs $O(\varepsilon)$ since $|F|\le1$.
+
+\sect{Cancellation of the intermediate scale}
+By (2) and monotone convergence in (4), the early term in (6) is $K^2(\log R+\log\varepsilon+2B)/3+o_\varepsilon(1)$. Thus
+\[
+ \begin{aligned}
+ RC_6(R)-\tfrac{K^2}3\log R
+ &=\tfrac{K^2}3(\log\varepsilon+2B)+
+ \frac{12}{I\varepsilon} F(\varepsilon,i)\\
+ &\quad+O\big(\varepsilon(1+\log(1/\varepsilon))\big)+o_\varepsilon(1).
+ \end{aligned}
+\]
+By (14) the second term equals $(4/I^2)(2\log(1/\varepsilon)+D+o(1))$ as $\varepsilon\downarrow0$. Since $K^2=24/I^2$, the logarithms cancel. Taking the limsup of the absolute difference from $4(4B+D)/I^2$ first in $R$ and then sending $\varepsilon$ to zero proves convergence. Finally [3] gives
+\[
+ 4B=\psi(5/6)-\psi(1/2)=\frac{\pi\sqrt3}{2}-\frac32\log3,\qquad
+ 4B+D=2+3\log3 .
+\]
+This proves the theorem. \done
+
+\sect{References and scope}
+{\small
+[1] O. Schramm, \arx{math/0107096}{\emph{A percolation formula}}, Theorem 2 and Lemma 3.
+
+[2] G. F. Lawler and M. A. Rezaei, \arx{1211.4146}{\emph{Minkowski content and natural parameterization for the Schramm--Loewner evolution}}, Theorem 2.4.
+
+[3] NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/5.5}{section 5.5} and \href{https://dlmf.nist.gov/5.9}{section 5.9}.
+
+For related integral methods see J. Lenells and F. Viklund, \arx{1701.03698}{\emph{Schramm's formula and the Green's function for multiple SLE}}. Their Theorem 2.1 assumes $\kappa\le4$. Sections 5--8 prove the boundary identity used here directly at six. No priority claim is made.}
+\label{last}
+\end{document}

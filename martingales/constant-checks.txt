@@ -1,0 +1,25 @@
+relative drift of P_b residual = 0
+logarithmic test at one residual = 0
+tilted drift of T residual = 0
+relative drift of boundary density residual = 0
+h-transform L_*(F/x) - (L_Q F)/x residual = 0
+mapped noise factor for w residual = 0
+mapped drift for w residual = 0
+mapped noise factor for wb residual = 0
+mapped drift for wb residual = 0
+(LK - d_u(AK))/K residual = 0
+cubic endpoint flux at 0 residual = 0
+cubic endpoint flux at 1 residual = 0
+cubic endpoint flux at oo residual = 0
+cubic endpoint flux at -oo residual = 0
+cubic real-integral change of variable residual = 0
+
+Expected outer finite part = 0.703842708775861139231247696615
+x         U(x,i)                    U - log(1/x)/3       error vs target   quadrature gap
+1e-2       2.23702009153049049681    0.701963362867793374  -0.001879346      7.341e-55
+1e-6       5.30901271486192479748    0.703842528873833429  -1.79902e-7       1.6585e-50
+1e-12      9.91418308075186397526    0.703842708775681239  -1.799e-13        5.9084e-44
+Inner occupation B = 0.26819515333729055969956238277
+Outer finite part D = 4.22305625265516683538748617969
+Centered sign limit = 0.399045102482434887611621082812225699
+All checks passed.
