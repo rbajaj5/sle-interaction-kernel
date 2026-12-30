@@ -1,0 +1,216 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,amsmath,amssymb,mathpazo}
+\usepackage[scaled=0.89]{helvet}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=0.96in,bottom=0.97in,headheight=22pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{xcolor,microtype,fancyhdr}
+\definecolor{ink}{HTML}{182B3E}
+\definecolor{sea}{HTML}{07695F}
+\definecolor{side}{HTML}{506777}
+\definecolor{pale}{HTML}{EDF6F4}
+\definecolor{rulec}{HTML}{A6C9C5}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Joint SLE passage and qubit measurements},pdfsubject={Two-point tests and adaptive sampling}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}IMAGINARY GEOMETRY\enspace / \enspace QUANTUM AUTOMATA}
+\fancyhead[R]{\sffamily\footnotesize\color{side}A note on \href{https://arxiv.org/abs/2612.42871v1}{arXiv:2612.42871v1}}
+\fancyfoot[L]{\sffamily\footnotesize\color{side}Research note \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{sea}\thepage\enspace / \enspace 6}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.5pt\hfill}\vskip4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.055}
+\newcommand{\heading}[1]{{\fontsize{22}{25}\selectfont\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\FIB}{\mathsf{FIBONACCI}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\refline}[2]{\par\hangindent=1.7em\hangafter=1\makebox[1.7em][l]{\color{sea}\textbf{[#1]}}#2\par}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\G}{\mathcal G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\mathrm{TV}}
+\heading{Can a qubit reproduce two passage events?}
+The passage of one $\mathrm{SLE}_{8/3}$ curve past two points defines two correlated bits. Each bit separately has a rotating qubit's Born probability. The joint answer depends on the physical resources available. A single fixed measurement of the input pair fails. An adaptive experiment with fresh copies succeeds, at a cost that can have infinite mean.
+
+\sect{1\quad The two-point test}
+In the upper half-plane, run one chordal $\mathrm{SLE}_{8/3}$ from zero to infinity. This is a Gaussian free field flow line in Miller and Sheffield's imaginary geometry [1]. Let $X_x$ indicate that the curve passes to the right of $e^{i\theta}$, where $x=\tan(\theta/2)>0$. Its probability is $p_x=x^2/(1+x^2)$, also the probability of measuring one in $|\psi_x\rangle=(|0\rangle+x|1\rangle)/\sqrt{1+x^2}$.
+
+Set $p=p_x$, $q=p_y$, $\sigma=((x-y)/(x+y))^2$ and $\G(\sigma)=1-\sigma\,{}_2F_1(1,4/3;5/3;1-\sigma)$, with $\G(0)=1$. Complementing both left-passage indicators in [2, Theorem 2.1] gives
+\[
+ Z=\sqrt{p(1-p)q(1-q)}\,\G(\sigma),\quad
+ (P_{ab})_{a,b=0,1}=
+ \begin{pmatrix}(1-p)(1-q)+Z &(1-p)q-Z\\ p(1-q)-Z &pq+Z\end{pmatrix}.
+\]
+For $x=1$, $y=1/5$, the points are $i$ and $(12+5i)/13$. Here $p=1/2$, $q=1/26$ and $\sigma=4/9$. The calculation in the accompanying program gives
+\[
+ (P_{ab})\ \simeq\
+ \begin{pmatrix}0.49621073&0.00378927\\0.46532773&0.03467227\end{pmatrix}.
+\]
+\panel{\centering
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lr}
+\textbf{Experiment} & \textbf{Probability of two ones}\\[3pt]
+Two points on one SLE trace & $(1+5\G(4/9))/52\simeq0.03467227$\\
+Separate measurements on the two inputs & $1/52\simeq0.01923077$\\
+Projective measurements, $x$ then $y$ & $9/26\simeq0.34615385$\\
+Projective measurements, $y$ then $x$ & $9/338\simeq0.02662722$
+\end{tabular*}}
+The sequential tests start at $|0\rangle$ and project onto $(x|0\rangle+|1\rangle)/\sqrt{1+x^2}$ for outcome one. The squared overlap of the two test vectors is $9/13$. The first test disturbs the state, so the second marginal can change.
+
+\sect{2\quad Could a fixed joint detector do better?}
+Even an entangling four-outcome POVM on $|\psi_x\rangle\otimes|\psi_y\rangle$ cannot work for all input pairs. Taking $x,y$ independently to zero or infinity forces deterministic, distinct outputs on the four computational basis states. Each positive effect bounded by identity must be one on its own basis vector and zero on the other three. Thus the detector is the product basis measurement, already contradicted above.
+
+If the pair is known when preparing the state, the diagonal density matrix with entries $P_{ab}$ trivially works. This encodes the answer in the preparation.
+\newpage
+\heading{A test with eight distinct settings}
+Now take $x,y$ as measurement settings on a \emph{fixed} shared quantum state. Allow any binary local measurements. Alternatively, the first device may send a single quantum memory to the second device. Include all shared resources in the dimension count. An external shared random seed or a separate classical record can bypass that count.
+
+\sect{3\quad A rank restriction}
+Let $\tau_{i,a}$ be the unnormalized state available to the second device after the first device uses setting $i$ and obtains bit $a$. Put $\rho_i=\tau_{i,0}+\tau_{i,1}$, $\alpha_i=\tr\tau_{i,1}$. If $E_j$ is the second device's effect for one, the covariance is
+\[
+ C_{ij}=\tr[(\tau_{i,1}-\alpha_i\rho_i)E_j].
+\]
+The first factor is traceless Hermitian. A $d$-dimensional memory therefore gives $\operatorname{rank}C\le d^2-1$. This includes signaling through that memory. For a fixed bipartite state, the same bound applies on either side by taking its conditional states.
+
+\panel{\lead{A robust obstruction.} Set $(x_1,x_2,x_3,x_4)=(1/2,4/5,5/4,2)$ and $y_i=51x_i/50$. No settings coincide. Any such model with a qubit on either local side, or one qubit of sequential memory, incurs more than $0.02$ total variation error on at least one of the 16 pairs.}
+
+The SLE covariance is within $2\cdot10^{-6}$ entrywise of the matrix
+\[
+ M=10^{-6}\begin{pmatrix}
+151689&99976&61849&31172\\105229&223886&124058&61389\\
+65490&130757&221948&98373\\33227&64994&103529&148127
+\end{pmatrix}.
+\]
+The verifier encloses each entry by the positive series on page 3. Exact symmetric elimination gives four positive pivots for $(M+M^\top)/2-0.0665I$. If a joint law is within $\epsilon$ in total variation (half the sum of absolute cell errors), the covariance changes by at most $0.807\epsilon+\epsilon^2$. Indeed $(X-p)(Y-q)$ has range of length $\max(p,1-p,q,1-q)\le0.807$ here. Recentering costs at most $\epsilon^2$. At $\epsilon=0.02$, the operator norm of the difference from $M$ is at most
+\[
+ 4(0.000002+0.807\cdot0.02+0.02^2)=0.066168<0.0665.
+\]
+A matrix this close has no real null vector, contradicting rank at most three.
+
+\sect{4\quad The whole family has unbounded rank}
+For any distinct $x_1,\ldots,x_m>0$ take the same list on both sides. The matrix $U_{ij}=4x_ix_j/(x_i+x_j)^2$ is the Gram matrix of $2x_i\sqrt{s}\,e^{-x_i s}$ on $s>0$. It is positive definite by independence of distinct exponentials. The correlation matrix is a positive series of entrywise powers of $U$ with first coefficient $1/5$. Each power is a tensor Gram matrix. Rescaling by nonzero standard deviations preserves rank $m$. No fixed finite dimension covers every setting. Sharing a sampled SLE curve would supply a classical model directly.
+\newpage
+\heading{A joint sampler with fresh copies}
+The next construction takes two sources of identical, independent real-amplitude qubits. It uses joint operations, classical randomness, and a random number of fresh preparations. Neither input parameter is supplied to the algorithm. The construction is our deduction from [2].
+
+\sect{5\quad Isolating the part that must change}
+Write $a=p(1-q)$, $b=(1-p)q$, $D=a+b$. Measure the pair with three orthogonal projections onto $00$, $11$, and the span of $10,01$. Return either equal outcome immediately. On the third outcome, of probability $D$, the surviving state in the ordered basis $(10,01)$ is
+\[
+ |\xi\rangle=\sqrt r\,|10\rangle+\sqrt{1-r}\,|01\rangle,\qquad
+ r=a/D,\quad s=2r-1,\quad t=4r(1-r)=1-s^2.
+\]
+Prepare further copies of this conditional state by retrying on fresh pairs. If $D=0$ the third outcome never occurs. An ordinary basis measurement of $\xi$ gives an $r$-coin.
+
+\lead{A quantum coin.} Label the two basis vectors of $\xi$ by logical bits. On two independent copies test the orthogonal Bell states $(|01\rangle+|10\rangle)/\sqrt2$ and $(|00\rangle-|11\rangle)/\sqrt2$. Their probabilities are $t/2$ and $(1-t)/2$. Repeat on the residual outcome. The resulting coin has probability $t$. The coherence in the two-dimensional branch matters. This is a quantum Bernoulli factory, related to [3].
+
+\sect{6\quad Turning the SLE series into a probability law}
+Let $u=1-\sigma$, $a_0=1$ and $a_k/a_{k-1}=(3k+1)/(3k+2)$. Then
+\[
+ \G(\sigma)=\sum_{k\ge1}(a_{k-1}-a_k)u^k .
+\]
+After $m$ terms the remainder is between zero and $a_m u^{m+1}$. At coincidence use the limit. For $D>0$ put $c=\sqrt t=2\sqrt{ab}/D$. Direct substitution gives $\sigma=(1-c)/(1+c)$ and $2Z/D=c\G(\sigma)$. Define $g(t)=c\G(\sigma)$.
+
+\panel{\lead{Positive mixture.} The required correction is the generating function of a positive integer $K$,
+\[
+ g(t)=\sum_{k\ge1}w_k t^k,\qquad w_1=\frac25,\qquad
+ \frac{w_{k+1}}{w_k}=\frac{6k-3}{6k+5}.
+\]
+Conditionally on $K\ge k$, stop at $k$ with probability $2/(6k-1)$. To draw a $g$-coin, require all $K$ independent $t$-coins to succeed. A failure permits immediate exit.}
+
+To verify the mixture, $a_k$ are the moments of a $\mathrm{Beta}(4/3,1/3)$ variable. Weighting its law by one minus that variable gives mass $1/5$ and, after normalization, $V\sim\mathrm{Beta}(4/3,4/3)$. Thus $\G=(u/5)\E(1-uV)^{-1}$. Since $u=2c/(1+c)$ and $2V-1$ is symmetric,
+\[
+ g(t)=\frac25 t\,\E\frac1{1-t(2V-1)^2}.
+\]
+The square has law $\mathrm{Beta}(1/2,4/3)$, giving the weights. Their sum is $g(1)=1$.
+\newpage
+\heading{Recovering all four probabilities}
+\panel{\lead{Finish the two-dimensional branch.} On a successful $g$-coin, output $00$ or $11$ by a fair coin. Otherwise draw a nonnegative integer $L$ by the rule below and take a majority among $2L+1$ fresh $r$-coins. Output $10$ if ones win and $01$ otherwise. The case $t=1$ never reaches this last step.}
+
+\sect{7\quad The random majority length}
+Use the coefficients of $C(t)=(1-g(t))^{-1}=\sum_{n\ge0}c_nt^n$. They are rational, with $c_0=1$ and $c_n=\sum_{k=1}^n w_kc_{n-k}$. Define
+\[
+ d_n=4^{-n}\binom{2n}{n},\qquad R_n=c_n/d_n,\qquad \pr(L\ge n)=R_n.
+\]
+We must prove these tails decrease to zero. Put $e_n=\sum_{i=0}^n c_i c_{n-i}$. The weight recurrence gives $6t(1-t)g'+(3t-1)g=2t$. Substitute $g=1-1/C$ and compare coefficients to obtain
+\[
+ (6n+1)c_n-(6n-3)c_{n-1}=e_n-e_{n-1},\qquad n\ge1.
+\]
+Draw $P\sim\mathrm{Beta}(1/2,1/2)$ once, then count successes $I_n$ in the first $n$ flips of a $P$-coin. Integration gives $\pr(I_n=i)=d_i d_{n-i}$, hence $e_n=\E R_{I_n}R_{n-I_n}$.
+
+Assume inductively that $R_0,\dots,R_{n-1}$ are nonincreasing. Temporarily replace $R_n$ by $R_{n-1}$. Both counts $I_n,n-I_n$ are nondecreasing on this coupling. The modified expectation is therefore at most $e_{n-1}$. Restoring the actual value changes just the two endpoints, so
+\[
+ e_n-e_{n-1}\le 2d_n(R_n-R_{n-1}).
+\]
+Using $d_n/d_{n-1}=1-1/(2n)$ in the recurrence gives
+$0<R_n\le(6n-2)R_{n-1}/(6n-1)$. Since $R_0=1$ and the product of these factors tends to zero, this is a probability law. Continue from length index $n$ to $n+1$ with rational probability $R_{n+1}/R_n$.
+
+\sect{8\quad Correctness and cost}
+Count a winning majority as $+1$, a loss as $-1$. For a fixed length $2\ell+1$ its mean is $s\sum_{k=0}^\ell d_k t^k$. Indeed, going from $2k-1$ to $2k+1$ votes changes the sign only from a one-vote margin followed by two opposite votes. The binomial difference is $s d_k t^k$. Averaging over $L$ gives mean $sC(t)=s/(1-g(t))$ for $t<1$.
+
+The two equal outcomes each gain $Dg/2=Z$. The two unequal outcomes have sum $D(1-g)$ and difference $Ds=a-b$, so their masses are exactly $a-Z,b-Z$. This proves all four cells.
+
+The sampler halts almost surely. If $D>0$ its expected copy count is infinite. At $t=1$ it uses all $K$ tests and $\E K=\infty$. For $t<1$ the majority step has positive probability and $\sum R_n\ge\sum c_n=C(1^-)=\infty$.
+\newpage
+\heading{Why coincidence costs infinitely much}
+Consider the midpoint pair with angles $\pi/2$ and $\pi/2+\delta$, $|\delta|\le\pi/2$. One input is fixed. Now count calls to the phase gate $\operatorname{diag}(1,e^{i\delta})$, with all other operations independent of $\delta$. Up to a global phase and fixed unitaries, one such call prepares the second input. Adaptive circuits may stop on classical outcomes. Different stopping histories remain separate. Count all retries. The cost below is the expectation at $\delta=0$.
+
+\sect{9\quad A fractional power at equal settings}
+For this pair $D=1/2$, $t=\cos^2\delta$, and the chance of differing outcomes is
+\[
+ f(\delta)=\frac{1-g(\cos^2\delta)}2
+ =\frac{1-\cos\delta\,\G(\tan^2(\delta/2))}2 .
+\]
+If $\sigma>0$, let $M$ be geometric on $0,1,\ldots$ with parameter $\sigma$. Then
+$1-\G(\sigma)=\E a_M$. The identity
+\[
+ (k+1)(3k+1)^3-k(3k+2)^3=2k+1
+\]
+implies $a_k\ge(k+1)^{-1/3}$ by induction. Jensen's inequality gives $1-\G\ge\sigma^{1/3}$. Thus for $x=|\sin(\delta/2)|$ we have $f(\delta)\ge x^{2/3}/2$, whereas $f(0)=0$.
+
+\panel{\lead{Cost at equality.} A sampler accurate within total variation $\epsilon$ at every setting of this slice satisfies, for $0<\epsilon\le 2^{-1/3}/12$,
+\[
+ \boxed{\quad \E_0[\text{phase calls}]\ge\frac{1}{6\sqrt{3\epsilon}} .\quad}
+\]
+Exact sampling requires infinite expected calls at equality. This conclusion applies even if only the disagreement bit is required.}
+
+\sect{10\quad The hybrid argument}
+One phase call changes any input state by at most $x$ in trace distance, including an entangled input. For a purification with phase-branch weight $r$, the overlap is $1-r+re^{i\delta}$, of squared magnitude at least $1-x^2$. Later processing cannot increase trace distance.
+
+Compare experiments that use phase zero for the first $k$ calls and phase $\delta$ thereafter. Successive experiments differ by at most $x\pr_0(\text{call } k+1\text{ is reached})$, since their earlier histories agree. Summing and using almost sure termination gives output distance at most $x\,\E_0[\text{phase calls}]$. This proof also works with a finite truncation followed by a limit.
+
+Uniform error at most $\epsilon$ gives $x\,\E_0[\text{phase calls}]\ge x^{2/3}/2-2\epsilon$. Choose $x=(12\epsilon)^{3/2}$ for the displayed bound. For zero error take $x\downarrow0$.
+
+\lead{Scope.} The argument concerns unknown, continuously variable phases. It gives no such lower bound for a pair specified numerically in advance, or for Say's single measurement on Fibonacci inputs [4].
+\newpage
+\heading{Matching the exponent at equality}
+The full two-bit law on the midpoint slice admits uniform error $\epsilon$ with $O(\epsilon^{-1/2})$ expected phase calls at equality. This is a query bound. The construction can use substantial classical work and many calls away from equality.
+
+\sect{11\quad A cheap disagreement test}
+Draw $K$ as on page 3. If $K\le L_0$, take a symmetric random walk of $2K$ steps with endpoint $S$. Use $|S|$ phase calls on an equal superposition and measure in the plus/minus basis. The minus probability averaged over the walk is $(1-\cos^{2K}\delta)/2$. For $K>L_0$, return zero. Call the resulting probability $\widehat f$. It vanishes at equality. With $T_k=\pr(K>k)$,
+\[
+ 0\le f-\widehat f\le T_{L_0}/2,\qquad
+ T_k=\prod_{i=0}^{k-1}\frac{6i+3}{6i+5}\le(k+1)^{-1/3}.
+\]
+The bound follows by cubing consecutive factors. Since $w_k=2T_{k-1}/(6k-1)$ and $\E(|S|\mid K=k)\le\sqrt{2k}$, the expected query count is $O(L_0^{1/6})$.
+
+\sect{12\quad Routing all four outcomes}
+Use the first measurement on page 3. In its unequal branch we need an orientation test with probability $1-g$, and otherwise return a fair equal pair. Here $g=g(t)$ and $t=\cos^2\delta$. A $t$-coin takes two phase calls in a plus/minus test. An $r$-coin costs one call because $r=1-q$. Open a gate with probability $Q=1-t(1-f)^3$ by testing one $t$-coin and three independent disagreement bits. If closed, return a fair equal pair. At equality this gate is always closed.
+
+When open, run a race with four equally likely labels. For each attempt test the probability under its chosen label, independently of the past,
+\[
+ 1-g,\qquad (1-g)(g-2t/5)/2,\qquad
+ (1+g)g(1-t)/2,\qquad t(1-g)(3+5g^2)/40.
+\]
+Each is a product or mixture of coins from page 3. For $g-2t/5$ require a successful $g$-coin with $K\ge2$. The four probabilities sum to $Q$ by expansion. Retry on failure. A success on the first label invokes the random majority on page 4. Other successes give a fair equal pair. The overall chance of invoking the majority in the unequal branch is $Q(1-g)/Q=1-g$ when $Q>0$.
+
+\lead{Finite cutoffs.} Use $\widehat f$ in the gate for $L_0=\lceil(6/\epsilon)^3\rceil$. This changes its decision probability by at most $3T_{L_0}/2\le\epsilon/4$. In the ideal gate, capping the race at $m$ attempts costs at most $Q(1-Q/4)^m\le4/m$. Choose $m\ge16/\epsilon$. Cap each race $K$ at $b$ with $3m T_b\le\epsilon/4$, and cap the majority index at $h$ with $R_{h+1}\le\epsilon/4$. Use any fixed output on overflow. Coupling bounds the total error by $\epsilon$. At equality the race is never run, proving the claimed order.
+\vfill
+{\footnotesize
+[1] Miller and Sheffield, \href{https://arxiv.org/abs/1302.4738}{Imaginary geometry IV}, \S2.3. \quad [2] Beliaev and Johansson Viklund, \href{https://arxiv.org/abs/1012.5206}{Schramm's two-point observable}, Thm.~2.1. \quad [3] Yuan et al., \href{https://arxiv.org/abs/1607.00610}{Experimental Quantum Randomness Processing}. \quad [4] Say, \href{https://arxiv.org/abs/2612.42871}{arXiv:2612.42871}, Eq.~(8).}
+\end{document}

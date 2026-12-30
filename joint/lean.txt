@@ -1,0 +1,9 @@
+some 20000
+'Joint.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.discord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.reverse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.cusp_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.cap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.tail_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.tv_two_percent' does not depend on any axioms
