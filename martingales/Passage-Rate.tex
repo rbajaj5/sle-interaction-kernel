@@ -1,0 +1,364 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage[letterpaper,margin=.95in,top=.97in,bottom=.98in,headheight=23pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage{courier}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172C42}
+\definecolor{teal}{HTML}{056761}
+\definecolor{mist}{HTML}{EDF6F4}
+\definecolor{slate}{HTML}{4F667A}
+\definecolor{rulec}{HTML}{A8C6C6}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The first correction to the centered SLE6 passage covariance}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}RANDOM CURVES\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{slate}Two-point passage at criticality}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}AI-assisted research draft for review\qquad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\quad / \quad\pageref{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .55pt\hfill}\vskip4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{\pdfbookmark[1]{#1}{page\thepage}{\fontsize{20}{23}\selectfont\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+\newcommand{\Et}{\mathbb E^\dagger}\newcommand{\Pt}{\mathbb P^\dagger}
+\newcommand{\Es}{\mathbb E_*}\newcommand{\Ps}{\mathbb P_*}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\one}{\mathbf 1}
+\newcommand{\HH}{\mathbb H}\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\src}{\href{https://github.com/rbajaj5/sle-interaction-kernel/blob/819d2ae1100362a3eb54056f2dc971d3f473e59d/martingales/Passage-Constant.tex}{[P]}}
+\linespread{1.04}
+\raggedbottom
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+
+\head{Result and scope}{The first correction to the centered\\$\mathrm{SLE}_6$ passage covariance}
+For chordal $\mathrm{SLE}_6$ from zero to infinity in $\HH$, let $G(z,w)$ be the covariance of the two right-passage signs $X_z,X_w\in\{-1,1\}$ on the same trace. Set $C_6(R)=G(i,iR)$. In the notation of the pinned manuscript \src,
+\[
+ I=\mathrm B(1/2,1/6),\qquad K=2\sqrt6/I,\qquad
+ c_6=\frac{8+12\log3}{I^2}=0.3990451024824348876\ldots .
+\]
+\boxit{\textbf{Main result for review.} Using the one-point sign martingale and the boundary diffusion and integral in \src, the estimate proved below is
+\[
+ RC_6(R)-\frac{K^2}{3}\log R-c_6
+ =\frac{8}{27\sqrt3\,\pi R}
+   +O\!\left(R^{-14/13}(\log R)^{37/13}\right).
+\]
+Thus the centered error has order $R^{-1}$. For the original sign covariance the new term has order $R^{-2}$. For indicator covariances divide all terms by four.}
+\sub{Where the correction comes from}
+Section 9 of \src\ has a nonzero linear term in the normalized finite part. At an intermediate radius $L=\eps R$ it would give an apparent error of order $\eps$. But the reflection that makes the inner point approach the positive axis also shifts the mean horizontal position of the outer point. Its leading contribution cancels that linear term. The next contribution is a quadratic covariation in the tilted inner clock.
+\sub{Quantitative boundary estimate}
+Write $J(z)=(\Im z/|z|)^{1/3}$ and let $F$ be the integral on page 2. For $0<x<1/4$, $|w-i|\le1/2$, $|z|=x$, $\Re z>0$ and $r=2\Im z/x$ sufficiently small, we obtain
+\[
+ \frac1x\left|\frac{G(z,w)}{J(z)}-\frac{12}{I}F(x,w)\right|
+ \lesssim \ell^{-5}r^{5/3-9\ell/4} x^{-\ell},
+ \qquad 0<\ell\le1/12,\quad r<c_0\ell .\tag{1}
+\]
+The implied constant and $c_0>0$ are absolute. For arbitrary approaches to a fixed $x>0$ the corresponding unscaled error is locally Lipschitz at the boundary. Pages 4--6 give the estimates, including the conditioned probability.
+\sub{Scope}
+This is a proposed refinement for independent review. The rate proof uses no quantitative assumption about simultaneous swallowing. Page 9 lists the inputs, the conditional endpoint estimate and the checks. Page 10 derives the pointwise identification without invoking Lemma 2. The original manuscript is unchanged.
+\newpage
+\head{The finite part}{1.\quad The normalized finite part}
+Write $\alpha=2/3$, $q(w,v)=(\Im w)^{1/3}|w-v|^{-4/3}$ and $c(v)=2$ on $v<0$, $-1$ on $v>0$. In \src, $p(w)=I^{-1}\int_{-\infty}^0 q(w,v)\dd v$ and the boundary formula is
+\[
+ F(x,w)=\frac{1}{3I}\int_\R c(v)q(w,v)
+ \left[\left|\frac{w}{w-x}\right|^\alpha |1-x/v|^\alpha-1\right]\dd v .
+\]
+Let $A=(1+x^2)^{-1/3}$, $k(u)=(1+u^2)^{-\alpha}$ and
+$f(t)=2(1+1/t)^\alpha-|1-1/t|^\alpha-1$. Splitting at zero gives the exact identity
+\[
+ H(x):=\frac{3I}{x}F(x,i)
+ =A\int_0^\infty f(t)k(xt)\dd t+\frac{I(A-1)}{2x}.
+ \tag{2}
+\]
+\sub{Split at $1/x$}
+Set $g(t)=f(t)-2\one_{t>1}/t$. Then $g=O(t^{-2/3})$ at zero, is bounded near one, and $g(t)=-1/(9t^2)+O(t^{-3})$ for $t\ge2$ by Taylor expansion. For $0<x<1/4$,
+\[
+ \left|\int_0^\infty g(t)[k(xt)-1]\dd t\right|
+ \lesssim x^2\int_0^{1/x} t^2|g(t)|\dd t+\int_{1/x}^\infty |g(t)|\dd t
+ \lesssim x .
+\]
+In fact, replacing $g$ by $-1/(9t^2)$ in this difference costs $O(x^2\log(e/x))$ by the same split. The replacement contributes
+\[
+ \frac{x}{9}\int_0^\infty\frac{1-k(u)}{u^2}\dd u
+ =\frac{x}{9}\alpha\,\mathrm B(1/2,\alpha+1/2)=\frac{Ix}{54},
+\]
+by integration by parts. The subtracted tail $2\int_x^\infty k(u)\dd u/u$ equals $2\log(1/x)+\psi(1)-\psi(\alpha)+O(x^2)$, since the derivative after centering is $2(1-k(x))/x=O(x)$ and $v=(1+u^2)^{-1}$ gives the digamma constant.
+
+\sub{Normalization matters}
+For clarity, integration by parts on the two half-lines as in \src, Section 9, gives
+\[
+ \int_0^\infty g=\alpha[3+3\psi(1)-2\psi(1-\alpha)-\psi(\alpha)-\pi\csc(\pi\alpha)]
+ =2+3\log3-\pi/\sqrt3 .
+\]
+Since $A=1-x^2/3+O(x^4)$, the last term of (2) adds $-Ix/6+O(x^3)$. Hence
+\boxit{\[
+ H(x)=2\log(1/x)+D-\frac{4I}{27}x+O(x^2\log(e/x)),\qquad
+ D=2+\frac92\log3-\frac{\pi\sqrt3}{2}.
+ \tag{3}
+\]}
+Thus $O(x)$ is sharp for the normalized remainder after the constant. In the repository's numerical normalization $U=H/6$, the slope is $-2I/81$.
+
+
+
+\sub{Numerical check}
+At 55 digits the direct and rescaled quadratures agree to within $10^{-42}$ at $x=10^{-12}$. The numerical slope and its predicted limit are
+\[
+ \frac{H(x)-2\log(1/x)-D}{x}\approx -1.07940028797249,\qquad
+ -4I/27=-1.07940028795004\ldots .
+\]
+\newpage
+\head{Horizontal derivative}{2.\quad The outer point moves}
+Use $\mathcal H(x,w)=3I F(x,w)/x$, so $\mathcal H(x,i)=H(x)$ on page 2. Write $w=u+iy$. Uniformly on $|w-i|\le1/2$ and $0<x<1/4$,
+\[
+ \|\mathcal H(x,\cdot)\|_{C^2}\lesssim\log(e/x),\qquad
+ \partial_u\mathcal H(x,i)=\frac{2I}{9}+O(x\log(e/x)).\tag{4}
+\]
+Indeed $q(w,v)$ and its first two spatial derivatives are bounded by $C(1+|v|)^{-4/3}$. With $A_w=|w/(w-x)|^\alpha$, $A_w-1$ is $O(x)$ in $C^2$. Put $D_x(v)=|1-x/v|^\alpha-1$. On $|v|\le2x$ its absolute integral is $O(x)$ by scaling. Outside that interval,
+\[
+ D_x(v)=-\alpha x/v+O(x^2/v^2).
+\]
+These facts prove the norm bound by integration.
+\sub{The derivative at the imaginary axis}
+At $w=i$, $\partial_u A_w=A\,\alpha x/(1+x^2)$ and $\partial_u q(i,v)=\tfrac43v(1+v^2)^{-5/3}$. Differentiating the prefactor contributes
+\[
+ \frac{A\alpha}{1+x^2}\int_{\R}c(v)q(i,v)(1+D_x(v))\dd v
+ =\frac I3+O(x\log(e/x)).
+\]
+The derivative of the kernel contributes
+\[
+ \frac A x\int_{\R} c(v)\,\partial_u q(i,v)D_x(v)\dd v
+ =-\frac{4\alpha}{3}\int_\R c(v)(1+v^2)^{-5/3}\dd v
+ +O(x\log(e/x))=-\frac I9+O(x\log(e/x)).
+\]
+For the error, the factor $v$ in $\partial_u q$ makes the inner interval cost $O(x)$ after division by $x$. The outer Taylor remainder costs $O(x\log(e/x))$. The last integral is $\tfrac12\mathrm B(1/2,7/6)=I/8$. This proves (4).
+\sub{The cancellation to be checked}
+If a reflected outer point $w'$ has horizontal mean $(2/3)x+O(1/R)$, the first-order terms in the expansion around $i$ sum to
+\[
+ -\frac{4I}{27}x+\frac{2I}{9}\cdot\frac{2x}{3}=0.
+\]
+We will need the coefficient hidden inside that $O(1/R)$ and bounds for the vertical mean and the second moment. Page 8 derives them under the stopped tilt.
+\sub{Conventions for the stochastic estimates}
+We use the strong Markov property on joint survival. All clocks stop at their own lifetimes. Density changes use deterministic finite clock times and Tonelli for positive integrals. At a hitting time first restrict to a hit by clock time $n$, evaluate with the density at $n$, then increase $n$. This avoids assigning a density at infinity.
+\newpage
+\head{A covariance bound}{3.\quad A symmetric covariance bound}
+Let $W=-\sqrt6 B$ for standard Brownian motion $B$, $Z_t(z)=g_t(z)-W_t$ and $\dot g_t=2/Z_t$. Schramm's passage formula gives $p(z)=I^{-1}\int_{\Re z/\Im z}^\infty(1+t^2)^{-2/3}\dd t$ for right passage. By It\^o, $2p(Z_t(z))-1$ has differential $-a_z(t)\dd B_t$, with
+\[
+ a_z(t)=K(\Im Z_t(z))^{1/3}|Z_t(z)|^{-4/3}.
+\]
+Freeze the sign at killing and put its coefficient equal to zero. Isometry gives $G(z,w)=\E\int a_z a_w\dd t$. The expected remaining integral conditionally at a finite stop is $G$ of the surviving coordinates, zero after a death. This applies on the finite part of any stop by truncation. Also $0\le G\le 1-(2p(z)-1)^2\le 2J(z)$ by the absolute deviation of a sign and the one-point tail bound in \src, Section 2.
+\sub{Separation under common noise}
+For distinct $U=Z_t(z), V=Z_t(w)$, put $m=|U||V|$, $q_0=|U-V|/\sqrt m$ and $\Lambda=\Im U\,\Im V/|U-V|^2$. Since $\partial_t\log|U-V|=-2\Re(1/(UV))$,
+\[
+ \partial_t\log\Lambda=-2|1/U-1/\bar V|^2\le-2q_0^2/m,\qquad
+ a_z a_w=K^2\Lambda^{1/3}q_0^{2/3}/m .
+\]
+The conjugate is essential for equality. First we prove $G\lesssim\Lambda^{1/3}$. We may assume $\Lambda\le1$ initially and hence throughout. For $l=\log q_0$, the physical generator $\mathcal L$ gives
+\[
+ \mathcal L l=\Re\left(-2/(UV)+1/(2U^2)+1/(2V^2)\right),\quad
+ \partial_t\langle l\rangle=\tfrac32(\Re(1/U+1/V))^2 .
+\]
+As $q_0\to0$ the rescaled pair $(U,V)/\sqrt m$ approaches the set $\{(1,1),(-1,-1)\}$ since the product of the imaginary parts is $\Lambda q_0^2$. Thus $m\mathcal L l\to-1$, $m\partial_t\langle l\rangle\to6$, and $m\mathcal L(q_0^{1/6})/q_0^{1/6}\to-1/12$ uniformly. Take a nonnegative smooth cutoff $\phi(q_0)$ equal to $q_0^{1/6}$ near zero and zero outside a slightly larger interval. On the transition interval $m|\mathcal L\phi|$ is bounded by rescaling. Hence for large $A$,
+\[
+ m\mathcal L[\Lambda^{1/3}(A+\phi)]\le-c\Lambda^{1/3}q_0^{2/3}.
+\]
+Stop on compact subsets off the diagonal, discard the positive terminal term and exhaust the domain by monotone convergence of the integral. This proves the bound.
+\sub{A symmetric gain at separated radii}
+For $b=3/8$ or $b=2/3-\ell$ with $0<\ell\le1/12$, write $\Delta=2/3-b$. Then
+\[
+ G(U,V)\lesssim\Delta^{-1}\Lambda^{1/3}q_0^{-2b}.\tag{5}
+\]
+Assume by symmetry $n=|V|/|U|\ge1$. For $n\le C_0/\Delta$ use $q_0^2\le4n$ and the preceding bound. For larger $n$, put $P=\Lambda^{1/3}q_0^{-2b}$. By the displayed drifts, for $\varphi=\arg U$,
+\[
+ |U|^2\mathcal LP/P=-2/3-b\cos(2\varphi)+3b^2\cos^2\varphi+O(1/n).
+\]
+The principal part is $-\Delta+(3b^2-2b)\cos^2\varphi\le-\Delta$. Take $C_0$ large. Also $|U|^2 a_z a_w/P=O(n^{b-2/3})=O(1)$. Stop at return to $C_0/\Delta$ or death. The negative drift of $C\Delta^{-1}P$ pays for the bracket to that time and its terminal value dominates $G$ on return. Localization and Fatou give (5), with zero remaining covariance at a death.
+\newpage
+\head{The stopped weight}{4.\quad A stopped weight for distortion}
+Fix $w\in\HH$, $x>0$ and $d\le\min(x,|x-w|)/100$. Put $r=d/x$, $Y=\Im w$. Use the real coordinate $X=g_t(x)-W_t$ in the clock $ds=dt/X^2$ before its first zero. In this clock
+\[
+ X_s=x\exp(\sqrt6 B_s^0-s),\qquad
+ t_s=\int_0^s X_j^2\dd j,\qquad \delta_s=d e^{-2s}/X_s,\quad A_s=\int_0^s\delta_j\dd j ,
+\]
+with $B^0$ standard Brownian motion. The exponential representation runs for all finite $s$ and $t_\infty<\infty$ a.s. Stop at $\sigma$ when $\delta_s$ or $A_s$ first reaches a small $\eta$. Take $r<\eta/4$. For $|z-x|\le d$ write $h=\Im z$, $U=Z_{t_s}(z)$ and $V=Z_{t_s}(w)$. Up to $\sigma$,
+\[
+ |U-X|\le 2d e^{-2s},\qquad \Im U=h e^{-2s}(1+O(A_s)). \tag{6}
+\]
+Indeed $e_s=(U-X)e^{2s}/d$ satisfies $e_s'=2\delta_s e_s^2/(1+\delta_s e_s)$, $|e_0|\le1$. Integration up to a first exit from $|e|<2$ excludes that exit. Use $\partial_s\log\Im U=-2|X/U|^2$ for the second estimate. A miss forces inner death at $t_\infty$.
+
+For $|\Re z-x|\le d^2/x$ there is a stronger estimate. Since $\Re e_s=O(r+A_s)$,
+\[
+ \left||U/X|-1\right|\lesssim\delta_s(r+A_s)+\delta_s^2,\qquad
+ \left|\log\frac{\Im U}{h e^{-2s}}\right|\lesssim r^2+A_s^2+\int_0^s\delta_v^2\dd v .\tag{7}
+\]
+The second bound follows by integrating the first and using $2rA_s\le r^2+A_s^2$.
+\sub{A weight with a strictly negative drift}
+Until $\sigma$ or outer death $D_*$ in this clock, put $q=|U-V|/X$, $a=1-X/V$, and
+\[
+ P_s=(x\Lambda(U,V)/h)^{1/3} q^{-2b}|V/X|^b,\qquad
+ W_s^{(j)}=\delta_s^j P_s,\qquad k=j-2b .
+\]
+We use two choices. For general approach set $(b,k,j)=(3/8,1/4,1)$ and take $\ell=1/12$ for estimates. For (7) use
+\[
+ b=2/3-\ell,\qquad k=1/3-\ell/4,\qquad j=5/3-9\ell/4,\qquad 0<\ell\le1/12 .
+\]
+The relative drift of $W^{(j)}$ is, with $u=\Re a$, $v=\Im a$,
+\[
+ 3k^2-k+(6k-2)bu+(3b^2-b-2/3)u^2+(b-2/3)v^2
+ +O(\delta_s(1+|a|^2)).\tag{8}
+\]
+Indeed $\log\delta,\log q,\log|V/X|$ have respective drifts $-1,1-2\Re(X^2/(UV)),\Re(2a-a^2)$ and noise coefficients $-\sqrt6,-\sqrt6,-\sqrt6 u$. Also $(\log\Lambda)'=-2|X/U-X/\bar V|^2$. Use (6) and add $3(k+bu)^2$ to the logarithmic drift.
+
+For the first choice the quadratic is strictly negative by completing the square. For the second its constant is $\le-15\ell/64$, the linear coefficient has modulus $\le\ell$ and the two quadratic coefficients are $\le-11\ell/4$ and $-\ell$. Thus in both cases the drift is $\le-c\ell(1+|a|^2)W^{(j)}$ for $\eta=c_1\ell$ with $c_1$ sufficiently small. This holds even for $V$ close to zero.
+\newpage
+\head{Boundary error}{5.\quad Quantifying Lemma 2}
+Let $S=\sigma\wedge D_*$, $M(z,w)=(x/h)^{1/3}G(z,w)$ and
+\[
+ P_{\rm in}=\left(\frac{xY}{|x-w|^2}\right)^{1/3}
+ \left(\frac{x|w|}{|x-w|^2}\right)^b\asymp P_0 .
+\]
+With $\lambda=c\ell/2$, apply (8) to $e^{\lambda s}W_s^{(j)}$. Localization, nonnegativity and Fatou yield
+\[
+ \ell\,\E\int_0^S e^{\lambda s}\delta_s^jP_s(1+|a|^2)\dd s
+ +\E[\one_{\{\sigma<D_*,\,\sigma<\infty\}}\delta_\sigma^jP_\sigma]
+ \lesssim r^j P_{\rm in}.\tag{9}
+\]
+Compare two inner sites in the disk, using the same $\delta,A,\sigma,w$. In the second case require (7) for both. The normalized bracket density $B_s=(x/h)^{1/3}a_z(t_s)a_w(t_s)X_s^2$ before $S$ has common approximation $K x^{1/3}e^{-2s/3} X_s^{2/3}a_w(t_s)$. By (6)--(7) the difference of the two densities is at most $C B_s$ times
+\[
+ \delta_s+A_s\quad\text{or}\quad
+ r^2+\delta_s^2+A_s^2+\int_0^s\delta_v^2\dd v ,
+\]
+respectively. The relative errors are bounded since $\int_0^s\delta_v^2\dd v\le\eta A_s$.
+\sub{Paying for the accumulated errors}
+We have $B_s/P_s\lesssim q^{2/3+2b}|X/V|^{4/3+b}\lesssim1+|a|^2$ by $q\le2+|V/X|$ and $b\le2/3$. By (5) the conditional mean of the entire remaining normalized physical bracket at $s<S$ is $\lesssim\ell^{-1}P_s$. Thus (9) controls the pointwise $\delta_s$ or $\delta_s^2$ cost since $\delta_s^m\le\delta_s^j$ for $m=1$ or $2$, respectively. The $r^2$ cost is $\lesssim r^2\ell^{-1}P_{\rm in}$ by (5).
+
+For the accumulated terms use $A_s^2\le\lambda^{-1}\int_0^s e^{\lambda v}\delta_v^2\dd v$ by Cauchy--Schwarz. Thus in either case they are bounded by $C\ell^{-1}\int_0^s e^{\lambda v}\delta_v^j\dd v$. Interchange the integrals and enlarge the future bracket to the entire tail at $v$. By (9) the cost is $\lesssim\ell^{-3}r^jP_{\rm in}$.
+\sub{The remaining bracket}
+A $\delta$ hit costs $\lesssim\ell^{-1}\eta^{-j}r^jP_{\rm in}$ by (5), (9). On an $A$ hit multiply the actual tail by $A_\sigma/\eta$ or $A_\sigma^2/\eta^2$. The same interchange, enlarging the tail at $\sigma$ to that at $v$, costs $\lesssim\ell^{-5}r^jP_{\rm in}$. No tail remains on a miss or outer death. Sending the other site vertically to $x$ gives the Cauchy limit $M_0$ and
+\[
+ |M(z,w)-M_0(x,w)|\lesssim\ell^{-5}r^jP_{\rm in}.\tag{10}
+\]
+Page 10 gives $M_0=12F/I$. Both $J(z)/(h/x)^{1/3}$ and $Ip(z)/(3(h/x)^{1/3})$ equal $1+O(r)$, improved to $1+O(r^2)$ in (7) by the one-point tail. Since $|M_0|\lesssim\ell^{-1}P_{\rm in}$, (10) holds also for $G/J-M_0$ and for $\Prob(X_w=1\mid X_z=1)-p(w)-F(x,w)$ using $G/(4p(z))$. On the circle take $d=2h$ since $x-\Re z=h^2/(x+\Re z)$, and use $P_{\rm in}\lesssim x^{1-\ell}$ near $w=i$.
+\newpage
+\head{The inner clock}{6.\quad The inner clock and its moments}
+At the inner site $i$, switch to the clock $ds=dt/|Z_t(i)|^2$. Set
+\[
+ H_s=|Z_{t_s}(i)|,\qquad U_s=\operatorname{arsinh}\big(\Re Z_{t_s}(i)/\Im Z_{t_s}(i)\big).
+\] Thus $\Im Z_{t_s}(i)=e^{-2s}$ and $H_s=e^{-2s}\cosh U_s$. Write $\tau=\inf\{s:H_s=L\}$, $1<L=\eps R$, $0<\eps<1/4$.
+Use the interior tilt $\Ps$ with density $H_s J(Z_{t_s}(i))$ at finite times, divided by $\rho J(u)$ for a general start $u$ of modulus $\rho$ (then use $Z_{t_s}(u)$ and its radius). Its relative noise coefficient is $(2\sqrt6/3)\tanh U_s$ with zero drift by It\^o, so bounded volatility makes this a true finite-time density. Girsanov gives
+\[
+ dU_s=\sqrt6\,d\beta_s^*+5\tanh U_s\,ds,\qquad
+ d\log H_s=(3-2\sech^2 U_s)ds+\sqrt6\tanh U_s\,d\beta_s^* .
+\]
+Stopping at $\tau\wedge n$ gives $\Es\tau\le\log L$ by the drift lower bound, and the stopped noise is bounded in $L^2$. Hence $3\Es\tau=\log L+2\Es\int_0^\tau\sech^2 U_s\dd s$. For $\lambda>0$ define $a_\lambda=(\sqrt{1+4\lambda/3}-1)/2$. Then
+\[
+ \Es e^{-\lambda\tau}\le L^{-a_\lambda}.\tag{11}
+\]
+Indeed $e^{-\lambda s}H_s^{a_\lambda}$ has relative drift $-(2a_\lambda+3a_\lambda^2)\sech^2 U_s$ and is a positive supermartingale. Stop and use Fatou.
+
+\sub{Remainder in the inner occupation}
+With $B=(\psi(5/6)-\psi(1/2))/4$, \src, Section 3 gives $\Es\int_0^\infty\sech^2 U_s\dd s=B$. The remaining occupation starting at $\tanh U=t$ is an even function $f_*(t)$ vanishing at $\pm1$ with
+\[
+ f_*'(t)=-\tfrac13(1-t^2)^{-1/6}\int_0^t(1-v^2)^{-5/6}\dd v .
+\]
+The integral is bounded, so $f_*(t)\lesssim(1-t^2)^{5/6}$. At the hit $\sech U_\tau=e^{-2\tau}/L$. Apply the strong Markov property and (11) with $a_{10/3}=2/3$ to get
+\[
+ 3\Es\tau=\log L+2B+O(L^{-7/3}).\tag{12}
+\]
+
+\sub{Moment bounds for the driver}
+Put $A_s=\int_0^s H_v\dd v$ in this clock. The drift of $H^p$ is at least $pH^p$ for $p>0$, so $\Es\int_0^\tau H_s^p\dd s\le L^p/p$ from any start below $L$. By conditioning successively over ordered times,
+\[
+ \Es A_\tau^m\le m! L^m\quad(m=1,2,\ldots),\qquad t_s\le L A_s\quad(s\le\tau).
+\]
+Moreover $\Es\int_0^\tau A_s\dd s\le\Es\int_0^\tau H_s\log(L/H_s)\dd s\le4L/e$ by conditioning on the remaining clock and using $\sqrt u\log(1/u)\le2/e$. Finally
+\[
+ \Es\int_0^\tau A_s^2\dd s
+ \le 2\Es\int_0^\tau A_s H_s\log(L/H_s)\dd s\lesssim L^2,
+\]
+since $u\log(1/u)\le1/e$. These integrated estimates avoid a spurious extra clock logarithm.
+\newpage
+\head{Sharp matching}{7.\quad Matching to second order}
+Take an independent uniform cutoff $V_R$ on $[R^2/16,R^2/8]$. On $\{t_\tau<V_R\}$ divide the centered sites by $R$ and reflect both across the imaginary axis if $D_\tau=\Re Z_{t_\tau}(i)<0$, obtaining $z',w'$. Put $E=\{t_\tau<V_R,\ |w'-i|\le1/2\}$. Then
+\[
+ RC_6(R)=K^2\Es\tau+\eps^{-1}\Es[\one_E G(z',w')/J(z')]+O(\eps^2).\tag{13}
+\]
+Indeed the normalized early integrand under the tilt is $K^2\Prob(V_R>t_s)R a_{iR}(t_s)/K$ by $dt=H_s^2ds$. Through cutoff, $\Im Z_t(iR)\ge R/\sqrt2$ and $|g_t(iR)-iR|\le2\sqrt2 t/R$. Thus the error from $K^2$ is $O((t_s+W_{t_s}^2)/R^2)$, also beyond cutoff. Use
+\[
+ D_s=H_s\tanh U_s,\qquad W_{t_s}=2\int_0^s D_v\dd v-D_s
+\]
+and page 7 to integrate this error. The cutoff-first tail by $G\le2J$ and averaging the uniform time with $dt=H_s^2ds$ costs at most
+$32R^{-1}\Es[A_\tau\one_{\{LA_\tau\ge R^2/16\}}]=O(\eps^3)$.
+On level hits the density gives the factor $R/L=\eps^{-1}$ multiplying $G/J$. Reflection preserves $G$ and $J$. By the driver bound, $\Ps(E^c)=O_m(\eps^m)$ for every integer $m>0$, since failure implies $A_\tau\ge cR$ for small $\eps$. Dropping bad hits costs $O(\eps^2)$ by $G/J\le2$. The same estimates give
+\[
+ \Es[\one_E(|w'-i|^2+|\Im w'-1|)]=O(\eps^2),\quad
+ \Es[\one_E\Re w']=-R^{-1}\Es[\operatorname{sgn}(D_\tau) W_{t_\tau}]+O(\eps^2).
+\]
+\sub{The signed driver mean}
+Write $h(u)=c_h\int_0^u\sech^{5/3}v\dd v$, $c_h=2/\mathrm B(1/2,5/6)$. Then $h(U_s)$ is a bounded martingale by its generator, with $|\operatorname{sgn}(D_\tau)-h(U_\tau)|\lesssim L^{-5/3}$ by the tail integral. Replacing the sign by $h$ costs $O(L^{-2/3})$ in the driver mean. Under the tilt $dD_s=6D_s ds+\sqrt6 H_s d\beta_s^*$. The product rule and conditional expectation give
+\[
+ -\Es[h(U_\tau)W_{t_\tau}]
+ =\tfrac23\Es[h(U_\tau)D_\tau]+2\Es\int_0^\tau H_s h'(U_s)\dd s .
+\]
+Indeed the product drift is $6hD+6Hh'$ and the stopped noises are square integrable by $H\le L$ and $\Es\tau<\infty$. The first expectation is $L+O(L^{-2/3})$ since $|D_\tau|=L+O(L^{-1})$. For $f=\sech^{2/3}$ the tilted generator gives $3f''+5\tanh(u) f'=-2f$. Hence $\Es f(U_s)=e^{-2s}$. Since $H_s h'(U_s)=c_h e^{-2s}f(U_s)$, its integral to infinity has mean $c_h/4$. The discarded tail costs $O(\Es e^{-2\tau})$, or more sharply $O(L^{-2/3})$ by restarting with $f(U_\tau)\le L^{-2/3}$. Thus
+\[
+ \Es[\one_E\Re w']=\tfrac23\eps+\frac{c_h}{2R}+O(\eps^2+R^{-1}L^{-2/3}).\tag{14}
+\]
+\newpage
+\head{Optimization, dependencies and checks}{8.\quad Radius choice and proof status}
+On $E$, $x=|z'|=\eps$ and $r=2e^{-2\tau}/L$. Take $\ell=1/\log R$ for sufficiently large $R$ and let $L$ grow as a fixed positive power of $R$ times a log power. Then (10)--(11) bound the cost in (13) of replacing $G/J$ by $12F/I$ by
+\[
+ C\ell^{-5}\eps^{-\ell}L^{-j}\Es e^{-2j\tau}
+ \lesssim(\log R)^5 L^{-7/3}.
+\]
+Indeed $j+a_{2j}=7/3+O(\ell)$ and $\eps^{-\ell}\le e$.\par Apply (3)--(4) and (14) to the remaining term $4\Es[\one_E\mathcal H(\eps,w')]/I^2$. The linear terms in $\eps$ cancel. The constants combine by $4B+D=2+3\log3$, and $\mathrm B(1/2,5/6)I=3\sqrt3\pi$. Thus
+\[
+ \begin{aligned}
+ RC_6(R)&=\tfrac{K^2}3\log R+c_6+\frac{4c_h}{9IR}+\mathcal R(R),\\
+ |\mathcal R(R)|&\lesssim
+  L^{-7/3}(\log R)^5+(L/R)^2\log(eR/L)+R^{-1}L^{-2/3}.
+ \end{aligned}\tag{15}
+\]
+Balancing the first two errors gives $L=R^{6/13}(\log R)^{12/13}$. The last error is then smaller. This optimizes the displayed dominant bound and proves the expansion on page 1.
+\sub{Proved estimates and dependencies}
+The analytic expansion and the comparison between two interior sites require no boundary identification. For the explicit coefficient we invoke \src, Sections 2--3 and 5--8, specifically the sign martingale, the occupation evaluation, and the lifetime dichotomy and integral in Lemmas 1 and 3. Page 10 bypasses Lemma 2. If that identification is withheld, (10) still holds for the unnamed limit. The explicit expansion then requires identifying it. This estimates a conditional probability, with no claim about total variation of full paths.
+\sub{Conditional refinement}
+If the circular bound on page 1 held with $Cr^{5/3}$, uniformly down to $x=0$ through positive $x$, the first error in (15) would lose its logarithm. Balancing would give $L=R^{6/13}(\log R)^{-3/13}$ and remainder $O(R^{-14/13}(\log R)^{7/13})$. This endpoint is unproved. The strict drift in (8) degenerates there.
+\sub{Sources and reproducibility}
+{\small \src\ \emph{The constant term in two-point passage for chordal $\mathrm{SLE}_6$}, \href{https://github.com/rbajaj5/sle-interaction-kernel/commit/819d2ae1100362a3eb54056f2dc971d3f473e59d}{commit 819d2ae11003}. O. Schramm, \href{https://arxiv.org/pdf/math/0107096}{\emph{A percolation formula}}, Theorem 2 and Lemma 3. NIST DLMF \href{https://dlmf.nist.gov/5.5}{5.5} and \href{https://dlmf.nist.gov/5.9}{5.9} for the digamma identities.
+
+M. Sellke, \href{https://math.mit.edu/research/undergraduate/urop-plus/documents/2016/Sellke.pdf}{\emph{An Introduction to Imaginary Geometry}}, MIT UROP+, 2016, Sections 2.2--2.4, gives background on the force-point convention. In (8) of \src, $X=V^{\rm force}-W$ and the driver drift $2/X$ corresponds to $\rho=-2$ up to collision. The estimates here do not require continuation past collision.
+
+Run \texttt{python3 check\_constant.py} and \texttt{python3 check\_rate.py} in \texttt{martingales/}. The checks cover identities and numerical quadrature. Stopping arguments require mathematical review.}
+\newpage
+\head{Identifying the limit}{A.\quad From the bracket to the boundary law}
+We justify $M_0=12F/I$ without interchanging a moving boundary point with a qualitative limit. Here $x,w$ are fixed. Use page 5's real clock. The limiting bracket density of page 6 is
+\[
+ B_s^0=K x^{1/3}e^{-2s/3}X_s^{2/3}a_w(t_s).
+\]
+As $d\downarrow0$, $\sigma\to\infty$ pathwise by continuity on each finite interval. Thus $\one_{s<\sigma}B_s\to B_s^0$, with the outer coefficient zero after killing. Fatou and (5) give $\E\int_0^\infty B_s^0\dd s<\infty$. By (6) the stopped integrands are bounded by $C B_s^0$. Dominated convergence and the tail estimate on page 6 yield $M_0=\E\int_0^\infty B_s^0\dd s$.
+
+Use the finite-clock density $(x/X_s)^{1/3}e^{-2s/3}=\exp(-\sqrt6 B_s^0/3-s/3)$. Under the resulting law $\mathbb Q_x$, $X_s=x\exp(\sqrt6\widehat B_s-3s)$, and in physical time, up to $T_0=t_\infty$, with another Brownian motion $\widetilde B$,
+\[
+ dX=\sqrt6\,d\widetilde B,\qquad dV=(2/V-2/X)dt+\sqrt6\,d\widetilde B,\qquad
+ M_0=K\E_{\mathbb Q_x}\int_0^{T_0} a_w(t)\frac{dt}{X_t}.
+\]
+The last equality follows by Tonelli. Under this law $p(V)$ has drift $a_w/(\sqrt6 X)$. Freeze it on earlier death. Localization, boundedness and monotone convergence of the drift give
+\[
+ M_0=K\sqrt6\,[\E_{\mathbb Q_x}p_{T_0}(w)-p(w)] .
+\]
+Indeed one may stop with $X$ bounded away from zero, bounded physical time and $V$ in compact sets, then exhaust. At an earlier death the sign limit follows from local absolute continuity with respect to ordinary SLE. On survival use $p(V_{T_0})$. Lemma 1 of \src\ excludes simultaneous killing. By Lemma 3 of \src, the last difference is exactly the integral $F(x,w)$ on page 2. As $K\sqrt6=12/I$, this proves the identification.
+
+\sub{What the conditioning controls}
+For fixed $x>0$ and a compact set of $w$ in $\HH$, take $d=|z-x|$, $b=3/8$, $j=1$ in (10). The one-point expansion and the identity
+\[
+ \Prob(X_w=1\mid X_z=1)=p(w)+\frac{G(z,w)}{4p(z)}
+\]
+give an error $O_{x,\mathrm{compact}}(|z-x|)$ relative to $\E_{\mathbb Q_x}p_{T_0}(w)$. For the circular approach used in (13), the second-order comparison (7) improves this to the bound on page 1 multiplied by $x$. The two estimates answer different uniformity questions. Neither needs a rate for the probability that $V$ has very small positive height at the boundary stop.
+\sub{Independent review priorities}
+Check the use of the conjugate in the separation formula on page 4, the noise cross term in (8), and the enlargement of the remaining bracket on the $A$-hit event. For the next coefficient, the sensitive steps are the reflected horizontal derivative in (4) and the cross variation in the signed driver mean on page 8. The two tilted laws have different drifts and serve different purposes.
+\label{last}
+\end{document}

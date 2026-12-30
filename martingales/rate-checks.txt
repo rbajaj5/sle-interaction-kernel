@@ -1,0 +1,18 @@
+distortion weight residual = 0
+circular weight residual = 0
+separated radii residual = 0
+angular eigenfunction residual = 0
+angular harmonic sign residual = 0
+tilted real coordinate residual = 0
+product cross term residual = 0
+linear cancellation residual = 0
+discount root residual = 0
+power balance residual = 0
+log balance residual = 0
+x       finite-part slope      horizontal derivative
+1e-2    -1.127607544840659     1.723776866507053
+1e-6    -1.079412166258744     1.61912730221331
+1e-12   -1.079400287972489     1.619100431976486
+limit   -1.079400287950036      1.619100431925054
+Predicted centered 1/R coefficient = 0.0544522365848683505690199010679
+Algebra and quadrature passed. No stochastic limit is tested.

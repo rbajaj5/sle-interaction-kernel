@@ -1,5 +1,33 @@
 # Passage covariance for one chordal SLE trace
 
+## A quantitative refinement for review
+
+[Passage-Rate.pdf](Passage-Rate.pdf) · [LaTeX](Passage-Rate.tex) · [checks](check_rate.py) · [output](rate-checks.txt)
+
+The note proposes the following refinement of [the centered limit](https://github.com/rbajaj5/sle-interaction-kernel/commit/819d2ae1100362a3eb54056f2dc971d3f473e59d) for signs on a single trace.
+
+$
+R C_6(R)-\frac{K^2}{3}\log R-\frac{8+12\log 3}{I^2}
+=\frac{8}{27\sqrt{3}\,\pi R}+O\!\left(R^{-14/13}(\log R)^{37/13}\right).
+$
+
+The normalized Section 9 remainder starts with $-4Ix/27$. In matching, its contribution cancels the leading horizontal shift of the reflected outer point. The predicted coefficient of $1/R$ comes from the signed driver mean.
+
+- Pages 2–3 compute the finite part and its horizontal derivative.
+- Pages 4–6 bound the error in Lemma 2 using a symmetric covariance estimate. Page 10 identifies the limit directly using Lemmas 1 and 3.
+- Pages 7–9 derive the signed driver correction and balance the errors at $L=R^{6/13}(\log R)^{12/13}$. The stronger endpoint estimate on page 9 is conditional.
+
+For review, check the uniform drift margin in (8), the accumulated distortion and stopping tails in (9)–(10), and the sign of the product cross term in (14). [Mark Sellke’s 2016 exposition](https://math.mit.edu/research/undergraduate/urop-plus/documents/2016/Sellke.pdf), Sections 2.2–2.4, gives background on the force-point convention used before collision.
+
+Run both checks from this directory with Python 3, SymPy and mpmath.
+
+~~~sh
+python3 check_constant.py
+python3 check_rate.py
+~~~
+
+The scripts verify identities and quadrature. The stochastic proof is a research draft awaiting independent review.
+
 ## The critical constant
 
 [The constant term in two-point passage for chordal SLE₆](Passage-Constant.pdf) · [LaTeX](Passage-Constant.tex) · [verifier](check_constant.py) · [sample output](constant-checks.txt)
@@ -10,7 +38,7 @@ $$
 C_6(R)=\frac{K_6^2}{3R}\left(\log R+1+\frac32\log 3\right)+o(R^{-1}).
 $$
 
-This addresses the critical limit left open in the crossover paper. The limit of the centered **sign** covariance after scaling is $0.3990451024824348876\ldots$. Divide by four for indicators. The convergence rate of the centered expression and the supercritical prefactor remain open here.
+This addresses the critical limit left open in the crossover paper. The limit of the centered **sign** covariance after scaling is $0.3990451024824348876\ldots$. Divide by four for indicators. The original draft leaves the rate open. The supercritical prefactor remains open here.
 
 | Part of the proof | Main question |
 | --- | --- |
