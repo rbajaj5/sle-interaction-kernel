@@ -1,0 +1,308 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage[letterpaper,margin=.95in,top=.97in,bottom=.98in,headheight=23pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage{courier}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172C42}
+\definecolor{teal}{HTML}{056761}
+\definecolor{mist}{HTML}{EDF6F4}
+\definecolor{slate}{HTML}{4F667A}
+\definecolor{rulec}{HTML}{A8C6C6}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Single logarithm in the passage response}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}RANDOM CURVES\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{slate}The single logarithm}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}AI-assisted research draft for review\qquad 30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\quad / \quad\pageref{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .55pt\hfill}\vskip4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{\pdfbookmark[1]{#1}{page\thepage}{\fontsize{20}{23}\selectfont\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+\newcommand{\Et}{\mathbb E^\dagger}\newcommand{\Pt}{\mathbb P^\dagger}
+\newcommand{\Es}{\mathbb E_*}\newcommand{\Ps}{\mathbb P_*}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\one}{\mathbf 1}
+\newcommand{\HH}{\mathbb H}\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\src}{\href{https://github.com/rbajaj5/sle-interaction-kernel/blob/819d2ae1100362a3eb54056f2dc971d3f473e59d/martingales/Passage-Constant.tex}{[P]}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Cref}{\href{https://github.com/rbajaj5/sle-interaction-kernel/blob/734f0e7efa9a7908425dd6c7e9bcbe131a177525/martingales/Passage-Crossover.tex}{[C]}}
+\newcommand{\ang}{\operatorname{sech}}
+\newcommand{\kap}{\kappa}
+\linespread{1.10}
+\raggedbottom
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+
+\newcommand{\resp}{\href{https://github.com/rbajaj5/sle-interaction-kernel/blob/c16fb6997d42ad3ceb35bd3d17ea3be045d971a9/martingales/Passage-Response.tex}{[D]}}
+\newcommand{\rate}{\href{https://github.com/rbajaj5/sle-interaction-kernel/blob/c16fb6997d42ad3ceb35bd3d17ea3be045d971a9/martingales/Passage-Rate.tex}{[R]}}
+\newcommand{\EQ}{\mathbb E^{\mathsf Q}}
+\head{The coefficient}{The single logarithm in the SLE\\passage response}
+Let $G_\kappa(u,v)$ be the covariance of the two right-passage signs in $\{-1,1\}$ for one chordal $\mathrm{SLE}_\kappa$ from $0$ to $\infty$ in $\HH$. Put $C_\kappa(R)=G_\kappa(i,iR)$, $L=\log R$ and $I=\mathrm B(1/2,1/6)$. A dot denotes the $\kappa$ derivative at six with $R$ fixed.
+\boxit{\textbf{Proposed theorem.} With the analytic inputs specified below, for some finite constant $D$,
+\[
+ R\dot C(R)=\frac{4}{3I^2}L^2+bL+D+O(R^{-1/100}),
+\qquad
+ b=\frac{(8+12\log 3)/3-\tfrac{32}{9}(\log 2+\pi/\sqrt3)}{I^2}.
+\]
+Thus $b=-0.03489627113170136\ldots$ for signs. For passage indicators divide the entire expansion by four.}
+\sub{What has to be controlled}
+Work throughout on $5.9\le\kappa\le6.1$. Define
+\[
+ \eta=\kappa-6,\quad p=4/\kappa,\quad h=2p-1,\quad
+ \delta=h+p,\quad a=1-\delta=2\eta/\kappa,\quad
+ A_\kappa=4\kappa/\mathrm B(1/2,p-1/2)^2.
+\]
+The crossover estimate of \Cref\ gives a bounded function
+\[
+ Z_R(\kappa)=R^{-a}\left[RC_\kappa(R)-A_\kappa\frac{R^a-1}{\eta}\right].
+ \tag{1}
+\]
+Use $L/3$ for the quotient at six. Boundedness alone does not control the derivative. The key new estimate, proved on pages 3--9, is
+\[
+ \sup_{\kappa}\sup_{S\ge R}|Z_S(\kappa)-Z_R(\kappa)|\lesssim R^{-1/40}.
+ \tag{2}
+\]
+It allows the factor $R^a$ in front of $Z_R$ to contribute a single logarithm while the derivative of $Z_R$ stays bounded.
+\sub{Dependencies and scope}
+This draft uses the stopped powers of \Cref, the critical constant of \src, and the spatial estimate and quadratic parameter estimate of \resp. These are separate research arguments for review. The new steps are a uniform boundary comparison, stability in the outer point, matching at a common fraction of two heights, and interpolation in $\kappa$. No use is made of the proposed $R^{-2}$ correction in \rate. The coefficient $D$ is characterized as a limit only.
+\newpage
+\head{Interpolation}{1.\quad Recovering a derivative from two heights}
+Assume (2) for now. Let $Z_\infty$ be the uniform limit. By \src,
+\[
+ Z_\infty(6)=c_6=\frac{8+12\log3}{I^2}.
+\]
+The precise input needed from \resp, (18) and its estimates in Sections 7--8, is
+\[
+ R\big|C_{6+t}(R)-C_6(R)-t\dot C(R)\big|\lesssim t^2 L^3
+ \quad (|t|L\le1,\ R\text{ large}).\tag{3}
+\]
+This is the bound before replacing $\dot C$ by its leading term. In particular there is no $O(|t|L)$ loss here. By \Cref\ and \resp, $RC_6=O(L)$ and $R\dot C=O(L^2)$. The explicit quotient equals $(2L/\kappa)\int_0^1 e^{uaL}\dd u$. Differentiating this expression twice, and using (3) in (1), gives
+\[
+ Z_R(6+t)=Z_R(6)+t\dot Z_R+O(t^2 L^3).
+\]
+For $R\le S\le2R$ take $t=R^{-1/80}L^{-3/2}$. Subtract the two secants, use (2) at both endpoints and divide the errors by $t$. This gives
+\[
+ |\dot Z_S-\dot Z_R|\lesssim R^{-1/40}/t+tL^3
+ \lesssim R^{-1/80} L^{3/2}.
+\]
+Sum over doubling heights and a final ratio at most two. Thus $\dot Z_R=D+O(R^{-1/100})$. Also $Z_\infty(6+t)=c_6+tD+O(t^2\log^3(1/|t|))$ by taking $R=|t|^{-100}$ in the Taylor estimate and (2).
+\sub{Computing both contributions}
+Differentiating the exact identity (1) after solving for $RC_\kappa$ gives
+\[
+ R\dot C=A_6 L^2/18+
+ \left(\dot A/3-A_6/18+Z_R(6)/3\right)L+\dot Z_R.\tag{4}
+\]
+Here $a'(6)=1/3$ and $a''(6)=-1/9$. By logarithmic differentiation,
+\[
+ \dot A/A_6=1/6+\tfrac29\big[\psi(1/6)-\psi(2/3)\big],\qquad A_6=24/I^2.
+\]
+Duplication at $1/6$ and reflection at $1/3$ give the bracket as $-2(\log2+\pi/\sqrt3)$. Hence the explicit term contributes $-0.167911305292513\ldots$, and restoring the height factor contributes $c_6/3=0.133015034160812\ldots$. The error $O(LR^{-1/40})$ is absorbed in (4). This proves the formula on page 1 subject to (2).
+\newpage
+\head{A symmetric estimate}{2.\quad A covariance bound uniform near six}
+Let $U,V$ start at distinct $u,v\in\HH$ and follow the same centered equation $dU=2\,dt/U+\sqrt\kappa\,dB$ until the first lifetime. Put
+\[
+ j(u)=\Im u/|u|,\quad J(u)=j(u)^h,\quad f(u)=J(u)/|u|,\quad
+ \Lambda=\frac{\Im U\Im V}{|U-V|^2}.
+\]
+We suppress the parameter. By the sign bracket in \Cref, Section 2, or \resp, (3),
+\[
+ G(u,v)=A_\kappa\E\int f(U)f(V)\dd t\le 2\min(J(u),J(v)).
+ \tag{5}
+\]
+This identity holds on restarting at any live pair. We extend the estimate of \rate, Section 3, to the whole parameter interval.
+\[
+ G(u,v)\lesssim \Lambda_0^h.\tag{6}
+\]
+\sub{A supersolution}
+Write $m=|U||V|$ and $q=|U-V|/\sqrt m$. Direct differentiation gives
+\[
+ \partial_t\log\Lambda=-2|1/U-1/\bar V|^2\le-2q^2/m,\qquad
+ f(U)f(V)=\Lambda^h q^{2h}/m.
+\]
+It suffices to consider $\Lambda_0\le1$, since otherwise (5) suffices. Then $\Lambda\le1$. As $q\downarrow0$ the normalized pair $(U,V)/\sqrt m$ approaches the set $\{(1,1),(-1,-1)\}$ uniformly. Indeed the product of the moduli is one, their difference in the plane tends to zero, and the product of the normalized heights is $\Lambda q^2$.
+
+Let $\LL$ denote physical-time drift. From $d\log U=(2-\kappa/2)U^{-2}dt+\sqrt\kappa\,dB/U$ and $\partial_t\log(U-V)=-2/(UV)$ we get
+\[
+ m\LL\log q=\kappa/2-4+o(1),\qquad
+ m\,d[\log q]/dt=\kappa+o(1).
+\]
+For $\gamma=1/6<h$, $\gamma(\kappa/2-4+\kappa\gamma/2)$ is uniformly negative. Take $\phi(q)$ equal to $q^\gamma$ near zero, smoothly cut to zero outside a small fixed interval, nonnegative. The normalized drift $m\LL\phi$ is bounded on the transition since the two normalized moduli there are bounded above and below. Thus for a large fixed $C$,
+\[
+ m\LL\{\Lambda^h(C+\phi(q))\}\le-c\Lambda^h q^{2h}.
+\]
+Near zero use $\gamma<2h$, and away from zero use $q^2\gtrsim q^{2h}$. Stop on compact subsets off the diagonal, discard the nonnegative terminal value and exhaust the lifetime by monotone convergence in (5). This proves (6).
+\newpage
+\head{Boundary comparison}{3.\quad Following a real point to collision}
+Fix $x>0$, $w,z\in\HH$ with $|z-x|\le d\le\min(x,|x-w|)/100$. Write $y=\Im z$, $Y=\Im w$, $r=d/x$ and $B_0=(xY/|x-w|^2)^h$. We prove that for a function $M$ independent of $z$,
+\[
+ \left|G(z,w)/J(z)-M(x,w)\right|\lesssim r^\gamma B_0,
+ \qquad 0\le M(x,w)\le2.\tag{7}
+\]
+Here $U,V$ start at $z,w$. Use the same driver for a real coordinate $X$ starting at $x$ and run its clock $ds=dt/X^2$. Until collision,
+\[
+ X_s=x\exp\{\sqrt\kappa\beta_s+(2-\kappa/2)s\},\quad
+ \ell_s=d e^{-2s}/X_s,\quad T_s=\int_0^s\ell_v\dd v.
+\]
+The real lifetime is $t_\infty=\int_0^\infty X_s^2ds<\infty$ almost surely. Let $\sigma$ be the first time $\ell$ or $T$ reaches $1/32$. Write $\zeta$ for the death of $V$ in this clock, taking $\infty$ if it survives every finite clock time.
+\sub{Pathwise distortion}
+The difference $e=(U-X)e^{2s}/d$ satisfies $e'=2\ell e^2/(1+\ell e)$. Since $|e_0|\le1$, integration up to the first putative $|e|=2$ excludes such a hit before $\sigma$. In particular $U$ survives all finite times before $\sigma$ by the height equation, and
+\[
+ |U-X|\le2d e^{-2s},\qquad
+ \Im U=y e^{-2s}(1+O(T_s)).
+\]
+Indeed $\partial_s\log\Im U=-2|X/U|^2$. If $\sigma=\infty$, $U$ tends to zero at the real lifetime, so there is no subsequent live bracket.
+\sub{A weighted drift inequality}
+Put $P=(x/y)^h\Lambda^h$ and $W=\ell^\gamma P$ up to $\sigma\wedge\zeta$. Then $P_0\lesssim B_0$ and the relative drift of $W$ is
+\[
+ \gamma(\kappa/2-4+\kappa\gamma/2)-2h|X/U-X/\bar V|^2
+ \le -c(1+|X/V|^2).
+\]
+Here $P$ has finite variation and $|X/U|$ is bounded. Localization, nonnegativity and Fatou give, with integrals up to $\sigma\wedge\zeta$,
+\[
+ \E\int W(1+|X/V|^2)\dd s+
+ \E[W_\sigma\,;\ \sigma<\zeta,\ \sigma<\infty]\lesssim r^\gamma B_0.
+ \tag{8}
+\]
+\newpage
+\head{Stopping tails}{4.\quad The accumulated distortion and tails}
+In the real clock let $\mathcal B$ denote the bracket density multiplied by $(x/y)^h$, killed at the first death. Before $\sigma\wedge\zeta$ it satisfies
+\[
+ \begin{aligned}
+ \mathcal B&=(x/y)^h A_\kappa f(U) f(V) X^2
+   =\mathcal B_* (1+O(\ell+T)),\\
+ \mathcal B_*&=A_\kappa x^h e^{-2hs}X^{1-h} f(V).
+ \end{aligned}
+\]
+The ratios are bounded above and below uniformly by page 4. Also $\mathcal B/P=A_\kappa q^{2h}X^2/m\lesssim1+|X/V|^2$ by $|U|\asymp X$ and $h<1$. Thus (8) pays for the integral of $\ell\mathcal B$. For the accumulated term, exchange the two integrals. At each earlier live time $v$, (6) bounds the conditional mean of the entire remaining normalized physical bracket by $C P_v$. Consequently
+\[
+ \E\int_0^{\sigma\wedge\zeta} T_s\mathcal B_s\dd s
+ \lesssim\E\int_0^{\sigma\wedge\zeta}\ell_v P_v\dd v\lesssim r^\gamma B_0.
+\]
+At a finite $\ell$ hit before $\zeta$ the remaining bracket in expectation costs at most a constant times the terminal term of (8). At a $T$ hit multiply the remaining physical bracket by $32T_\sigma=1$, expand $T_\sigma$ and enlarge the future integral at each $v$ exactly as above. This includes any bracket beyond the real lifetime. On earlier outer death or a miss there is no tail. We obtain
+\[
+ \left|(x/y)^hG(z,w)-\E\int_0^{\sigma\wedge\zeta}\mathcal B_*\dd s\right|
+ \lesssim r^\gamma B_0.\tag{9}
+\]
+\sub{Removing the stop}
+For each fixed $x,w$, take $z=x+id$ and decrease $d$ to zero. The stopping times increase to infinity on every path with $X$ positive on finite clock intervals. The integrands $\mathcal B_*$ do not depend on $d$. By (5), (9) and monotone convergence,
+\[
+ M(x,w):=\E\int_0^\zeta \mathcal B_*\dd s\le2.
+\]
+For a general $z$ compare (9) with the same inequality for $x+iy'$ with $0<y'\le d$, using the \emph{same} $d$ for both stopping rules. Send $y'$ to zero. Finally $(|z|/x)^h=1+O(r)$ and $(x/y)^hG\lesssim B_0$ by (6). This proves (7) without a parameter-dependent terminal identification at simultaneous deaths.
+\newpage
+\head{Outer stability}{5.\quad Stability in the outer point}
+Set $N(x,w)=x^{-\delta}M(x,w)$. With $c_0=1/32$, the estimate needed for matching is
+\[
+ |N(x,w)-N(x,i)|\lesssim x^{-1/16}|w-i|^{1/3}
+ \quad (0<x<c_0,\ |w-i|\le1/2).\tag{10}
+\]
+First, for $0<X\le c_0$ and $\Im v,\Im v'\ge 2/5$, we claim
+\[
+ |M(X,v)-M(X,v')|\lesssim
+ |v-v'|^{1/3}(1+|v|+|v'|)^{2/3} X^{-2/3}.\tag{11}
+\]
+\sub{The spatial estimate used in (11)}
+Take $u=X+iy$ with $0<y<X$ and $m=|u|$. At nodes $t_1=m/u$, $t_2=m/v$ and their conjugates use the chart of \resp, Sections 2--3. A real cubic $P$ translates the sites by $mP(t_j)$. On a fixed small coefficient ball the two heights and moduli remain comparable to their initial values with smooth ratio bounds. The equation for $G$ is $\LL G=-A_\kappa f(u)f(v)$ by (5) and the stopped semigroup argument of \resp, Section 3, valid with constant noise $\sqrt\kappa$.
+
+For clarity, in this chart $m^2\LL$ has second-order part $(\kappa/2)\partial_0^2$ in the constant coefficient and drift given by the cubic interpolant of $2t/(1+tP(t))$. All coefficient derivatives stay bounded by interpolation on the circle $|t|=2$ via Cauchy's formula, even for coalescing nodes. At the origin the constant field, drift and its first two constant derivatives give $1,2t,-2t^2,4t^3$. Thus the spanning bound on a smaller fixed ball is uniform, including the factor $\sqrt{\kappa/2}$. Estimate (5) of \resp\ applies uniformly. By (5) here and the smooth ratio bounds, the solution and every fixed chart derivative of the scaled source, both divided by the \emph{initial} $J(u)$, are bounded. Hence the first chart derivatives of $G/J(u)$ with frozen denominator are bounded.
+
+To move $v$ with unit velocity $\xi$ while fixing $u$, choose
+\[
+ P(t)=(t-t_1)(t-\bar t_1)(b_0+b_1t),\qquad P(t_2)=\xi/m.
+\]
+Both factors at $t_2$ are bounded away from zero. Solving for real $b_0,b_1$ costs at most $C(1+|v|)^2/m^2$ since $|\Im t_2|=m\Im v/|v|^2$. Integrate this gradient estimate on the segment, use $\min(1,s)\le s^{1/3}$ and (5), then send $y$ to zero using (7). This proves (11).
+\newpage
+\head{Changing the real clock law}{6.\quad Propagating the spatial estimate}
+Under the real clock change law by the mean-one exponential $(X_s/x)^p e^{-2hs}$. Indeed $p(2-\kappa/2)+\kappa p^2/2=2h$. Under the new law $\mathsf Q$, the log drift of $X$ is $\mu=6-\kappa/2$ with variance rate $\kappa$. At finite horizons change law in the integral on page 5, then use Tonelli to get
+\[
+ N(x,w)=A_\kappa\EQ\int_0^\zeta X_s^a f(V_s)\dd s.\tag{12}
+\]
+In particular the remaining integral including $A_\kappa$ restarts with conditional mean $N(X,V)$ at live stops by the strong Markov property. This argument only needs the law on each finite horizon, with no density at infinite time.
+\sub{Reaching a fixed scale}
+Let $\tau_c$ be the first hit of $c_0$ by $X$, finite almost surely under $\mathsf Q$. For $b>0$,
+\[
+ \EQ\int_0^{\tau_c} X_s^b\dd s\le\frac{c_0^b}{b(\mu+\kappa b/2)}.
+\]
+Apply It\^o to $X^b$ up to $\tau_c\wedge n$. The bound is uniform in the start below $c_0$, so conditioning in ordered integrals bounds every fixed positive integer moment by the corresponding factorial times this bound to that power. With $b=-1/16$ the drift is strictly negative, giving $\EQ\int_0^{\tau_c}X^a ds\lesssim x^{-1/16}$ since $a>-1/16$.
+
+Couple the outer starts $w,i$ by the same driver. Stop at $\tau_c$ or an independent uniform physical time on $[0,c_0^2]$, whichever comes first. Until then both heights exceed $2/5$ by $\partial_t(\Im V)^2\ge-4$. The difference equation gives $|V-V'|\lesssim |w-i|$. Both moduli are at most $C(1+J_c)$ where $J_c=\int_0^{\tau_c} X_sds$, since the common additive driver is $X_s-x-2\int_0^s X_rdr$. The function $f$ has bounded gradient there, so the early difference in (12) is $O(x^{-1/16}|w-i|)$.
+\sub{The terminal contribution}
+At the level use (11) multiplied by $c_0^{-\delta}$ and the moment bound. For the cutoff average with $dt=X^2ds$ and use (11) multiplied by $X^{-\delta}$. After extracting $C|w-i|^{1/3}$, the cost is bounded by
+\[
+ \EQ\left[(1+J_c)^{2/3}\int_0^{\tau_c}X^{2-\delta-2/3}\dd s\right]\lesssim1
+\]
+by Cauchy--Schwarz and the moment bounds since $2-\delta-2/3>0.29$. This proves (10).
+\newpage
+\head{Matching two heights}{7.\quad Matching two heights at one fraction}
+Fix $S\ge R$ with $R$ large, $\eps=R^{-1/10}$, $m=\eps S$. Start $U,V$ at $i,iS$. Now use the \emph{inner} clock $dt=H^2ds$ with $H=|U|=e^{-2s}\cosh\theta$, $j(U)=\sech\theta$. Let $\tau$ be the first hit of $m$ by $H$, $P_b=H^bJ(U)$ and
+\[
+ B_b(m)=\E\int_0^\tau P_b\sech^2\theta\dd s,\qquad
+ \nu(F)=\E[P_\delta(\tau) F\,;\ \tau<\infty].
+\]
+By \Cref, (5)--(7), including the removable value at six,
+\[
+ \nu(1)=1+2aB_\delta(m),\qquad
+ \E\int_0^\tau P_1\dd s=(m^a-1)/\eta+(4/\kappa)m^a B_\delta(m).\tag{13}
+\]
+\sub{Controlling exceptional hits}
+For $J_\tau^*=\int_0^\tau H_sds$ on hits we have $\nu((J_\tau^*)^2)\lesssim m^2$. Here are the details. From any clock time $s<\tau$ the conditional expected terminal weight is at most $CP_\delta(s)$, with zero on misses. Indeed for $b=\delta,\delta+1$ the conditional future $B_b$ integral is bounded pathwise by $P_b(s)/(2b)$ since $0\le b-h\le2$ and
+\[
+ P_b(s+v)\sech^2\theta_{s+v}
+ = e^{-2b(s+v)}\cosh^{b-h-2}\theta_{s+v}\le e^{-2bv} P_b(s).
+\]
+Restart \Cref, (5), first at $\delta$ where the constant drift vanishes, then at $\delta+1$ where it is uniformly positive and the terminal weight is $m$ times the first. This gives
+$\E_s\int_s^\tau H P_\delta\,dr\lesssim mP_\delta(s)$.
+In the ordered double integral for $(J_\tau^*)^2$, condition at the later time to replace the terminal weight by $CP_\delta$, then use the last bound twice. This proves the assertion. In particular $t_\tau\le m J_\tau^*$ on hits.
+
+Take an independent uniform physical cutoff $T$ on $[0,S^2/8]$. The $\nu$ mass of $T\le t_\tau$ is $O(\eps^2)$ by averaging. On $t_\tau<T$, write $z'=U_\tau/S$, $w'=V_\tau/S$, reflecting both about the imaginary axis if necessary so $\Re z'>0$. The outer height before scaling is at least $S/\sqrt2$. By the driver bound $m+2J_\tau^*$ and outer drift $O(1/S)$,
+\[
+ \nu\big(\one_{\{t_\tau<T\}}|w'-i|^2\big)\lesssim\eps^2 .
+\]
+Call the hit good if also $|w'-i|\le1/2$. The total excluded mass is $O(\eps^2)$.
+\newpage
+\head{Uniform limit}{8.\quad Removing the height dependence}
+Stop at the level, inner death or $T$. In $S^{1-a}C_\kappa(S)$ the early bracket is
+$A_\kappa S^{-a}\E\int_0^\tau P_1ds$ up to $O(\eps^{1+a})$. Indeed \Cref, (9)--(11), bound the replacement cost before multiplying by $S^{-a}$ by $O(m^a(\eps+\eps^2))$. For the shorter cutoff the weight changes from $(1-4t/S^2)_+$ to $(1-8t/S^2)_+$. Its difference times $S f(V)$ is $O(t/S^2)$ before $S^2/8$ and bounded thereafter, giving the same estimate. The cutoff-first tail costs at most $16 S^{-1-a}\E\int_0^\tau P_2 ds\lesssim\eps^{1+a}$ by (5) and \Cref, Section 5. Inner death has zero tail.
+\sub{The level term}
+By scaling and reflection the level contribution is
+$\eps^{-\delta}\nu(\one_{\{t_\tau<T\}} G(z',w')/J(z'))$.
+By (5) discarding bad hits costs $O(\eps^{2-\delta})$. On good hits $|z'-\eps|\le 2\eps/m$ since $\Im U_\tau\le1$. Apply (7) with $x=\eps$, $d=2\eps/m$ and $B_0\lesssim\eps^h$. The cost after scaling is $O(\eps^{-p}m^{-1/6})$. Replacing $N(\eps,w')$ by $N(\eps,i)$ costs $O(\eps^{1/3-1/16})$ by (10) and the second moment on page 8. Restore the missing mass at cost $O(\eps^{2-\delta})$ since $M\le2$. Combining (1) and (13) gives
+\[
+ Z_S=A_\kappa\frac{\eps^a-1}{\eta}
+ +\frac{4A_\kappa}{\kappa}\eps^a B_\delta(m)
+ +(1+2aB_\delta(m))N(\eps,i)+O(R^{-1/40}).\tag{14}
+\]
+Indeed $m\ge R^{9/10}$, $p<0.68$, $|a|<0.04$, and $(1/3-1/16)/10=13/480>1/40$.
+\sub{One last tail}
+Replace $B_\delta(m)$ by the integral to infinite clock time in expectation. The error in $B_\delta$ is bounded by $\E[e^{-2\delta\tau};\tau<\infty]/(2\delta)\lesssim m^{-1/2}$. In fact $e^{-2\delta s}H^{1/2}$ is a supermartingale. The log drift of $H$ is bounded above by $\kappa/2-2$ by the angular equation in \Cref, and its log variance rate is at most $\kappa$, so $(\kappa/2-2)/2+\kappa/8<2\delta$. The cost in (14) is $O(m^{-1/2}\eps^{-\delta})$. The resulting main expression is identical for $S$ and $R$, proving (2).
+
+For fixed $6<\kappa\le6.1$, (1)--(2) also imply $R^\delta C_\kappa(R)\to A_\kappa/\eta+Z_\infty(\kappa)$, with an additional decaying term $-A_\kappa R^{-a}/\eta$ before passage to the limit.
+\newpage
+\head{Audit guide}{9.\quad Dependencies and independent checks}
+\sub{Suggested order for review}
+\textbf{1. Coefficient.} Starting at (1), recompute (4) before taking any height limit. Changing the sign convention of both passage signs has no effect. Dropping the derivative of $R^a$ on the centered term changes the answer by $-c_6/3$.
+
+\textbf{2. Stochastic estimates.} Check the small-$q$ drift and transition region in (6), the treatment of physical time beyond a real collision in (9), and the use of the finite-clock density in (12). Verify that (11) is applied only with outer height bounded below. In (14) the two heights must use the same $\eps$.
+
+\textbf{3. Inputs from earlier work.} Check (3) directly against the two source estimates after (18) of \resp. An asymptotic for the leading derivative by itself is insufficient. Independently audit the value of $c_6$ in \src. If the critical constant is left unevaluated, (2)--(4) still give $b=(\dot A/3-A_6/18)+Z_\infty(6)/3$ under the other inputs.
+\sub{Reproduction}
+Run \texttt{python3 check\_linear.py} in \texttt{martingales/}. The program checks the parameter algebra, drift margins and powers, obtains the coefficient again by quadrature, and perturbs the explicit matched expression with a freely chosen regular part. This last test checks extraction of a single logarithm in the presence of an unknown constant. It does not sample SLE. The program cannot certify the stopping arguments, spatial regularity or the exchange of limits.
+\sub{Sources}
+{\small
+\Cref\ \emph{Passage-Crossover}, Sections 2--5, especially (3), (5)--(11). \src\ \emph{Passage-Constant}, Sections 3 and 9--10. \rate\ \emph{Passage-Rate}, Sections 3--5, for the critical boundary comparison. \resp\ \emph{Passage-Response}, Sections 1--3 and 7--8, especially (5) and (18). Links point to pinned repository sources.
+
+M. Bonk, \href{https://www.math.ucla.edu/~mbonk/complana.pdf\#page=108}{\emph{Complex Analysis}, UCLA, Section 13, (44) and Theorem 13.5}. The identity for the hyperbolic distance used in the geometric interpretation is $\Lambda=[4\sinh^2(d_{\HH}(U,V)/2)]^{-1}$. We compute the drift directly.
+
+Y. Colin de Verdi\`ere, L. Hillairet and E. Tr\'elat, \href{https://doi.org/10.5802/ahl.93}{\emph{Small-time asymptotics of hypoelliptic heat kernels near the diagonal, nilpotentization and related results}}, Ann. H. Lebesgue 4 (2021), Appendix B.1.1, Theorem B.1. See \resp, Section 2 for the localization and Sobolev iteration.
+
+NIST, \href{https://dlmf.nist.gov/5.5}{\emph{Digital Library of Mathematical Functions}, Section 5.5}, equations 5.5.4 and 5.5.8 for the digamma identities.}
+\label{last}
+\end{document}

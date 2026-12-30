@@ -1,10 +1,34 @@
 # Passage covariance for one chordal SLE trace
 
+## The single logarithm in the derivative at six
+
+[Passage-Linear.pdf](Passage-Linear.pdf) · [LaTeX](Passage-Linear.tex) · [verifier](check_linear.py) · [output](linear-checks.txt)
+
+For $I=\mathrm B(1/2,1/6)$ and $L=\log R$, the proposed expansion for **sign covariance** is
+
+$$
+R\left.\partial_\kappa C_\kappa(R)\right|_6
+=\frac{4L^2}{3I^2}
++\frac{(8+12\log 3)/3-(32/9)(\log 2+\pi/\sqrt 3)}{I^2}L
++D+O(R^{-1/100}).
+$$
+
+The single-log coefficient is **−0.03489627113170136…**. The explicit crossover gives −0.167911305292513… and the critical constant contributes +0.133015034160812… through the height factor. Divide by four for indicators. The constant $D$ has no numerical evaluation here.
+
+This is a research draft. It relies on [the critical constant](Passage-Constant.tex), [the stopped powers](Passage-Crossover.tex) and [the earlier response estimates](Passage-Response.tex). The argument compares two heights uniformly for $5.9\le\kappa\le6.1$ before taking parameter differences. Equation (2) also gives existence of the limit of $R^\delta C_\kappa(R)$ for fixed $6<\kappa\le6.1$.
+
+### Audit the single logarithm
+
+1. Verify the quadratic Taylor bound (3) against the estimates after (18) in *Passage-Response*. Recompute (4) with the height factor retained.
+2. Check (6)–(9), especially the stopping tails across the real lifetime. Verify the uniform chart estimate behind (11) and the finite-clock law change in (12).
+3. Check the weighted hit moments and all powers in (14) at the same radius fraction for both heights. Then audit the dyadic secant argument on page 2 and the critical constant separately.
+4. Run `sh martingales/test.sh` from the repository root. The new checks cover algebra, quadrature and two-height differences on a model. They do not verify the stochastic estimates.
+
 ## Perturbing κ around six
 
 [Passage-Response.pdf](Passage-Response.pdf) · [LaTeX](Passage-Response.tex) · [verifier](check_response.py) · [output](response-checks.txt)
 
-For two passage signs on the same trace the new note derives
+For two passage signs on the same trace the first response note derives
 
 $$
 \left.\partial_\kappa C_\kappa(R)\right|_{\kappa=6}
@@ -61,7 +85,7 @@ $$
 C_6(R)=\frac{K_6^2}{3R}\left(\log R+1+\frac32\log 3\right)+o(R^{-1}).
 $$
 
-This addresses the critical limit left open in the crossover paper. The limit of the centered **sign** covariance after scaling is $0.3990451024824348876\ldots$. Divide by four for indicators. The original draft leaves the rate open. The supercritical prefactor remains open here.
+This addresses the critical limit left open in the crossover paper. The limit of the centered **sign** covariance after scaling is $0.3990451024824348876\ldots$. Divide by four for indicators. The original draft leaves the rate open. The later single-log note addresses existence of the supercritical limit for $6<\kappa\le6.1$.
 
 | Part of the proof | Main question |
 | --- | --- |
@@ -192,7 +216,7 @@ sh martingales/test.sh
 To rebuild the PDFs, run the following inside `martingales/` with a full TeX Live installation.
 
 ```sh
-for paper in Passage-Constant Passage-Crossover Passage-Martingales
+for paper in Passage-Constant Passage-Crossover Passage-Martingales Passage-Rate Passage-Response Passage-Linear
 do
     pdflatex -halt-on-error "$paper.tex"
     pdflatex -halt-on-error "$paper.tex"

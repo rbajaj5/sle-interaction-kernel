@@ -1,0 +1,20 @@
+height exponent residual = 0
+real density drift residual = 0
+tilted log drift residual = 0
+stopped angular drift residual = 0
+critical value residual = 0
+derivative including free slope residual = 0
+beta derivative cancellation residual = 0
+k = 59/10 minimum decay power = 13/480
+k = 61/10 minimum decay power = 13/480
+quadratic log = 0.02511690551019002938007115863116849
+explicit part = -0.1679113052925129919661489633616033
+regular part = 0.1330150341608116292038736942707419
+single log (signs) = -0.03489627113170136276227526909086141
+single log (indicators) = -0.008724067782925340690568817272715352
+quadrature gap = 2.711119504011297041055509407749528e-24
+Two-height finite differences on a model, not SLE data
+slope = -13 extracted b = -0.0348962711317013627622752690909
+slope = 0 extracted b = -0.0348962711317013627622752690909
+slope = 27 extracted b = -0.0348962711317013627622752690909
+All checks passed.
