@@ -1,0 +1,303 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,amsmath,amssymb,mathpazo}
+\usepackage[scaled=0.89]{helvet}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=0.96in,bottom=0.97in,headheight=22pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{xcolor,microtype,fancyhdr}
+\definecolor{ink}{HTML}{182B3E}
+\definecolor{sea}{HTML}{07695F}
+\definecolor{side}{HTML}{506777}
+\definecolor{pale}{HTML}{EDF6F4}
+\definecolor{rulec}{HTML}{A6C9C5}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Passage covariance and Brownian martingales},pdfsubject={Malliavin calculus and Ito calculus for SLE}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}RANDOM CURVES\enspace / \enspace PASSAGE SIGNS}
+\fancyhead[R]{\sffamily\footnotesize\color{side}Malliavin and It\^o calculus \enspace / \enspace Research draft}
+\fancyfoot[L]{\sffamily\footnotesize\color{side}AI-assisted argument for review\enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{sea}\thepage\enspace / \enspace 8}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.5pt\hfill}\vskip4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.055}
+\newcommand{\heading}[1]{{\fontsize{22}{25}\selectfont\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\refline}[2]{\par\hangindent=1.7em\hangafter=1\makebox[1.7em][l]{\color{sea}\textbf{[#1]}}#2\par}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\G}{\mathcal G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cor}{\operatorname{Corr}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\std}{\operatorname{std}}
+\newcommand{\Es}{\mathbb E_*}
+\newcommand{\Ps}{\mathbb P_*}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\kap}{\kappa}
+\heading{How fast do two passage signs decorrelate?}
+Run one chordal $\mathrm{SLE}_\kappa$ from $0$ to $\infty$ in $\HH$, $0<\kappa<8$. Let $X_z$ be $+1$ if the curve passes to the right of $z$ and $-1$ otherwise, using Schramm's winding convention for swallowed points. The signs at $i$ and $iR$ are fair. Write
+\[
+ C_\kappa(R)=\E[X_i X_{iR}],\qquad p=4/\kappa,\quad h=2p-1,\quad
+ I_p=\int_{\RR}(1+v^2)^{-p}\dd v,\quad K=\frac{2\sqrt\kappa}{I_p}.
+\]
+\panel{\lead{Proposed asymptotics.} For fixed $\kappa$ and $R\to\infty$ the argument on pages 1--4 gives
+\[
+\begin{array}{ll}
+ C_\kappa(R)\sim \dfrac{K^2}{6-\kappa}\,R^{-1} & (0<\kappa<6),\\[6pt]
+ C_6(R)\sim \dfrac{K^2}{3}\,R^{-1}\log R & (\kappa=6),\\[6pt]
+ C_\kappa(R)\asymp R^{-(12/\kappa-1)} & (6<\kappa<8).
+\end{array}
+\]
+Here $\asymp$ means bounds by positive constant multiples depending on $\kappa$. The covariance for $0/1$ indicators is one quarter of the displayed quantity. The general estimates are research claims for review. No priority claim is made.}
+
+\lead{Reading the two thresholds.} The number $6$ here describes the law of the curve as $\kappa$ changes. The threshold $1/6$ on page 8 describes a chosen matrix perturbation at fixed $\kappa$. They have different origins.
+
+\sect{The stochastic integral behind the kernel}
+Put $W_t=\sqrt\kappa B_t$ and $\partial_t g_t(z)=2/(g_t(z)-W_t)$. Before swallowing, set
+\[
+ Z_t=g_t(z)-W_t=x_t+iy_t,\quad v_t=x_t/y_t,\quad
+ F(v)=I_p^{-1}\int_{-\infty}^v(1+u^2)^{-p}\dd u.
+\]
+By \href{https://arxiv.org/pdf/math/0107096\#page=3}{Schramm, Theorem 2 and Lemma 3}, $m_t(z)=\E[X_z\mid\F_t]=1-2F(v_t)$ for the Brownian filtration. Freeze this at the resolved sign after swallowing. Since
+$dv_t=4v_t\dd t/|Z_t|^2-\sqrt\kappa\dd B_t/y_t$, the drift cancels in It\^o's formula. Thus
+\[
+ \dd m_t(z)=a_z(t)\dd B_t,\qquad
+ a_z(t)=K y_t^{-1}(1+v_t^2)^{-p}
+\]
+until swallowing, with $a_z=0$ afterwards. The martingale is bounded, so the isometry gives
+\[
+ \boxed{\ \cov(X_z,X_w)=\E\int_0^\infty a_z(t)a_w(t)\dd t.\ }
+\]
+The covariance is positive since both integrands start strictly positive. Page 5 proves strict positive definiteness for any distinct sites. Pages 6--8 return to spectral moments and explain which Malliavin calculations survive when Gaussian inputs are replaced by signs on a single trace.
+
+\newpage
+\heading{The integrability threshold at six}
+\sect{A change of time at the inner site}
+Use $z=i$. Run the clock $s=\int_0^t|Z_u|^{-2}\dd u$ up to swallowing, and denote its inverse by $t(s)$. The clock runs to infinity. Otherwise $y=\exp(-2s)$ would stay positive at finite swallowing time, or, on infinite lifetime, $\log|Z|$ would have a finite limit since its drift variation and quadratic variation are $O(s)$ by It\^o. The latter contradicts finiteness of $\int_0^\infty|Z_u|^{-2}\dd u$.
+
+Set $U=\asinh(v)$, $H=|Z|$, and let $\beta$ be the time-changed Brownian motion with sign chosen positive in the diffusion term. Direct substitution gives
+\[
+ \dd U_s=\sqrt\kappa\dd\beta_s+(4-\kappa/2)\tanh U_s\dd s,\qquad
+ H_s=\ee^{-2s}\cosh U_s,\qquad \dd t=H_s^2\dd s .
+\]
+Write $J_s=\cosh^{-h}U_s$. Then $a_i=KJ_s/H_s$ and $1-m_t(i)^2\asymp J_s$, the latter by integrating the tail of $F'$ and using continuity on compact sets.
+
+\sect{The mean of the integrand}
+For $P_s=H_s J_s$ we obtain
+\[
+ \frac{\dd P_s}{P_s}=(\kappa-6)\dd s+\sqrt\kappa(1-h)\tanh U_s\dd\beta_s .
+\]
+The stochastic exponential has bounded volatility, hence mean one at every finite $s$. Tonelli gives
+\[
+ \E\int_0^\infty a_i(t)\dd t=K\int_0^\infty \E P_s\dd s
+ =K\int_0^\infty \ee^{(\kappa-6)s}\dd s .
+\]
+For fixed $t$, $Ra_{iR}(t)\to K$ almost surely, since $g_t(iR)=iR+O(t/R)$ for large $R$. Fatou already implies $R C_\kappa(R)\to\infty$ when $\kappa\ge6$.
+
+\sect{The leading constant below six}
+For $\kappa<6$, take $T=R^2/8$. Since $(\Im g_t(iR))^2\ge R^2-4t$, $Ra_{iR}\le\sqrt2 K$ up to $T$. Dominated convergence gives $K^2/(6-\kappa)$ for the integral up to $T$ multiplied by $R$.
+
+To control the rest, let $x(t)=\E[1-m_t(i)^2]$, decreasing in $t$. Write $P(t)=P_{s(t)}$ before swallowing and zero afterwards. Stopping the nonnegative supermartingale $P_s$ at $s(t)\wedge n$ and using Fatou gives $\E P(t)\le1$, with $s(t)=\infty$ after swallowing. Since $J^2=a_i P/K$, Cauchy--Schwarz gives $x(t)^2\le C\E a_i(t)$. Hence
+\[
+ \tfrac12 T x(T)^2\le C\int_{T/2}^T\E a_i(t)\dd t=o(1).
+\]
+The remaining integral in expectation equals $\E[(X_i-m_T(i))X_{iR}]$, bounded by $\E|X_i-m_T(i)|=x(T)=o(1/R)$. This proves the first line of the result.
+
+\newpage
+\heading{A tilted diffusion for $6\le\kappa<8$}
+Set $\delta=12/\kappa-1=p+h\in(1/2,1]$. We need to estimate the time spent at different values of $H$ while weighting by $J$. Let $f$ be the even solution of
+\[
+ f''+h\tanh(u)f'=p\delta f,\qquad f(0)=1,\qquad f'(0)=0 .
+\]
+The solution is positive and increasing for $u>0$ by the integrating factor $\cosh^h u$. Put $\rho=f'/f$. On $u\ge0$ its equation is $\rho'=p\delta-\rho^2-h\tanh(u)\rho$, whence
+\[
+ p\delta\tanh u\le \rho(u)\le \sqrt{p\delta}.
+\]
+Indeed the lower barrier leaves residual $p\delta(1-p\delta-h)\tanh^2 u\ge0$ when its derivative is subtracted from the right side. The upper barrier is constant. Moreover
+\[
+ (\rho-p)'=-(\rho+p+h\tanh u)(\rho-p)+ph(1-\tanh u).
+\]
+The damping is at least $p$ and the forcing is integrable, so $\rho-p$ is absolutely integrable on the positive half-line. Consequently $f\asymp\cosh^p$ on $\RR$.
+
+\sect{Changing the Brownian drift}
+By the ODE, $M_s=\ee^{-2\delta s} f(U_s)$ is a mean-one martingale with bounded relative volatility $\sqrt\kappa\,\rho$. Use it as a density on each finite time interval. Under the tilted law, $U$ has additional drift $\kappa\rho(U)$ by \href{https://cims.nyu.edu/~bauerschmidt/teaching/sc2019/notes.pdf\#page=74}{Girsanov}. The resulting diffusion is defined at every finite time. With $\ell(u)=\cosh^p(u)/f(u)$ we have
+\[
+ J_s=M_s H_s^{-\delta}\ell(U_s),\qquad
+ \dd\log H_s=b(U_s)\dd s+\sqrt\kappa\tanh U_s\dd\beta_s^* ,
+\]
+\[
+ b(u)=\kappa/2-2+(4-\kappa)\tanh^2u+\kappa\rho(u)\tanh u .
+\]
+Thus $0<b_-\le b\le b_+<\infty$ since the lower bound
+$\min(\kappa/2-2,2-\kappa/2+4\delta)$ is positive for $6\le\kappa<8$.
+
+\sect{Stopping at a large radius}
+Let $\tau_L=\inf\{s:H_s=L\}$ for $L>1$. Under the tilted law, stopping $\log H$ at $\tau_L\wedge n$ gives $\Es\tau_L\le(\log L)/b_-$. For $\alpha>0$, It\^o's formula for $H^\alpha$ similarly gives
+\[
+ \Es\int_0^{\tau_L} H_s^\alpha\dd s\le\frac{L^\alpha-1}{\alpha b_-}.
+\]
+The stopped martingale part of $\log H$ is bounded in $L^2$ since its expected bracket is at most $\kappa\Es\tau_L$. Thus optional expectation also holds at $\tau_L$ and any earlier stopping time.
+
+For any stopping time $\sigma\le\tau_L$ in this clock, the density identity and Tonelli give
+\[
+ \E\int_0^{t(\sigma)}a_i(t)\dd t
+ = K\Es\int_0^\sigma H_s^{1-\delta}\ell(U_s)\dd s .
+\]
+Interpret $t(\infty)$ as the inner lifetime. These identities only use finite-time densities. At a finite stopping time use localization on $\{\sigma\le n\}$ and let $n$ increase.
+
+\newpage
+\heading{The power law and the logarithm}
+Fix $0<\varepsilon<1/16$, $L=\varepsilon R>1$, and $T=\varepsilon R^2$. Constants implicit in estimates may depend on fixed $\kappa$. For a cutoff in physical time use $t(\tau_L)$, interpreted as the inner lifetime if the level is never hit.
+
+\sect{Upper bound with a random cutoff}
+Independently draw $V$ uniformly on $[T,2T]$ and stop at $S=V\wedge t(\tau_L)$. Before $S$, $Ra_{iR}\le K(1-8\varepsilon)^{-1/2}$. By page 3 the early covariance multiplied by $R$ is at most
+\[
+ K^2(1-8\varepsilon)^{-1/2}\Es\int_0^{\tau_L} H^{1-\delta}\ell(U)\dd s .
+\]
+The unscaled tail is at most $\E[1-m_S(i)^2]$ as on page 2, conditioning first on $V$. At level $L$, the density identity bounds this by $O(L^{-\delta})$ for that part of the expectation. At the inner lifetime it vanishes. Averaging over $V$ bounds the other part by
+\[
+ \frac{C}{T}\E\int_0^{t(\tau_L)} J_{s(t)}\dd t
+ \le \frac{C'}T\Es\int_0^{\tau_L}H^{2-\delta}\dd s
+ =O(L^{2-\delta}/T).
+\]
+For $\delta<1$ the early bound is $O(L^{1-\delta})$ after multiplication by $R$. Thus $C_\kappa(R)=O_\varepsilon(R^{-\delta})$.
+
+\sect{Lower bound from a controlled part of the path}
+Stop at $\sigma$, the first of $\tau_L$, $\int_0^s H^2\dd u=T$, or $\int_0^s H\dd u=\sqrt\varepsilon R$. Markov's inequality and page 3 give $\Ps(\sigma=\tau_L)\ge1-O(\sqrt\varepsilon)$. Until then $|W|\le H+2\int_0^s H\dd u=O(\sqrt\varepsilon R)$ by the real part of the inner Loewner equation. The outer map moves by $O(\varepsilon R)$, so $Ra_{iR}\ge K(1-O(\varepsilon))$. Consequently
+\[
+ R C_\kappa(R)\ge K^2(1-O(\varepsilon))\Es\int_0^\sigma H^{1-\delta}\ell(U)\dd s .
+\]
+Use the upper bound on the drift of the stopped power to estimate this integral from below. For $\alpha=1-\delta>0$,
+\[
+ (\alpha b_++\kappa\alpha^2/2)\Es\int_0^\sigma H^\alpha\dd s
+ \ge\Es H_\sigma^\alpha-1
+ \ge L^\alpha(1-O(\sqrt\varepsilon))-1 .
+\]
+As $\ell$ is bounded below, this proves the matching lower bound for small fixed $\varepsilon$.
+
+\sect{At $\kappa=6$}
+Here $f=\cosh^{2/3}$, $\ell=1$, $b=1+2\tanh^2 U$ and the tilted drift of $U$ is $5\tanh U$. The tilted generator applied to $\sech U$ is at most $-2\sech U$. Thus $\Es\int_0^\infty\sech^2 U\dd s<\infty$ and $\Es\tau_L=(\log L+O(1))/3$. Also $H^{-\theta}$ is a supermartingale for $0<\theta\le 2b_-/\kappa$, so $\Es(\log H_\sigma)^-\le1/\theta$. Therefore $3\Es\sigma\ge\Es\log H_\sigma\ge(1-O(\sqrt\varepsilon))\log L-O(1)$. Divide both bounds for $R C_6(R)$ by $\log R$, take $R\to\infty$, then $\varepsilon\downarrow0$. Both give $K^2/3$.
+
+\newpage
+\heading{What the kernel implies for joint measurements}
+\sect{Check at $\kappa=8/3$}
+At $p=3/2$ we have $I_p=2$, so page 1 gives $C_{8/3}(R)\sim4/(5R)$. For an independent check, \href{https://arxiv.org/pdf/1012.5206\#page=3}{Beliaev--Johansson Viklund, Theorem 2.1} gives this sign covariance exactly as $G(\sigma)$ on the imaginary axis. With $u=1-\sigma=4R/(R+1)^2$ their formula yields
+\[
+ G(1-u)=1-(1-u){}_2F_1(1,4/3;5/3;u)=u/5+O(u^2).
+\]
+This recovers the same coefficient. Also $I_1=\pi$, so the proposed $\kappa=4$ coefficient is $8/\pi^2$.
+
+\sect{Any distinct interior sites give full covariance rank}
+Suppose the covariance is singular for a list $z_j=x_j+iy_j$. Page 1 gives a nonzero vector $c$ with $\sum_j c_j a_{z_j}(t)=0$ almost surely for almost every $t$. Take deterministic such times tending to zero. Uniformly in the driver $g_t(z_j)=z_j+O(t)$, since the heights stay above $y_j/\sqrt2$ for small $t$. The smooth integrands have bounded spatial derivatives there uniformly in $W_t$. Thus
+\[
+ \left|\sum_j c_j\frac{y_j^{2p-1}}{((W_t-x_j)^2+y_j^2)^p}\right|\le C t.
+\]
+The law of $W_t$ has full support. The same bound holds at every real $w$ in place of $W_t$, so the sum vanishes identically by taking $t\downarrow0$. Extend to the strip $|\Im w|<\min_j y_j$ using principal powers, since each base has positive real part there. Approach a lowest $z_j$ vertically. Only its summand can diverge, forcing $c_j=0$. Remove the lowest sites and repeat. This contradicts $c\ne0$.
+
+\sect{A uniform error bound with a matching construction}
+Consider all two-site laws on $\HH$, including equal sites, for one fixed finite-dimensional shared state with local binary measurements, or one sequential $d$-dimensional memory. Here $d$ bounds the local or transmitted dimension and includes shared classical records. The worst-case total variation error is at least $1/4$.
+
+Indeed, model raw sign correlations have rank at most $d^2$ by writing them as traces of a difference of subnormalized conditional states against a binary observable. For any $m$, choose $m$ imaginary sites so far apart in log height that all off-diagonal correlations are below $\eta$, by page 1. The diagonal is one. At uniform error $e$ the model columns are thus separated in sup norm by at least $s=1-\eta-4e$. If $s>0$, packing balls of radius $s/2$ in their span gives $m\le(1+2/s)^{d^2}$, a contradiction for large $m$.
+
+One shared fair sign $S$ attains $1/4$ using two classical states. Given $S$, draw independent bits with probabilities $u+Sb(u)$ for each correct marginal $u$, where $b(u)=\min(u,1-u,1/\sqrt8)$. For margins $u,v$ the true bit covariance $c$ lies between zero and $\min(u(1-u),v(1-v))$ by page 1 and the joint probability bounds. If $b(u)\le b(v)$ then $c-b(u)b(v)\le u(1-u)-b(u)^2\le1/8$, while $b(u)b(v)\le1/8$. Total variation is $2|c-b(u)b(v)|$. This lower bound requires a domain with arbitrarily many widely separated fair sites.
+
+\newpage
+\heading{What Malliavin calculus measures}
+For a real population correlation matrix $C$ let $w_j=\lambda_j(C)^q/\sqrt{\tr C^{2q}}$, $q\ge1$, and write $s_k=\sum_j w_j^k$. In particular
+\[
+ s_2=1,\qquad s_4=R_q=\frac{\tr C^{4q}}{(\tr C^{2q})^2}.
+\]
+Write $\std(Y)=(Y-\E Y)/\sqrt{\Var Y}$. In an eigenbasis, for independent standard normal inputs $g_j$,
+\[
+ F_q=\std(g^\top C^q g)=\sum_j w_j(g_j^2-1)/\sqrt2,\qquad
+ \Gamma=\tfrac12\|D F_q\|^2=\sum_jw_j^2g_j^2 .
+\]
+The gradient $D$ here is the Gaussian Malliavin derivative. Realize $g_j=B_j(1)$ using independent simultaneous Brownian motions. It\^o's formula gives the martingale with terminal value $F_q$ and its terminal quadratic variation $Q_F$,
+\[
+ M_t=\sqrt2\sum_j w_j\int_0^t B_j(u)\dd B_j(u),\qquad
+ Q_F=2\sum_jw_j^2\int_0^1 B_j(t)^2\dd t .
+\]
+Since $\cov(B_j(t)^2,B_j(u)^2)=2\min(t,u)^2$ and $\E[B_j(t)^2\mid g_j]=t(1-t)+t^2g_j^2$,
+\[
+ \boxed{\ \Var\Gamma=2R_q,\qquad \Var Q_F=\tfrac43 R_q,\qquad
+ \E[Q_F\mid g]=(1+2\Gamma)/3.\ }
+\]
+Also $\E F_q^4=3+12R_q$. The \href{https://arxiv.org/pdf/math/0503598\#page=3}{Nualart--Peccati theorem} gives convergence to the standard normal exactly when $R_q\to0$. The chaos order stays two even as the matrix power grows.
+
+\sect{A finite-valued variable requires a different argument}
+A nonconstant finite-valued Brownian functional $Y$ cannot belong to $\mathbb D^{1,2}$. Choose a smooth function $\psi$ with bounded derivative equal to zero near each possible value and with $\psi(x)=x$ at those values. The \href{https://ensaios.sbm.org.br/wp-content/uploads/sites/14/2021/09/EM_34_Nualart.pdf\#page=12}{Malliavin chain rule} would give $DY=D\psi(Y)=0$, contradicting Gaussian Poincar\'e. This applies to each sign and to every nondegenerate finite quadratic form of these signs.
+
+\sect{The exact It\^o calculation for a pair}
+For a sign product $A$ with mean $r\in(-1,1)$, take $D_r=(A-r)/\sqrt{1-r^2}$, $m_t=\E[D_r\mid\F_t]$, $Q=[m]_\infty$. Put $d_r=-2r/\sqrt{1-r^2}$. Since $D_r^2=1+d_r D_r$, It\^o gives $Q-1=\int(d_r-2m_t)\dd m_t$. Use the third and fourth powers of $m$ to get $\E\int m\dd[m]=d_r/3$ and $\E\int m^2\dd[m]=(1+d_r^2)/6$. The martingale is bounded and continuous in the Brownian filtration. Isometry gives
+\[
+ \Var Q=(2+d_r^2)/3=\frac{2(1+r^2)}{3(1-r^2)},\qquad
+ \Var Q\big|_{r=1/4}=34/45 .
+\]
+
+\newpage
+\heading{Quadratic variation on one SLE trace}
+Set $N=2^n$, $M=5/4$, $m=\lfloor N^{3/4}\rfloor$, $j=\lfloor N^{1/4}\rfloor$. Use single sites and disjoint pairs on the log-height axis. A pair with upper eigenvalue $u$ means signs of correlation $u-1$, giving ideal block eigenvalues $u,2-u$. Leave remaining sites single. For large $n$ use these arrays.
+\[
+\begin{array}{c|c|c}
+ &\text{upper pair eigenvalues with multiplicities}&q\\ \hline
+ A&M\ (m+j)&2n\\
+ B&\sqrt M\ (m),\quad M\ (j)&2n\\
+ C_n(c)&\sqrt M\ (m),\quad M\ (1),\quad M n^{-c/n}\ (n-1)&3n
+\end{array}
+\]
+Fix $c\ge0$. Each gap exists by continuity of $C_\kappa(\ee^x)$ from one to zero. Continuity follows by scaling Brownian motion, since bounded continuous cylinder functions are dense in $L^2$ and the scaling action is continuous on them. Keep each gap bounded by selecting within a fixed interval spanning the required correlations. Separate different groups by at least $(D_0+1)\log N$ as specified below.
+
+\sect{Approximation in the original Brownian filtration}
+At unit scale restart at $\varepsilon=N^{-D_0}$ with future increments alone. The transformed old point is within $O(\varepsilon)+|W_\varepsilon|$ of $i$. The old and restarted signs agree unless the independent future trace intersects their joining segment, by local constancy of winding. The \href{https://arxiv.org/pdf/1211.4146\#page=11}{Lawler--Rezaei estimate, Theorem 2.4} gives error $O(\varepsilon^{(1-\kappa/8)/2})$ after averaging.
+
+Predict the more likely side of the restarted process at $T=N^{D_0}$. For $0<d<p-1/2$ put $V=(1+v^2)^{-d}$, zero after swallowing. The drift from page 1 is
+\[
+ -\frac{d[\kappa+(8-\kappa(1+2d))v^2]}{y^2(1+v^2)^{d+2}}
+ \le -d b V^{1+1/d},\qquad b=\min(\kappa,8-\kappa(1+2d))>0 .
+\]
+Localization and Fatou give $x(t)-x(s)\le-db\int_s^t x^{1+1/d}\dd u$ for $x=\E V$ by Jensen. Hence $x(T)\le(1+bT)^{-d}$ by scalar comparison. Prediction error is at most $C x(T)$ by the tail of $F'$. Choose $D_0>\max(16/(1-\kappa/8),8/d)$.
+
+For log height $u$, corresponding to $z=i\ee^u$, the approximation uses only increments in $\ee^{2u}[\varepsilon,\varepsilon+T]$. The enclosing time intervals for distinct groups are disjoint since $N^{2(D_0+1)}\varepsilon>\varepsilon+T$. The error is $O(N^{-8})$ per site. Write $\widehat X$ for the predicted signs, $C=\E XX^\top$ and $D$ for its ideal block diagonal part. Cross-group correlations are $O(N^{-8})$ since true signs are fair, so $\|C-D\|_{\op}\le N^{-2}$ eventually.
+
+\lead{Transfer.} On dividing by $M^q$, the $L^4$ error between $X^\top C^q X$ and $\widehat X^\top D^q\widehat X$ is $O(N^{-3/4}+n/N)$ by the union bound $O(N^{-7})$, the bound $N$ for the scaled block form, and telescoping matrix powers. Indeed the matrix term costs at most $NqN^{-2}(M+N^{-2})^{q-1}/M^q$. The same order holds after standardization by the bounds on page 8.
+
+\newpage
+\heading{A shared transition and two normal rates}
+Let $T_q=\std(X^\top C^q X)$ and $Q_T=[\E(T_q\mid\F_\cdot)]_\infty$. In the standardized block approximation each pair contributes $v_iD_{r_i}$, where $r_i$ is its predicted product mean, within $O(N^{-8})$ of $u_i-1$. The weights $v_i$ are proportional to $(u_i^q-(2-u_i)^q)\sqrt{1-r_i^2}$ and $\sum v_i^2=1$. Singletons are constant. At least one unnormalized coefficient divided by $M^q$ stays bounded below. Independent bounded standardized summands give a uniformly bounded standardized fourth moment, justifying page 7.
+
+Each pair martingale varies only on its own time interval. Thus the bracket of the approximate sum is $\sum v_i^2 Q_i$ with independent $Q_i$ as on page 6. This comparison stays in the original filtration. For centered terminal variables $Y,Y'$ write $Q(Y)=[\E(Y\mid\F_\cdot)]_\infty$. By bracket polarization, Cauchy--Schwarz, \href{https://probability.dmi.unibas.ch/cerny/teaching/StochasticAnalysis/notes-2015.pdf}{Burkholder--Davis--Gundy} and Doob,
+\[
+ \|Q(Y)-Q(Y')\|_2\le C\|Y-Y'\|_4\,\|Y+Y'\|_4 .
+\]
+The resulting $L^2$ error is $o(N^{-1/2})$. This is smaller than the bracket standard deviation, which is at least a constant times $N^{-1/2}$.
+
+\sect{Which weights dominate?}
+In A and B the top $M$ group dominates the traces at orders $2q,3q,4q$ since $M^{2n}/\sqrt N\to\infty$. In the split family, after dividing eigenvalue powers by $M^q$, the squared mass outside the top $n$ entries is at most $mM^{-q}+NM^{-2q}$, exponentially small. The top $n$ scaled entries are $1$ and $n^{-3c}$ repeated $n-1$ times. All dominant product means tend uniformly to $1/4$. Eigenvalue perturbations change the powers relatively by $O(nN^{-2})$ by Weyl since $D\ge(3/4)I$. Consequently $\sum v_i^k\sim s_k$ for $k=3,4$ and
+\[
+ \Var Q_T\sim\tfrac{34}{45}R_q,\qquad
+ R_q(C_n(c))\sim\frac{1+(n-1)n^{-12c}}{(1+(n-1)n^{-6c})^2}.
+\]
+The sign bracket variance tends to $0,17/90,34/45$ as $c$ is below, equal to, or above $1/6$. The repeated exceptional terms, standardized separately, have a normal limit by the bounded triangular array CLT. The single leading term has limiting variance share $0,1/2,1$ respectively and is independent of that sum in the approximation.
+
+\sect{A change in rate before the change in law}
+For $Z$ standard normal, in the regimes $s_4\to0$, \href{https://arxiv.org/pdf/1305.1527\#page=3}{Nourdin--Peccati, Theorem 1.2} gives $d_{\TV}(F_q,Z)\asymp s_3$ since the third cumulant is $2\sqrt2 s_3$ and $s_4\le s_3$. Finite sign statistics have total variation distance one from $Z$. In Wasserstein distance we obtain $W_1(T_q,Z)\asymp s_3$ in the same regimes. The upper bound on the independent sum follows from the \href{https://sites.stat.washington.edu/jaw/COURSES/520s/523/HO.523.20/CGS-Chapter3.pdf\#page=2}{Lipschitz estimate of Chen, Goldstein and Shao}. For the lower bound, the log characteristic function at frequency one is $-1/2-i\sum v_j^3d_{r_j}/6+O(\sum v_j^4)$ by Taylor expansion. All $d_{r_j}$ are uniformly negative and $\max v_j\to0$, so $|\E\sin T|$ for the independent sum $T$ gives the lower bound by the Lipschitz test. Page 7 costs $o(s_3)$ since $s_3\ge N^{-1/2}$.
+
+Both distances have order $N^{-3/8}$ in A and $N^{-1/8}$ in B. In the split family, $s_3\sim(1+(n-1)n^{-9c})/(1+(n-1)n^{-6c})^{3/2}$, giving order $n^{-1/2}$ through $c=1/9$ and $n^{-3/2+9c}$ for $1/9<c<1/6$.
+\end{document}
