@@ -11,6 +11,18 @@ $$
 
 Set $G(0)=1$ and $G(1)=0$ by continuity. The three kernel inequalities start from that published formula. The inequalities are deductions for this kernel, with no claim of priority.
 
+## The constant term at κ = 6
+
+The [new paper](martingales/Passage-Constant.pdf) ([source](martingales/Passage-Constant.tex)) asks whether the bounded error in the crossover estimate actually converges. For signs on one chordal trace it gives the proposed limit
+
+$$
+\lim_{R\to\infty}\left(R C_6(R)-\frac{K_6^2}{3}\log R\right)
+=\frac{8+12\log 3}{I^2}=0.3990451024824349\ldots,\qquad
+I=\int_{\mathbb R}(1+v^2)^{-2/3}\,dv.
+$$
+
+The stopped powers account for the early part. The remaining covariance is evaluated by conditioning on a rare passage sign near a boundary point. See the [audit prompt](martingales/README.md#constant-term-audit-prompt) and [independent calculations](martingales/check_constant.py). The proof is a draft for review.
+
 ## Two-point passage near κ = 6
 
 The [standalone paper](martingales/Passage-Crossover.pdf) studies the two passage signs at $i$ and $iR$ for one chordal trace. Write $C_\kappa(R)=\mathbb E[X_iX_{iR}]$ and $K_\kappa=2\sqrt{\kappa}/\int_{\mathbb R}(1+v^2)^{-4/\kappa}\,dv$. The draft gives an explicit critical bound and a uniform estimate through six. For every $R>1$ it claims
