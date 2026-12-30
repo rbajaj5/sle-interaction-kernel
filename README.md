@@ -9,7 +9,11 @@ G(s)=1-s\,{}_2F_1(1,4/3;5/3;1-s),\qquad
 s=\left|\frac{z-w}{z-\overline w}\right|^2.
 $$
 
-Set $G(0)=1$ and $G(1)=0$ by continuity. The proofs below start from that published formula. The inequalities are deductions for this kernel, with no claim of priority.
+Set $G(0)=1$ and $G(1)=0$ by continuity. The three kernel inequalities start from that published formula. The inequalities are deductions for this kernel, with no claim of priority.
+
+## Does the decay change at κ = 6?
+
+The [Malliavin and Itô draft](martingales/) studies the covariance of the passage signs at $i$ and $iR$ on one trace. The [critical proof](martingales/KAPPA6.md) proposes a logarithmic correction at $\kappa=6$, with a separate estimate for the remainder. The [paper](martingales/Passage-Martingales.pdf) covers $0<\kappa<8$. These claims are under review. See the [audit prompt](martingales/README.md#independent-audit-prompt) and [optional checks](martingales/README.md#reproduce).
 
 ## Three results
 
@@ -51,7 +55,7 @@ The joint probability of two right passages is $(1+5G(4/9))/52$, about $0.034672
 
 ## Reproduce the calculations
 
-Python 3.10 or newer is sufficient for all interval calculations. The core has no third-party dependencies.
+Python 3.10 or newer is sufficient for the core interval calculations. The core has no third-party dependencies.
 
 ```sh
 python3 kernel.py 4/9 --places 17
@@ -60,7 +64,7 @@ python3 verify_kernel.py
 python3 joint/verify.py
 ```
 
-For the full suite, install Lean 4.24.0 and run `sh test.sh`. The Lean files use the standard library. They check finite algebraic steps. The analytic proofs, including convergence, potential theory and the comparison argument, are written in [proofs.md](proofs.md).
+For the core kernel and joint-passage suite, install Lean 4.24.0 and run `sh test.sh`. The Lean files use the standard library. They check finite algebraic steps. The analytic proofs, including convergence, potential theory and the comparison argument, are written in [proofs.md](proofs.md).
 
 | File | Purpose |
 | --- | --- |
