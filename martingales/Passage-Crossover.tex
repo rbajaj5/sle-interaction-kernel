@@ -1,0 +1,257 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,amsmath,amssymb,mathpazo}
+\usepackage[scaled=0.89]{helvet}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=0.96in,bottom=0.97in,headheight=22pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{xcolor,microtype,fancyhdr}
+\definecolor{ink}{HTML}{182B3E}
+\definecolor{sea}{HTML}{07695F}
+\definecolor{side}{HTML}{506777}
+\definecolor{pale}{HTML}{EDF6F4}
+\definecolor{rulec}{HTML}{A6C9C5}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Two-point passage covariance for chordal SLE near kappa = 6},pdfsubject={Critical remainder and a uniform estimate near six}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}RANDOM CURVES\enspace / \enspace CHORDAL SLE}
+\fancyhead[R]{\sffamily\footnotesize\color{side}Two-point passage covariance}
+\fancyfoot[L]{\sffamily\footnotesize\color{side}AI-assisted research draft for review\enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{sea}\thepage\enspace / \enspace \pageref{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.5pt\hfill}\vskip4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.035}
+\newcommand{\heading}[1]{{\fontsize{21}{24}\selectfont\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\kap}{\kappa}
+\newcommand{\done}{\hfill$\square$}
+\pdfbookmark[1]{Results}{results}
+\heading{Two-point passage covariance\\for chordal SLE near $\kappa=6$}
+\lead{Abstract.} We study how rapidly two passage signs on the same SLE trace decorrelate as their heights separate. We derive a uniform estimate across $\kap=6$ and bound the critical error by $3/R$. The proof stops two powers of the inner Loewner coordinate under the original law. Their exponents coincide at six, where a logarithmic test function yields the leading coefficient.
+
+\sect{1. Results}
+Let $\gamma$ be chordal $\mathrm{SLE}_\kap$ in $\HH$ from $0$ to $\infty$, $0<\kap<8$. Use Schramm's winding convention [1]. Put $X_z=+1$ when $\gamma$ passes to the right of $z$ and $-1$ otherwise. Reflection makes both signs below fair. For $R>1$ set
+\[
+ C_\kap(R)=\E[X_iX_{iR}],\qquad p=\frac4\kap,\quad
+ I_p=\int_\RR(1+v^2)^{-p}\dd v,\quad K_\kap=\frac{2\sqrt\kap}{I_p}.
+\]
+Write $a=2(\kap-6)/\kap$, $\delta=1-a=12/\kap-1$. All logarithms are natural.
+
+\panel{\lead{Theorem 1. Critical remainder.} For every $R>1$,
+\[
+ \left|R C_6(R)-\frac{K_6^2}{3}\log R\right|\le3 .
+\]
+\lead{Theorem 2. Uniform crossover.} For every compact $D\subset(4,8)$, uniformly for $\kap\in D$ and $R>1$,
+\[
+ R C_\kap(R)=K_\kap^2\,\frac{R^a-1}{\kap-6}+O_D(R^a),
+\]
+where the quotient at $\kap=6$ is defined to be $(\log R)/3$.}
+
+\lead{Corollary 3.} For each fixed $B>0$, uniformly for $|z|\le B$ as $R\to\infty$,
+\[
+ R C_{6+z/\log R}(R)=K_6^2\log R\,\Phi(z)+O_B(1),\qquad
+ \Phi(z)=\frac{e^{z/3}-1}{z},\quad \Phi(0)=\tfrac13 .
+\]
+For fixed $\kap$ the three regimes are
+\[
+ C_\kap(R)\ \begin{cases}
+ \displaystyle\sim K_\kap^2/((6-\kap)R), &0<\kap<6,\\[2pt]
+ \displaystyle\sim (K_6^2/3)(\log R)/R,&\kap=6,\\[2pt]
+ \displaystyle\asymp_\kap R^{-\delta},&6<\kap<8 .
+ \end{cases}
+\]
+Above six the main term and error in Theorem 2 have the same order. A separate lower bound in section 5 supplies the positive constant. We leave open convergence of $R^\delta C_\kap(R)$ above six and of the centered quantity in Theorem 1.
+\newpage
+\pdfbookmark[1]{2. Passage signs and the clock}{clock}
+\heading{2. Passage signs and the clock}
+Write $K=K_\kap$. In half-plane capacity time use $W_t=\sqrt\kap B_t$ for standard Brownian motion $B$ with filtration $(\F_t)$. Until the lifetime of $z$, put
+\[
+ \partial_t g_t(z)=\frac{2}{g_t(z)-W_t},\quad g_0(z)=z,\quad
+ Z_t(z)=g_t(z)-W_t=x_t+iy_t,\quad v_t=x_t/y_t .
+\]
+The one-point formula [1, Theorem 2 and Lemma 3] gives the right-passage mean
+\[
+ m_t(z)=1-\frac2{I_p}\int_{-\infty}^{v_t}(1+w^2)^{-p}\dd w .
+\]
+For clarity we verify the martingale and terminal identification. Since $\dd v=4v\dd t/|Z|^2-\sqrt\kap\dd B/y$, the drift vanishes by $\kap p=4$. Up to the lifetime,
+\[
+ \dd m_t(z)=a_z(t)\dd B_t,\qquad a_z(t)=K y_t^{-1}(1+v_t^2)^{-p}. \tag{1}
+\]
+
+\sect{The lifetime in the new clock}
+Set $\dd s=\dd t/|Z|^2$. A finite total clock at finite lifetime would keep $y=y_0e^{-2s}$ positive and allow continuation. At infinite lifetime a finite total clock would give a finite limit of $\log|Z|$, since both its drift variation and its martingale bracket are bounded by constants times $s$ by It\^o applied to $\log Z$. This contradicts finite $\int_0^\infty |Z|^{-2}\dd t$. Thus the inverse $t_s$ exists for all finite $s$ and $t_\infty$ is the lifetime.
+
+Let $h=2p-1>0$, $U_s=\asinh(v_{t_s})$, $H_s=|Z_{t_s}|$ and $J_s=\cosh^{-h} U_s$. With the sign of the new Brownian motion chosen to make the diffusion coefficient positive, It\^o gives
+\[
+ \dd U_s=\sqrt\kap\dd\beta_s+(4-\kap/2)\tanh U_s\dd s,\qquad
+ H_s=y_0e^{-2s}\cosh U_s,\quad \dd t_s=H_s^2\dd s .
+\]
+We have $a_z(t_s)=KJ_s/H_s$. Localize before the lifetime. Boundedness of $m$ and isometry bound the expected total bracket by one. The martingale converges, and an interior limit would leave $J$ bounded away from zero, contradicting $\dd[m]=K^2J^2\dd s$. The limit is the sign by [1, Lemma 3], also for swallowed points. Extend $m$ constantly and $a_z$ by zero. Passing to the limit in $L^2$ gives $m_t(z)=\E[X_z\mid\F_t]$.
+
+\sect{A bound on the omitted covariance}
+Both sites see the same Brownian driver. Thus $C_\kap(R)=\E\int_0^\infty a_i a_{iR}\dd t$. At any bounded stopping time $S$, the tail in expectation is
+\[
+ 0\le \E\int_S^\infty a_i a_{iR}\dd t
+ =\E[(X_i-m_S(i))X_{iR}]\le\E[1-m_S(i)^2]. \tag{2}
+\]
+The last expression uses the conditional absolute deviation of a sign. For $z=i$, substitution $v=\sinh u$ gives the smaller side probability $\int_{|U|}^\infty\cosh^{-h}u\dd u/I_p\le J/2$, by $\cosh(x+y)\ge\cosh x\cosh y$ for $x,y\ge0$. Therefore $1-m^2\le2J$.
+\newpage
+\pdfbookmark[1]{3. Stopped powers}{powers}
+\heading{3. Two stopped powers at the inner point}
+From now on the clock and the variables $U,H,J$ refer to $i$, so $H_0=1$. Let $\tau=\inf\{s:H_s=L\}$ for $L>1$, with $\inf\varnothing=\infty$. For $b>0$ set
+\[
+ P_b=H^bJ=e^{-2bs}\cosh^{b-h}U,\qquad
+ D_b=\tfrac{\kap}2 b(b-\delta),\quad E_b=\tfrac{\kap}2(b-h)-2b .
+\]
+Differentiating $\log P_b$ and using $\delta=h+p$ gives
+\[
+ \frac{\dd P_b}{P_b}
+ =\big[D_b+(E_b-D_b)\sech^2 U\big]\dd s
+ +\sqrt\kap(b-h)\tanh U\dd\beta . \tag{3}
+\]
+Both drift coefficients at $b=1$ are $\kap-6$. On finite horizons $e^{-(\kap-6)s}P_1$ is a mean-one stochastic exponential by bounded relative volatility. In particular
+\[
+ \E\int_0^\infty a_i(t)\dd t=K\E\int_0^\infty P_1\dd s
+ =K\int_0^\infty e^{(\kap-6)s}\dd s . \tag{4}
+\]
+This integral is finite precisely below six.
+
+\sect{Identities at a level}
+Write $A_b=\E\int_0^\tau P_b\dd s$, $B_b=\E\int_0^\tau P_b\sech^2 U\dd s$ and $F_b=\E[P_b(\tau)\mathbf1_{\{\tau<\infty\}}]$, interpreting the terminal contribution on a miss as zero. All three depend on $L$. Up to $\tau$, for $b\ge h$ one has $P_b=e^{-2hs}H^{b-h}\le L^{b-h}e^{-2hs}$. For $0<b<h$ one has $P_b\le e^{-2bs}$. Hence the stopped stochastic integral has finite expected bracket, the drift is integrable, and dominated convergence at $\tau\wedge n$ gives
+\[
+ F_b=1+D_b A_b+(E_b-D_b)B_b,\qquad F_b=L^{b-\delta}F_\delta. \tag{5}
+\]
+For $b-h\le2$, $P_b\sech^2 U\le e^{-2bs}$, so $B_b\le1/(2b)$. Since $D_\delta=0$ and $E_\delta=2a$, we have $F_\delta=1+2aB_\delta$. On the other hand $F_1=1+(\kap-6)A_1=L^a F_\delta$. Thus for $\kap\ne6$
+\[
+ \boxed{A_1=\frac{L^a-1}{\kap-6}+\frac4\kap L^a B_\delta.} \tag{6}
+\]
+
+\sect{When the two powers coincide}
+At six, $\delta=1$ and $F_1=1$. The drift of $P_1\log H$ is $P_1(3-2\sech^2 U)$ by It\^o, or by differentiating the local generator in (3) at $b=1$. Since $|\log H|\le2s+\log L$ before $\tau$, the preceding domination also applies with this extra factor, including in the bracket estimate. Taking expectations yields
+\[
+ \log L=3A_1-2B_1,\qquad
+ 0\le A_1-\tfrac13\log L\le\tfrac13 . \tag{7}
+\]
+\newpage
+\pdfbookmark[1]{4. The outer point and the cutoff}{cutoff}
+\heading{4. Controlling the outer point}
+The passage integrand at $iR$ begins at $K/R$. To compare it with that constant we average over a bounded physical stopping time. Let $V$ be uniform on $[0,R^2/4]$, independent of the trace, and take $S=V\wedge t_\tau$. On a missed level set $t_\tau=t_\infty$. This is the first physical level time capped at the inner lifetime, then capped at $V$. Condition on $V$ when applying (2).
+
+Set $w_s=(1-4t_s/R^2)_+$ and $D_s^{\rm out}=R a_{iR}(t_s)/K$. Use the value zero for $w_sD_s^{\rm out}$ when $w_s=0$. Since $\Pr(V>t_s\mid B)=w_s$, Tonelli and (1) give
+\[
+ R C_\kap(R)=K^2\E\int_0^\tau P_1(s)w_sD_s^{\rm out}\dd s+\mathcal T,\qquad
+ 0\le\mathcal T\le 2R L^{-\delta}F_\delta+\frac8R A_2 . \tag{8}
+\]
+Indeed $\mathcal T$ is the scaled tail from (2). The inner lifetime contributes zero if reached first. On a level hit $J_\tau=L^{-\delta}P_\delta(\tau)$. For the $V$ cutoff the bound $2J$ integrates against $4\dd t/R^2$ up to $t_\tau$, and $\dd t=H^2\dd s$ gives the second term after scaling. Ties with $V$ have probability zero.
+
+\sect{Pointwise estimate}
+Write $\xi+i\eta=Z_{t_s}(iR)/R$ when $w_s>0$. Since $\partial_t y^2=-4y^2/|Z|^2\ge-4$, the outer point survives this interval and $\sqrt{w_s}\le\eta\le1$. Thus for all $\kap$,
+\[
+ 0\le w_sD_s^{\rm out}=\frac{w_s}{\eta}
+ \left(1+\frac{\xi^2}{\eta^2}\right)^{-p}\le1.
+\]
+For $4<\kap<8$, $p<1$ and $1-(1+x^2)^{-p}\le x^2/(1+x^2)\le |x|$. Hence $1-w_sD_s^{\rm out}\le1-w_s+|\xi|$ since $w_s/\eta^2\le1$. The absolute real velocity of $g_t(iR)$ is at most $1/y_t(iR)$. Its integrated bound is $(R-\sqrt{R^2-4t})/2\le2t/R$. The real part of the inner Loewner equation gives
+\[
+ W_{t_s}=2\int_0^s H_u\tanh U_u\dd u-H_s\tanh U_s .
+\]
+Together, also trivially for $w_s=0$, these imply
+\[
+ 0\le1-w_sD_s^{\rm out}\le\frac{6t_s}{R^2}
+ +\frac{H_s+2\int_0^s H_u\dd u}{R}. \tag{9}
+\]
+
+\sect{Integrated estimate}
+For $4<\kap<8$ we have $0<h<1$. Pathwise on $u<\tau$,
+$\int_u^\tau P_1(s)\dd s\le L^{1-h}e^{-2hu}/(2h)$. Exchange the two integrals using Tonelli. For $r=1,2$,
+\[
+ \E\int_0^\tau P_1(s)\int_0^s H_u^r\dd u\,\dd s
+ \le \frac{L^{1-h}}{2h}\,A_{r+h}, \tag{10}
+\]
+because $e^{-2hu}H_u^r=P_{r+h}(u)$.
+\newpage
+\pdfbookmark[1]{5. Uniform crossover and fixed parameters}{uniform}
+\heading{5. The crossover and the three regimes}
+\lead{Proof of Theorem 2.} Work uniformly on a compact set $D\subset(4,8)$. For $j=2,1+h,2+h$ the differences $j-\delta$ are $3(1-p),1-p,2-p$, respectively. All are bounded below by positive constants on $D$, as are $h$ and $D_j$. Also $j-h\le2$ and $\delta-h=p<1$. Thus $F_\delta=1+2aB_\delta$ is uniformly bounded, and (5) gives
+\[
+ A_j=\frac{L^{j-\delta}F_\delta-1+(D_j-E_j)B_j}{D_j}
+ =O_D(L^{j-\delta}).
+\]
+Use $t_s=\int_0^s H_u^2\dd u$ in (9) and apply (10). The loss $\mathcal E$ in replacing the weighted outer integrand by one satisfies
+\[
+ \begin{aligned}
+ 0\le\mathcal E
+ &=\E\int_0^\tau P_1(s)(1-w_sD_s^{\rm out})\dd s\\
+ &\le\frac{A_2}{R}+
+ \frac{L^{1-h}}{2h}\left(\frac{2A_{1+h}}R+\frac{6A_{2+h}}{R^2}\right)
+ =O_D\left(L^a\left[\frac LR+\frac{L^2}{R^2}\right]\right).
+ \end{aligned} \tag{11}
+\]
+Take $L=R$. In (8) both $\mathcal T$ and $\mathcal E$ are $O_D(R^a)$. Now $RC_\kap=K^2(A_1-\mathcal E)+\mathcal T$. Equations (6) and (7) prove Theorem 2 since $B_\delta\le1/(2\delta)$ and $K$ is bounded on $D$. \done
+
+\sect{Proof of Corollary 3}
+\lead{Critical window.} Write $\ell=\log R$. For $\kap=6+z/\ell$, the quotient in Theorem 2 is exactly $\ell(2/\kap)\int_0^1 e^{2tz/\kap}\dd t$, including $z=0$. For bounded $z$, the integral and its $\kap$ derivative are uniformly bounded near six. So is the derivative of $K_\kap^2$ by $I_p=\sqrt\pi\,\Gamma(p-1/2)/\Gamma(p)$. Replacing $\kap$ by six in this smooth factor costs $O_B(1)$ after multiplying by $\ell$. Also $R^a=e^{2z/\kap}=O_B(1)$. This proves the window formula.
+
+\lead{Below six.} For every $0<\kap<6$, take $L=R$. By (4), $A_1\uparrow1/(6-\kap)$ as $L\to\infty$ since each finite clock path segment is bounded. Thus $F_1=1+(\kap-6)A_1\to0$. In (8) the first tail bound is $2F_1$. Also $A_2/R\to0$ by domination by $P_1$ before $\tau$ and $H_s/R\to0$ at fixed $s$. For fixed $s$ we have $w_sD_s^{\rm out}\to1$ since $t_s<\infty$ and $g_{t_s}(iR)=iR+O(t_s/R)$. Dominated convergence in (8) proves the claimed equivalent.
+
+\lead{At and above six.} Theorem 2 gives the critical equivalent and the supercritical upper bound. For fixed $\kap>6$ instead take $L=\varepsilon R>1$. By positivity of $\mathcal T$ and $B_\delta$, (6) and (11) give
+\[
+ RC_\kap(R)/K^2\ge (L^a-1)/(\kap-6)-c_\kap(\varepsilon+\varepsilon^2)L^a .
+\]
+Choose $\varepsilon>0$ fixed so $c_\kap(\varepsilon+\varepsilon^2)<1/(2(\kap-6))$. Since $a>0$, this gives the required positive lower bound for large $R$. \done
+\newpage
+\pdfbookmark[1]{6. Explicit critical remainder}{critical}
+\heading{6. The explicit critical remainder}
+\lead{Proof of Theorem 1.} Set $\kap=6$, $L=R$, $I=I_{2/3}$. Then $h=1/3$, $K^2=24/I^2$ and $F_b=R^{b-1}$ by (5). For the powers below, $D_b>E_b$, $B_b\le1/(2b)$ and
+$D_bA_b=R^{b-1}-1+(D_b-E_b)B_b$. Hence
+\[
+\begin{array}{c|ccc|l}
+ b&D_b&E_b&(D_b-E_b)/(2b)&\text{upper bound on } A_b\\ \hline
+ 2&6&1&5/4&(R+1/4)/6\le5R/24\\
+ 4/3&4/3&1/3&3/8&3R^{1/3}/4\\
+ 7/3&28/3&4/3&12/7&3(R^{4/3}+5/7)/28\le9R^{4/3}/49
+\end{array}
+\]
+We will use $I>7.259$. Indeed, substituting $v=\sinh u$ gives
+\[
+ I=2^{4/3}\int_0^\infty e^{-u/3}(1+e^{-2u})^{-1/3}\dd u
+ \ge 2^{4/3}\left(3-\frac17+\frac2{39}-\frac{14}{81}\frac3{19}\right)>7.259 .
+\]
+Use the cubic Taylor polynomial of $(1+x)^{-1/3}$ at zero, whose remainder is nonnegative by the positive fourth derivative, then $(12599/10000)^3<2$.
+
+\sect{Lower estimate}
+By (7), (8) and (11), with $K^2<1/2$,
+\[
+ \frac{K^2}3\log R-RC_6(R)
+ \le K^2\mathcal E
+ \le K^2\left(\frac5{24}+\frac94+\frac{81}{49}\right)<3 .
+\]
+
+\sect{Upper estimate}
+For $x=|U|$ write $f(x)=|m|=(2/I)\int_0^x\sech^{1/3}u\dd u$. Then $f(x)\le\tanh x$. The ratio of derivatives $(2/I)\cosh^{5/3}x$ increases from below one to infinity, and both functions start at zero and tend to one. Now $1-f(x)^2-(12/I)\sech^{1/3}x$ has derivative $(4/I)\sech^{1/3}x\,(\tanh x-f(x))\ge0$ and limit zero. Thus $1-m^2\le(12/I)J$.
+
+Replacing the factor two in the derivation of (8) by $12/I$ gives $\mathcal T\le(12/I)(1+4A_2/R)$. Since $\mathcal E\ge0$ and $A_1-(\log R)/3\le1/3$, for $R\ge3$ we obtain
+\[
+ RC_6(R)-\frac{K^2}3\log R
+ \le\frac8{I^2}+\frac{12}{I}\left(1+\frac{4(R+1/4)}{6R}\right)
+ \le\frac8{I^2}+\frac{12}{I}\frac{31}{18}<3 .
+\]
+The last strict inequality follows by substituting $7259/1000$ for $I$. For $1<R\le3$, both quantities being compared belong to $[0,3]$ by (1) and $|X_z|=1$. \done
+
+\sect{Normalization and reference}
+For $0/1$ indicators divide all sign covariances by four. At $\kap=8/3$, $I_{3/2}=2$ gives $4/(5R)$ as the leading sign covariance, consistent with the exact two-point formula in \href{https://arxiv.org/pdf/1012.5206\#page=3}{Beliaev and Johansson Viklund, Theorem 2.1}.
+
+{\small [1] O. Schramm, \href{https://arxiv.org/pdf/math/0107096\#page=3}{\emph{A percolation formula}}, Theorem 2 and Lemma 3 (2001).}
+\label{last}
+\end{document}

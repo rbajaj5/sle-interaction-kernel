@@ -2,6 +2,8 @@
 
 **Research draft for independent review.** This separate argument strengthens the critical line on pages 1–4 of the [note](Passage-Martingales.pdf) to a proposed bounded remainder. The [LaTeX source](Passage-Martingales.tex) includes the neighboring regimes. The Gaussian Malliavin calculation is independent of this proof.
 
+**Stronger result.** The [standalone paper](Passage-Crossover.pdf) ([source](Passage-Crossover.tex)) gives the bound of $3$ and the uniform crossover estimate by a different argument. This note preserves the earlier proof and its original constant for comparison.
+
 ## Claim
 
 Run one chordal $\mathrm{SLE}_6$ in the upper half-plane from zero to infinity. Let $X_z=+1$ if the trace passes to the right of $z$, and $-1$ otherwise. Use [Schramm’s winding convention, Theorem 2 and Lemma 3](https://arxiv.org/pdf/math/0107096#page=3). Reflection makes both signs at $i$ and $iR$ fair. Write

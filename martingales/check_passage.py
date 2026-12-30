@@ -1,6 +1,7 @@
 """Symbolic checks, rational enclosures and finite independent-block calculations."""
 from fractions import Fraction as Q
 from decimal import Decimal as D, localcontext
+from math import isqrt
 import sympy as S
 
 
@@ -58,11 +59,17 @@ def rational_check(R, n=40):
     print(f"{R:9d}  [{f(a)}, {f(b)}]")
 
 
+def bulk_pair_count(N):
+    """Return floor(N**(3/4)) using exact integer roots."""
+    return isqrt(isqrt(N**3))
+
+
 def blocks(n,c):
     # Decimal evaluation, not intervals. Unperturbed independent blocks only.
     with localcontext() as ctx:
         ctx.prec=55
-        N, m, q = 2**n, 2**(3*n//4), 3*n
+        N, q = 2**n, 3*n
+        m = bulk_pair_count(N)
         edge=D(5)/4
         shifted=edge*(-D(c.numerator)*D(n).ln()/(n*c.denominator)).exp()
         pairs=[(m,edge.sqrt()),(1,edge),(n-1,shifted)]
@@ -94,6 +101,8 @@ if __name__=='__main__':
     print("SLE(8/3) exact intervals for R times sign covariance")
     for R in (16,64,256,1024,65536,10**8):
         rational_check(R)
+    # At n=33, rounding the exponent first would give only 2**24 pairs.
+    assert bulk_pair_count(2**33) == 28_215_801
     print("Numerical independent-block variances")
     print("   n    c   Malliavin    Gaussian Q  sign Q")
     for n in (32,128,1024):
